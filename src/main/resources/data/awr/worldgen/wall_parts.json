@@ -1,0 +1,576 @@
+{
+ "empire_walls/empirecitywallcornertower": {
+  "name": "EmpireCityWallCornerTower",
+  "size": [
+   16,
+   31,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallcornertower"
+ },
+ "empire_walls/empirecitywallordinarywall": {
+  "name": "EmpireCityWallOrdinaryWall",
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallordinarywall"
+ },
+ "empire_walls/empirecitywallmaingate": {
+  "name": "EmpireCityWallMainGate",
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallmaingate"
+ },
+ "empire_walls/empirecitywallrightgate": {
+  "name": "EmpireCityWallRightGate",
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallrightgate"
+ },
+ "empire_walls/empirecitywallleftgate": {
+  "name": "EmpireCityWallLeftGate",
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallleftgate"
+ },
+ "empire_walls/empirecitywallballistaewall": {
+  "name": "EmpireCityWallBallistaeWall",
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallballistaewall"
+ },
+ "empire_walls/empirecitywallcatapultwall": {
+  "name": "EmpireCityWallCatapultWall",
+  "size": [
+   16,
+   19,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallcatapultwall"
+ },
+ "empire_walls/empirecitywallordinarywalltower": {
+  "name": "EmpireCityWallOrdinaryWallTower",
+  "size": [
+   16,
+   28,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallordinarywalltower"
+ },
+ "empire_walls/empirecitywallrightgatetower": {
+  "name": "EmpireCityWallRightGateTower",
+  "size": [
+   16,
+   47,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallrightgatetower"
+ },
+ "empire_walls/empirecitywallleftgatetower": {
+  "name": "EmpireCityWallLeftGateTower",
+  "size": [
+   16,
+   47,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallleftgatetower"
+ },
+ "empire_walls/empirecitywallballistaewalltower": {
+  "name": "EmpireCityWallBallstaeWallTower",
+  "size": [
+   16,
+   31,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ],
+  "sizeFromNbt": "empire_walls/empirecitywallballistaewalltower"
+ },
+ "nogg_walls/noggcitywallscorner": {
+  "name": "NoggCityWallsCorner",
+  "size": [
+   16,
+   16,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallscorner"
+ },
+ "nogg_walls/noggcitywallsstraightsection": {
+  "name": "NoggCityWallsStraightSection",
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallsstraightsection"
+ },
+ "nogg_walls/noggcitywallsgate": {
+  "name": "NoggCityWallsGate",
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallsgate"
+ },
+ "nogg_walls/noggcitywallsrgate": {
+  "name": "NoggCityWallsRGate",
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallsrgate"
+ },
+ "nogg_walls/noggcitywallslgate": {
+  "name": "NoggCityWallsLGate",
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallslgate"
+ },
+ "nogg_walls/noggcitywallssupplysection": {
+  "name": "NoggCityWallsSupplySection",
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallssupplysection"
+ },
+ "nogg_walls/noggcitywallsstairssection": {
+  "name": "NoggCityWallsStairsSection",
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallsstairssection"
+ },
+ "nogg_walls/noggcitywallsballistaewall": {
+  "name": "NoggCityWallsBallistaeWall",
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallsballistaewall"
+ },
+ "nogg_walls/noggcitywallsleftgatetower": {
+  "name": "NoggCityWallsLeftGateTower",
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallsleftgatetower"
+ },
+ "nogg_walls/noggcitywallsrightgatetower": {
+  "name": "NoggCityWallsRightGateTower",
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallsrightgatetower"
+ },
+ "nogg_walls/noggcitywallshorntowerwall": {
+  "name": "NoggCityWallsHornTowerWall",
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "nogg_walls/noggcitywallshorntowerwall"
+ },
+ "norska_walls/norskatownwallcorner": {
+  "name": "NorskaTownWallCorner",
+  "size": [
+   16,
+   22,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "norska_walls/norskatownwallcorner"
+ },
+ "norska_walls/norskatownwallstraight": {
+  "name": "NorskaTownWallStraight",
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "norska_walls/norskatownwallstraight"
+ },
+ "norska_walls/norskatownwallgate": {
+  "name": "NorskaTownWallGate",
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "norska_walls/norskatownwallgate"
+ },
+ "norska_walls/norskatownwallgate_r": {
+  "name": "NorskaTownWallGate_R",
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "norska_walls/norskatownwallgate_r"
+ },
+ "norska_walls/norskatownwallgate_l": {
+  "name": "NorskaTownWallGate_L",
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "norska_walls/norskatownwallgate_l"
+ },
+ "norska_walls/norskatownwalltower": {
+  "name": "NorskaTownWallTower",
+  "size": [
+   16,
+   22,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "norska_walls/norskatownwalltower"
+ },
+ "sarkonid_walls/sarkonidgentownwallcorner": {
+  "name": "SarkonidGenTownWallCorner",
+  "size": [
+   16,
+   25,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "sarkonid_walls/sarkonidgentownwallcorner"
+ },
+ "sarkonid_walls/sarkonidgentownwallgate": {
+  "name": "SarkonidGenTownWallGate",
+  "size": [
+   16,
+   16,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "sarkonid_walls/sarkonidgentownwallgate"
+ },
+ "sarkonid_walls/sarkonidgentownwallgater": {
+  "name": "SarkonidGenTownWallGateR",
+  "size": [
+   16,
+   16,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "sarkonid_walls/sarkonidgentownwallgater"
+ },
+ "sarkonid_walls/sarkonidgentownwallgatel": {
+  "name": "SarkonidGenTownWallGateL",
+  "size": [
+   16,
+   16,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "sarkonid_walls/sarkonidgentownwallgatel"
+ },
+ "sarkonid_walls/sarkonidgentownwallstairs": {
+  "name": "SarkonidGenTownWallStairs",
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "sarkonid_walls/sarkonidgentownwallstairs"
+ },
+ "sarkonid_walls/sarkonidgentownwallstraight": {
+  "name": "SarkonidGenTownWallStraight",
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "sarkonid_walls/sarkonidgentownwallstraight"
+ },
+ "sarkonid_walls/sarkonidgentownwalltower": {
+  "name": "SarkonidGenTownWallTower",
+  "size": [
+   16,
+   25,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "sarkonid_walls/sarkonidgentownwalltower"
+ },
+ "undead_walls/undeadcemetarywallstraight": {
+  "name": "UndeadCemetaryWallStraight",
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ],
+  "sizeFromNbt": "undead_walls/undeadcemetarywallstraight"
+ },
+ "undead_walls/undeadcemetarywallstraightbroke": {
+  "name": "UndeadCemetaryWallStraightBroke",
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ],
+  "sizeFromNbt": "undead_walls/undeadcemetarywallstraightbroke"
+ },
+ "undead_walls/undeadcemetarywallcorner": {
+  "name": "UndeadCemetaryWallCorner",
+  "size": [
+   16,
+   10,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ],
+  "sizeFromNbt": "undead_walls/undeadcemetarywallcorner"
+ },
+ "undead_walls/undeadcemetarywallgate": {
+  "name": "UndeadCemetaryWallGate",
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ],
+  "sizeFromNbt": "undead_walls/undeadcemetarywallgate"
+ },
+ "undead_walls/undeadcemetarywallgatel": {
+  "name": "UndeadCemetaryWallGateL",
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ],
+  "sizeFromNbt": "undead_walls/undeadcemetarywallgatel"
+ },
+ "undead_walls/undeadcemetarywallgater": {
+  "name": "UndeadCemetaryWallGateR",
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ],
+  "sizeFromNbt": "undead_walls/undeadcemetarywallgater"
+ }
+}

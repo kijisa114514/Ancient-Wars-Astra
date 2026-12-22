@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " F ",
+  "PCP",
+  "SSS"
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:feather"
+  },
+  "P": {
+   "item": "minecraft:oak_planks"
+  },
+  "C": {
+   "item": "minecraft:compass"
+  },
+  "S": {
+   "item": "minecraft:stone_bricks"
+  }
+ },
+ "result": {
+  "id": "awr:airfield"
+ }
+}

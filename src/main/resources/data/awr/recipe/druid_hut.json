@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " P ",
+  "LBL",
+  "SSS"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:oak_sapling"
+  },
+  "L": {
+   "item": "minecraft:oak_log"
+  },
+  "B": {
+   "item": "minecraft:bone"
+  },
+  "S": {
+   "item": "minecraft:stone_bricks"
+  }
+ },
+ "result": {
+  "id": "awr:druid_hut"
+ }
+}

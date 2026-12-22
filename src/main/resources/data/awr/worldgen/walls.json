@@ -1,0 +1,252 @@
+{
+ "empire": {
+  "corner": {
+   "id": "empire_walls/empirecitywallcornertower",
+   "size": [
+    16,
+    31,
+    16
+   ]
+  },
+  "straight": {
+   "id": "empire_walls/empirecitywallordinarywall",
+   "size": [
+    16,
+    20,
+    16
+   ]
+  },
+  "tower": {
+   "id": "empire_walls/empirecitywallordinarywalltower",
+   "size": [
+    16,
+    28,
+    16
+   ]
+  },
+  "gate": {
+   "id": "empire_walls/empirecitywallmaingate",
+   "size": [
+    16,
+    20,
+    16
+   ]
+  },
+  "gate_left": {
+   "id": "empire_walls/empirecitywallleftgate",
+   "size": [
+    16,
+    20,
+    16
+   ]
+  },
+  "gate_right": {
+   "id": "empire_walls/empirecitywallrightgate",
+   "size": [
+    16,
+    20,
+    16
+   ]
+  }
+ },
+ "nogg": {
+  "corner": {
+   "id": "nogg_walls/noggcitywallscorner",
+   "size": [
+    16,
+    16,
+    16
+   ]
+  },
+  "straight": {
+   "id": "nogg_walls/noggcitywallsstraightsection",
+   "size": [
+    16,
+    12,
+    16
+   ]
+  },
+  "tower": {
+   "id": "nogg_walls/noggcitywallshorntowerwall",
+   "size": [
+    16,
+    20,
+    16
+   ]
+  },
+  "gate": {
+   "id": "nogg_walls/noggcitywallsgate",
+   "size": [
+    16,
+    17,
+    16
+   ]
+  },
+  "gate_left": {
+   "id": "nogg_walls/noggcitywallslgate",
+   "size": [
+    16,
+    17,
+    16
+   ]
+  },
+  "gate_right": {
+   "id": "nogg_walls/noggcitywallsrgate",
+   "size": [
+    16,
+    17,
+    16
+   ]
+  }
+ },
+ "norska": {
+  "corner": {
+   "id": "norska_walls/norskatownwallcorner",
+   "size": [
+    16,
+    22,
+    16
+   ]
+  },
+  "straight": {
+   "id": "norska_walls/norskatownwallstraight",
+   "size": [
+    16,
+    13,
+    16
+   ]
+  },
+  "tower": {
+   "id": "norska_walls/norskatownwalltower",
+   "size": [
+    16,
+    22,
+    16
+   ]
+  },
+  "gate": {
+   "id": "norska_walls/norskatownwallgate",
+   "size": [
+    16,
+    13,
+    16
+   ]
+  },
+  "gate_left": {
+   "id": "norska_walls/norskatownwallgate_l",
+   "size": [
+    16,
+    13,
+    16
+   ]
+  },
+  "gate_right": {
+   "id": "norska_walls/norskatownwallgate_r",
+   "size": [
+    16,
+    13,
+    16
+   ]
+  }
+ },
+ "sarkonid": {
+  "corner": {
+   "id": "sarkonid_walls/sarkonidgentownwallcorner",
+   "size": [
+    16,
+    25,
+    16
+   ]
+  },
+  "straight": {
+   "id": "sarkonid_walls/sarkonidgentownwallstraight",
+   "size": [
+    16,
+    12,
+    16
+   ]
+  },
+  "tower": {
+   "id": "sarkonid_walls/sarkonidgentownwalltower",
+   "size": [
+    16,
+    25,
+    16
+   ]
+  },
+  "gate": {
+   "id": "sarkonid_walls/sarkonidgentownwallgate",
+   "size": [
+    16,
+    16,
+    16
+   ]
+  },
+  "gate_left": {
+   "id": "sarkonid_walls/sarkonidgentownwallgatel",
+   "size": [
+    16,
+    16,
+    16
+   ]
+  },
+  "gate_right": {
+   "id": "sarkonid_walls/sarkonidgentownwallgater",
+   "size": [
+    16,
+    16,
+    16
+   ]
+  }
+ },
+ "undead": {
+  "corner": {
+   "id": "undead_walls/undeadcemetarywallcorner",
+   "size": [
+    16,
+    10,
+    16
+   ]
+  },
+  "straight": {
+   "id": "undead_walls/undeadcemetarywallstraight",
+   "size": [
+    16,
+    10,
+    8
+   ]
+  },
+  "tower": {
+   "id": "undead_walls/undeadcemetarywallstraightbroke",
+   "size": [
+    16,
+    10,
+    8
+   ]
+  },
+  "gate": {
+   "id": "undead_walls/undeadcemetarywallgate",
+   "size": [
+    16,
+    10,
+    8
+   ]
+  },
+  "gate_left": {
+   "id": "undead_walls/undeadcemetarywallgatel",
+   "size": [
+    16,
+    10,
+    8
+   ]
+  },
+  "gate_right": {
+   "id": "undead_walls/undeadcemetarywallgater",
+   "size": [
+    16,
+    10,
+    8
+   ]
+  }
+ }
+}

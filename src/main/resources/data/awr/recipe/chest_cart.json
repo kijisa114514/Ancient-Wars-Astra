@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "awr:rough_wood"}, {"item": "awr:rough_iron"}, {"item": "minecraft:chest"}, {"item": "minecraft:stick"}], "result": {"id": "awr:chest_cart", "count": 1}}

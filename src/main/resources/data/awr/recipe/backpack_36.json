@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "equipment", "pattern": ["LCL", "WCW", "LCL"], "key": {"L": {"item": "minecraft:leather"}, "W": {"tag": "minecraft:wool"}, "C": {"item": "minecraft:chest"}}, "result": {"id": "awr:backpack_36"}}

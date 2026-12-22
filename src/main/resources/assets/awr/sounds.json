@@ -1,0 +1,9 @@
+{
+  "machine_gun": {
+    "sounds": [
+      "awr:mg_0",
+      "awr:mg_1",
+      "awr:mg_2"
+    ]
+  }
+}

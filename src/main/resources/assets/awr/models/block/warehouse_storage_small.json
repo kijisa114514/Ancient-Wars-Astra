@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "awr:block/automation/warehouse_storage_small_bottom",
+    "up": "awr:block/automation/warehouse_storage_small_top",
+    "north": "awr:block/automation/warehouse_storage_small_side",
+    "south": "awr:block/automation/warehouse_storage_small_side",
+    "west": "awr:block/automation/warehouse_storage_small_side",
+    "east": "awr:block/automation/warehouse_storage_small_side",
+    "particle": "awr:block/automation/warehouse_storage_small_side"
+  }
+}

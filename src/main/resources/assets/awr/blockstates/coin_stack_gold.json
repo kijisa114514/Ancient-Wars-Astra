@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "awr:block/coin_stack_32_gold"
+    }
+  }
+}

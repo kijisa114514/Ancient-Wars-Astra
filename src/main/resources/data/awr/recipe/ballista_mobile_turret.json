@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "awr:ballista_mobile"}, {"item": "minecraft:iron_ingot"}, {"item": "minecraft:redstone"}, {"item": "minecraft:piston"}], "result": {"id": "awr:ballista_mobile_turret", "count": 1}}

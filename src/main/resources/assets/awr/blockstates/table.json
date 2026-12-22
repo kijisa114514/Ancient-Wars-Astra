@@ -1,0 +1,32 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "awr:block/table_top"
+      }
+    },
+    {
+      "apply": {
+        "model": "awr:block/table_leg"
+      }
+    },
+    {
+      "apply": {
+        "model": "awr:block/table_leg",
+        "y": 270
+      }
+    },
+    {
+      "apply": {
+        "model": "awr:block/table_leg",
+        "y": 90
+      }
+    },
+    {
+      "apply": {
+        "model": "awr:block/table_leg",
+        "y": 180
+      }
+    }
+  ]
+}

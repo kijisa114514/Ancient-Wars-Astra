@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "awr:block/kingdom_core" },
+    "facing=east": { "model": "awr:block/kingdom_core", "y": 90 },
+    "facing=south": { "model": "awr:block/kingdom_core", "y": 180 },
+    "facing=west": { "model": "awr:block/kingdom_core", "y": 270 }
+  }
+}

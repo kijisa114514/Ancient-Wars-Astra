@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PIP",
+    "CXC",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "X": {
+      "item": "awr:warehouse_storage_small"
+    }
+  },
+  "result": {
+    "id": "awr:warehouse_storage_medium",
+    "count": 1
+  }
+}

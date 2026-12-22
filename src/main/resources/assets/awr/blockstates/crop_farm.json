@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "awr:block/crop_farm"
+    },
+    "facing=east": {
+      "model": "awr:block/crop_farm",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "awr:block/crop_farm",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "awr:block/crop_farm",
+      "y": 270
+    }
+  }
+}

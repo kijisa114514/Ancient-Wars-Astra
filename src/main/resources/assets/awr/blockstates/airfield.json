@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "awr:block/airfield"
+    },
+    "facing=east": {
+      "model": "awr:block/airfield",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "awr:block/airfield",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "awr:block/airfield",
+      "y": 270
+    }
+  }
+}

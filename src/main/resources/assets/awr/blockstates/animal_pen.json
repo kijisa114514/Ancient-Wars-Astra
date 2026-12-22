@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "awr:block/animal_pen"
+    },
+    "facing=east": {
+      "model": "awr:block/animal_pen",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "awr:block/animal_pen",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "awr:block/animal_pen",
+      "y": 270
+    }
+  }
+}

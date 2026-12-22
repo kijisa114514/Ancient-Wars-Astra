@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "awr:catapult"}, {"item": "awr:rough_wood"}, {"item": "awr:rough_iron"}, {"item": "minecraft:oak_slab"}, {"item": "minecraft:oak_slab"}], "result": {"id": "awr:catapult_mobile", "count": 1}}

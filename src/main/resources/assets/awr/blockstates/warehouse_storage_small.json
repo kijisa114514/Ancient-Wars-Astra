@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "awr:block/warehouse_storage_small"
+    },
+    "facing=east": {
+      "model": "awr:block/warehouse_storage_small",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "awr:block/warehouse_storage_small",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "awr:block/warehouse_storage_small",
+      "y": 270
+    }
+  }
+}

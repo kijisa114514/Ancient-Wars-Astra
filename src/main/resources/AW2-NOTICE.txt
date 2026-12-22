@@ -1,0 +1,3 @@
+Ancient Warfare 2 (1.12.x), Shadowmage and contributors. Vehicle models converted to JSON, textures and item artwork ported, animations adapted for AWR 1.21.1. These materials retain GPL-3.0-or-later. See AW2-LICENSE.txt.
+
+Player-owned NPC skins in textures/entity/retinue: original po_* textures from Ancient Warfare 2, assets/ancientwarfare/textures/entity/npc/skin_pack (local 0.2.8-remastered distribution). See AW2-LICENSE.txt.

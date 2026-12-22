@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "awr:trebuchet"}, {"item": "awr:counter_weight_unit"}, {"item": "awr:counter_weight_unit"}, {"item": "awr:rough_wood"}, {"item": "awr:rough_iron"}, {"item": "minecraft:chain"}], "result": {"id": "awr:trebuchet_giant", "count": 1}}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "awr:rough_iron" },
+    { "item": "awr:powder_case" },
+    { "item": "awr:powder_case" },
+    { "item": "awr:equipment_bay" }
+  ],
+  "result": { "id": "awr:cannon", "count": 1 }
+}

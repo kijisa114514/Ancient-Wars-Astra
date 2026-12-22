@@ -1,0 +1,4718 @@
+{
+ "empire/empiretowngentownhall": {
+  "size": [
+   24,
+   19,
+   28
+  ],
+  "offset": [
+   11,
+   5,
+   27
+  ]
+ },
+ "generic/waypointshrinetown": {
+  "size": [
+   9,
+   15,
+   9
+  ],
+  "offset": [
+   5,
+   6,
+   8
+  ]
+ },
+ "empire/empiretowngenmarketsquare": {
+  "size": [
+   38,
+   14,
+   33
+  ],
+  "offset": [
+   22,
+   5,
+   32
+  ]
+ },
+ "empire/empiretowngenblacksmithlarge": {
+  "size": [
+   15,
+   19,
+   11
+  ],
+  "offset": [
+   4,
+   7,
+   10
+  ]
+ },
+ "empire/empiretowngenblacksmithsmall": {
+  "size": [
+   14,
+   11,
+   11
+  ],
+  "offset": [
+   7,
+   3,
+   10
+  ]
+ },
+ "empire/empiretowngentaverntravellersrest": {
+  "size": [
+   19,
+   33,
+   35
+  ],
+  "offset": [
+   7,
+   3,
+   34
+  ]
+ },
+ "empire/empiretowngentavernslaughteredlamb": {
+  "size": [
+   19,
+   34,
+   24
+  ],
+  "offset": [
+   8,
+   2,
+   23
+  ]
+ },
+ "empire/empiretowngenwell": {
+  "size": [
+   10,
+   48,
+   10
+  ],
+  "offset": [
+   4,
+   12,
+   9
+  ]
+ },
+ "empire/empiretowngenrandyrabbittavern": {
+  "size": [
+   32,
+   25,
+   24
+  ],
+  "offset": [
+   16,
+   9,
+   23
+  ]
+ },
+ "empire/empiretowngenlibrary": {
+  "size": [
+   11,
+   13,
+   9
+  ],
+  "offset": [
+   3,
+   4,
+   8
+  ]
+ },
+ "empire/empiretowngenwatchprison": {
+  "size": [
+   15,
+   24,
+   19
+  ],
+  "offset": [
+   7,
+   5,
+   18
+  ]
+ },
+ "empire/empiretowngenwatchstation": {
+  "size": [
+   34,
+   24,
+   27
+  ],
+  "offset": [
+   19,
+   2,
+   26
+  ]
+ },
+ "empire/empiretowngenchurchoutraged": {
+  "size": [
+   23,
+   23,
+   18
+  ],
+  "offset": [
+   15,
+   8,
+   17
+  ]
+ },
+ "empire/empiretowngenburghurtower": {
+  "size": [
+   13,
+   42,
+   13
+  ],
+  "offset": [
+   6,
+   6,
+   12
+  ]
+ },
+ "generic/towngenoaktreevillagepond": {
+  "size": [
+   21,
+   22,
+   20
+  ],
+  "offset": [
+   12,
+   3,
+   19
+  ]
+ },
+ "empire/empiretowngenhouse1": {
+  "size": [
+   16,
+   15,
+   16
+  ],
+  "offset": [
+   6,
+   6,
+   15
+  ]
+ },
+ "empire/empiretowngenhouse2": {
+  "size": [
+   12,
+   11,
+   18
+  ],
+  "offset": [
+   4,
+   3,
+   17
+  ]
+ },
+ "empire/empiretowngenhouse3": {
+  "size": [
+   14,
+   15,
+   13
+  ],
+  "offset": [
+   6,
+   5,
+   12
+  ]
+ },
+ "empire/empiretowngenhouse4": {
+  "size": [
+   13,
+   13,
+   15
+  ],
+  "offset": [
+   4,
+   4,
+   14
+  ]
+ },
+ "empire/empiretowngenhouse5": {
+  "size": [
+   10,
+   11,
+   15
+  ],
+  "offset": [
+   4,
+   4,
+   14
+  ]
+ },
+ "empire/empiretowngenhouse6": {
+  "size": [
+   18,
+   15,
+   26
+  ],
+  "offset": [
+   6,
+   4,
+   25
+  ]
+ },
+ "empire/empiretowngenhouse7": {
+  "size": [
+   25,
+   14,
+   17
+  ],
+  "offset": [
+   12,
+   6,
+   16
+  ]
+ },
+ "empire/empiretowngenhencoup": {
+  "size": [
+   8,
+   7,
+   7
+  ],
+  "offset": [
+   3,
+   2,
+   6
+  ]
+ },
+ "empire/empiretowngenpigpen": {
+  "size": [
+   5,
+   4,
+   15
+  ],
+  "offset": [
+   3,
+   2,
+   14
+  ]
+ },
+ "empire/empiretowngenpigsty": {
+  "size": [
+   7,
+   6,
+   10
+  ],
+  "offset": [
+   3,
+   2,
+   9
+  ]
+ },
+ "empire/empiretowngenstables": {
+  "size": [
+   9,
+   7,
+   8
+  ],
+  "offset": [
+   4,
+   2,
+   7
+  ]
+ },
+ "empire/empiretowngenworkshed": {
+  "size": [
+   8,
+   7,
+   9
+  ],
+  "offset": [
+   4,
+   2,
+   8
+  ]
+ },
+ "generic/towngenoaktreelarge1": {
+  "size": [
+   21,
+   27,
+   21
+  ],
+  "offset": [
+   11,
+   3,
+   20
+  ]
+ },
+ "generic/towngenoaktreelarge2": {
+  "size": [
+   13,
+   29,
+   16
+  ],
+  "offset": [
+   5,
+   3,
+   15
+  ]
+ },
+ "generic/towngenoaktreemedium1": {
+  "size": [
+   10,
+   15,
+   10
+  ],
+  "offset": [
+   5,
+   3,
+   9
+  ]
+ },
+ "generic/towngenoaktreemedium2": {
+  "size": [
+   14,
+   24,
+   14
+  ],
+  "offset": [
+   6,
+   3,
+   13
+  ]
+ },
+ "generic/towngenoaktreesmall1": {
+  "size": [
+   7,
+   10,
+   7
+  ],
+  "offset": [
+   4,
+   2,
+   6
+  ]
+ },
+ "generic/towngenoaktreesmall2": {
+  "size": [
+   11,
+   20,
+   11
+  ],
+  "offset": [
+   4,
+   2,
+   10
+  ]
+ },
+ "empire/empiretowngenstockbarn": {
+  "size": [
+   17,
+   13,
+   22
+  ],
+  "offset": [
+   6,
+   2,
+   21
+  ]
+ },
+ "empire/empiretowngenballistaetower": {
+  "size": [
+   11,
+   20,
+   13
+  ],
+  "offset": [
+   5,
+   2,
+   12
+  ]
+ },
+ "empire/empiretowngenbordertower": {
+  "size": [
+   19,
+   31,
+   13
+  ],
+  "offset": [
+   9,
+   3,
+   12
+  ]
+ },
+ "empire/empiretowngencharcoalburnersoak": {
+  "size": [
+   23,
+   30,
+   24
+  ],
+  "offset": [
+   12,
+   3,
+   23
+  ]
+ },
+ "empire/empiretowngenfarmchickenmedium": {
+  "size": [
+   24,
+   30,
+   28
+  ],
+  "offset": [
+   14,
+   2,
+   27
+  ]
+ },
+ "empire/empiretowngenfarmchickenlarge": {
+  "size": [
+   39,
+   31,
+   21
+  ],
+  "offset": [
+   20,
+   2,
+   20
+  ]
+ },
+ "empire/empiretowngenfarmcowssmall": {
+  "size": [
+   15,
+   40,
+   19
+  ],
+  "offset": [
+   9,
+   4,
+   18
+  ]
+ },
+ "empire/empiretowngenfarmlarge": {
+  "size": [
+   39,
+   31,
+   29
+  ],
+  "offset": [
+   20,
+   4,
+   28
+  ]
+ },
+ "empire/empiretowngencowfield": {
+  "size": [
+   20,
+   22,
+   16
+  ],
+  "offset": [
+   9,
+   2,
+   15
+  ]
+ },
+ "empire/empiretowngencowbarn": {
+  "size": [
+   20,
+   11,
+   18
+  ],
+  "offset": [
+   10,
+   2,
+   17
+  ]
+ },
+ "empire/empiretowngenfarmmelon": {
+  "size": [
+   16,
+   23,
+   23
+  ],
+  "offset": [
+   7,
+   2,
+   22
+  ]
+ },
+ "empire/empiretowngenfarmpeasantmedium": {
+  "size": [
+   22,
+   21,
+   18
+  ],
+  "offset": [
+   10,
+   2,
+   17
+  ]
+ },
+ "empire/empiretowngenfarmpeasantsmall": {
+  "size": [
+   20,
+   28,
+   13
+  ],
+  "offset": [
+   9,
+   3,
+   12
+  ]
+ },
+ "empire/empiretowngenfarmpiglarge": {
+  "size": [
+   23,
+   35,
+   23
+  ],
+  "offset": [
+   10,
+   2,
+   22
+  ]
+ },
+ "empire/empiretowngenfarmpigsmall": {
+  "size": [
+   14,
+   36,
+   19
+  ],
+  "offset": [
+   6,
+   2,
+   18
+  ]
+ },
+ "empire/empiretowngenfarmsheeplarge": {
+  "size": [
+   40,
+   38,
+   33
+  ],
+  "offset": [
+   25,
+   2,
+   32
+  ]
+ },
+ "empire/empiretowngenfarmsheepsmall": {
+  "size": [
+   19,
+   34,
+   29
+  ],
+  "offset": [
+   10,
+   2,
+   28
+  ]
+ },
+ "empire/empiretowngenfarmsugarcane": {
+  "size": [
+   34,
+   26,
+   17
+  ],
+  "offset": [
+   18,
+   4,
+   16
+  ]
+ },
+ "empire/empiretowngenfarmwheatlarge": {
+  "size": [
+   24,
+   27,
+   26
+  ],
+  "offset": [
+   11,
+   3,
+   25
+  ]
+ },
+ "empire/empiretowngenfarmwheatpeasantsmall": {
+  "size": [
+   18,
+   22,
+   19
+  ],
+  "offset": [
+   9,
+   3,
+   18
+  ]
+ },
+ "empire/empiretowngenlumberjack": {
+  "size": [
+   23,
+   15,
+   21
+  ],
+  "offset": [
+   7,
+   6,
+   20
+  ]
+ },
+ "empire/empiretowngenmillnewfangled": {
+  "size": [
+   19,
+   49,
+   19
+  ],
+  "offset": [
+   9,
+   4,
+   18
+  ]
+ },
+ "empire/empiretowngenmilltraditional": {
+  "size": [
+   27,
+   43,
+   25
+  ],
+  "offset": [
+   13,
+   4,
+   24
+  ]
+ },
+ "empire/empiretowngenmine": {
+  "size": [
+   21,
+   54,
+   33
+  ],
+  "offset": [
+   10,
+   35,
+   32
+  ]
+ },
+ "empire/empiretowngenstonemason": {
+  "size": [
+   18,
+   12,
+   19
+  ],
+  "offset": [
+   8,
+   7,
+   18
+  ]
+ },
+ "empire/empiretowngentravellingknighttent": {
+  "size": [
+   23,
+   15,
+   17
+  ],
+  "offset": [
+   11,
+   4,
+   16
+  ]
+ },
+ "empire/empiretowngenwatchtower": {
+  "size": [
+   11,
+   19,
+   13
+  ],
+  "offset": [
+   5,
+   2,
+   12
+  ]
+ },
+ "empire/empiretowngenmelonfield": {
+  "size": [
+   13,
+   22,
+   18
+  ],
+  "offset": [
+   6,
+   3,
+   17
+  ]
+ },
+ "empire/empiretowngenmixedfieldlarge": {
+  "size": [
+   29,
+   26,
+   25
+  ],
+  "offset": [
+   14,
+   2,
+   24
+  ]
+ },
+ "empire/empiretowngenmixedfieldmedium": {
+  "size": [
+   17,
+   31,
+   13
+  ],
+  "offset": [
+   7,
+   2,
+   12
+  ]
+ },
+ "empire/empiretowngenmixedfieldsmall": {
+  "size": [
+   13,
+   31,
+   11
+  ],
+  "offset": [
+   6,
+   3,
+   10
+  ]
+ },
+ "empire/empiretowngensugarcanefield": {
+  "size": [
+   17,
+   36,
+   20
+  ],
+  "offset": [
+   8,
+   2,
+   19
+  ]
+ },
+ "empire/empiretowngenwheatfieldlarge": {
+  "size": [
+   17,
+   22,
+   22
+  ],
+  "offset": [
+   9,
+   2,
+   21
+  ]
+ },
+ "empire/empiretowngenwheatfieldsmall": {
+  "size": [
+   17,
+   23,
+   13
+  ],
+  "offset": [
+   7,
+   3,
+   12
+  ]
+ },
+ "empire/empiretowngengamekeepershut": {
+  "size": [
+   7,
+   14,
+   8
+  ],
+  "offset": [
+   3,
+   4,
+   7
+  ]
+ },
+ "generic/guildtowngenfreelancercamp": {
+  "size": [
+   29,
+   17,
+   34
+  ],
+  "offset": [
+   13,
+   3,
+   32
+  ]
+ },
+ "empire/empiretowngenlamppost": {
+  "size": [
+   3,
+   8,
+   3
+  ],
+  "offset": [
+   1,
+   2,
+   2
+  ]
+ },
+ "empire/empirecitygengovernorshall": {
+  "size": [
+   41,
+   41,
+   45
+  ],
+  "offset": [
+   20,
+   6,
+   44
+  ]
+ },
+ "generic/waypointshrinecity": {
+  "size": [
+   17,
+   20,
+   19
+  ],
+  "offset": [
+   8,
+   4,
+   18
+  ]
+ },
+ "empire/empirecitygencitysquare": {
+  "size": [
+   42,
+   31,
+   43
+  ],
+  "offset": [
+   20,
+   13,
+   42
+  ]
+ },
+ "empire/empirecitygenwizardstower1": {
+  "size": [
+   19,
+   105,
+   23
+  ],
+  "offset": [
+   9,
+   28,
+   22
+  ]
+ },
+ "empire/empirecitygenwizardstower2": {
+  "size": [
+   22,
+   131,
+   28
+  ],
+  "offset": [
+   11,
+   25,
+   27
+  ]
+ },
+ "empire/empirecitygenwizardstower3": {
+  "size": [
+   27,
+   126,
+   35
+  ],
+  "offset": [
+   15,
+   18,
+   34
+  ]
+ },
+ "empire/empirecitygencathederal": {
+  "size": [
+   31,
+   50,
+   50
+  ],
+  "offset": [
+   14,
+   9,
+   49
+  ]
+ },
+ "empire/empirecitygenprison": {
+  "size": [
+   19,
+   44,
+   33
+  ],
+  "offset": [
+   9,
+   6,
+   32
+  ]
+ },
+ "empire/empirecitygenduellingarena": {
+  "size": [
+   43,
+   39,
+   43
+  ],
+  "offset": [
+   21,
+   13,
+   42
+  ]
+ },
+ "empire/empirecitygenmarketsquarenew": {
+  "size": [
+   28,
+   13,
+   23
+  ],
+  "offset": [
+   12,
+   6,
+   22
+  ]
+ },
+ "empire/empirecitygenmarketsquarelarge": {
+  "size": [
+   38,
+   14,
+   33
+  ],
+  "offset": [
+   22,
+   5,
+   32
+  ]
+ },
+ "empire/empirecitygenartisanshouse1": {
+  "size": [
+   15,
+   22,
+   11
+  ],
+  "offset": [
+   8,
+   3,
+   10
+  ]
+ },
+ "empire/empirecitygenartisanshouse2": {
+  "size": [
+   17,
+   21,
+   17
+  ],
+  "offset": [
+   9,
+   2,
+   16
+  ]
+ },
+ "empire/empirecitygenartisanshouse3": {
+  "size": [
+   17,
+   20,
+   17
+  ],
+  "offset": [
+   10,
+   2,
+   16
+  ]
+ },
+ "empire/empirecitygenbakeryandrestaurant": {
+  "size": [
+   19,
+   20,
+   14
+  ],
+  "offset": [
+   10,
+   2,
+   13
+  ]
+ },
+ "empire/empirecitygencheekymonkeytavern": {
+  "size": [
+   24,
+   23,
+   25
+  ],
+  "offset": [
+   11,
+   6,
+   24
+  ]
+ },
+ "empire/empirecitygenhousing1": {
+  "size": [
+   23,
+   21,
+   15
+  ],
+  "offset": [
+   11,
+   2,
+   14
+  ]
+ },
+ "empire/empirecitygenhousing2": {
+  "size": [
+   30,
+   24,
+   31
+  ],
+  "offset": [
+   16,
+   3,
+   30
+  ]
+ },
+ "empire/empirecitygenhousing3": {
+  "size": [
+   25,
+   21,
+   16
+  ],
+  "offset": [
+   13,
+   2,
+   15
+  ]
+ },
+ "empire/empirecitygenhousing4": {
+  "size": [
+   23,
+   24,
+   24
+  ],
+  "offset": [
+   13,
+   6,
+   23
+  ]
+ },
+ "empire/empiregitygenhousing5": {
+  "size": [
+   32,
+   26,
+   29
+  ],
+  "offset": [
+   14,
+   3,
+   28
+  ]
+ },
+ "empire/empirecitygenhousingandshrine": {
+  "size": [
+   36,
+   25,
+   32
+  ],
+  "offset": [
+   16,
+   3,
+   31
+  ]
+ },
+ "empire/empirecitygenmanufactory1": {
+  "size": [
+   33,
+   19,
+   21
+  ],
+  "offset": [
+   12,
+   3,
+   20
+  ]
+ },
+ "empire/empirecitygenmarketandhousing": {
+  "size": [
+   41,
+   22,
+   37
+  ],
+  "offset": [
+   19,
+   3,
+   36
+  ]
+ },
+ "empire/empirecitygenshopsbookblock": {
+  "size": [
+   39,
+   27,
+   21
+  ],
+  "offset": [
+   21,
+   7,
+   20
+  ]
+ },
+ "empire/empirecitygenthefountaininn": {
+  "size": [
+   43,
+   19,
+   28
+  ],
+  "offset": [
+   20,
+   2,
+   27
+  ]
+ },
+ "empire/empirecitygenwandasworkshop": {
+  "size": [
+   36,
+   23,
+   15
+  ],
+  "offset": [
+   19,
+   5,
+   14
+  ]
+ },
+ "empire/empirecitygeniretonsironworks": {
+  "size": [
+   17,
+   15,
+   17
+  ],
+  "offset": [
+   10,
+   5,
+   16
+  ]
+ },
+ "empire/empirecitygenarkwrightsmanufactory": {
+  "size": [
+   25,
+   17,
+   28
+  ],
+  "offset": [
+   13,
+   5,
+   27
+  ]
+ },
+ "empire/empirecitygensacredflameshrine": {
+  "size": [
+   23,
+   33,
+   23
+  ],
+  "offset": [
+   10,
+   5,
+   22
+  ]
+ },
+ "empire/empirecitygen2marketstalls": {
+  "size": [
+   14,
+   7,
+   8
+  ],
+  "offset": [
+   7,
+   2,
+   7
+  ]
+ },
+ "empire/empirecitygen3marketstalls": {
+  "size": [
+   28,
+   7,
+   8
+  ],
+  "offset": [
+   13,
+   2,
+   7
+  ]
+ },
+ "empire/empirecitygen4marketstalls": {
+  "size": [
+   23,
+   7,
+   8
+  ],
+  "offset": [
+   10,
+   2,
+   7
+  ]
+ },
+ "empire/empirecitygenpoorhouse1": {
+  "size": [
+   20,
+   16,
+   11
+  ],
+  "offset": [
+   9,
+   4,
+   10
+  ]
+ },
+ "empire/empirecitygenpoorhouse2": {
+  "size": [
+   12,
+   16,
+   15
+  ],
+  "offset": [
+   5,
+   4,
+   14
+  ]
+ },
+ "empire/empirecitygenpoorhouse3": {
+  "size": [
+   13,
+   14,
+   10
+  ],
+  "offset": [
+   6,
+   2,
+   9
+  ]
+ },
+ "empire/empirecitygenpoorhouse4": {
+  "size": [
+   15,
+   11,
+   16
+  ],
+  "offset": [
+   8,
+   2,
+   15
+  ]
+ },
+ "empire/empirecitygenstorehut1": {
+  "size": [
+   6,
+   8,
+   7
+  ],
+  "offset": [
+   2,
+   2,
+   6
+  ]
+ },
+ "empire/empirecitygenstorehut2": {
+  "size": [
+   6,
+   8,
+   7
+  ],
+  "offset": [
+   1,
+   2,
+   6
+  ]
+ },
+ "empire/empirecitygenwizardstowersmall": {
+  "size": [
+   19,
+   74,
+   19
+  ],
+  "offset": [
+   9,
+   11,
+   18
+  ]
+ },
+ "empire_walls/empirecitywallcornertower": {
+  "size": [
+   16,
+   31,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallordinarywall": {
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallmaingate": {
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallrightgate": {
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallleftgate": {
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallballistaewall": {
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallcatapultwall": {
+  "size": [
+   16,
+   19,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallordinarywalltower": {
+  "size": [
+   16,
+   28,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallrightgatetower": {
+  "size": [
+   16,
+   47,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallleftgatetower": {
+  "size": [
+   16,
+   47,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "empire_walls/empirecitywallballistaewalltower": {
+  "size": [
+   16,
+   31,
+   16
+  ],
+  "offset": [
+   15,
+   4,
+   15
+  ]
+ },
+ "nogg/noggtowngenmarketsquare": {
+  "size": [
+   28,
+   18,
+   27
+  ],
+  "offset": [
+   14,
+   6,
+   26
+  ]
+ },
+ "nogg/noggtowngenwellsquare": {
+  "size": [
+   23,
+   14,
+   23
+  ],
+  "offset": [
+   11,
+   5,
+   22
+  ]
+ },
+ "nogg/noggtowngencourtmagicianshouse": {
+  "size": [
+   32,
+   37,
+   23
+  ],
+  "offset": [
+   16,
+   7,
+   22
+  ]
+ },
+ "nogg/noggtowngentavern": {
+  "size": [
+   20,
+   24,
+   21
+  ],
+  "offset": [
+   9,
+   6,
+   20
+  ]
+ },
+ "nogg/noggtowngenmuckyduckinn": {
+  "size": [
+   37,
+   30,
+   36
+  ],
+  "offset": [
+   21,
+   6,
+   35
+  ]
+ },
+ "nogg/noggtowngenclocktower": {
+  "size": [
+   23,
+   58,
+   22
+  ],
+  "offset": [
+   11,
+   8,
+   21
+  ]
+ },
+ "nogg/noggtowngenmarketplace": {
+  "size": [
+   16,
+   9,
+   16
+  ],
+  "offset": [
+   7,
+   5,
+   15
+  ]
+ },
+ "nogg/noggtowngenroyalbank": {
+  "size": [
+   26,
+   38,
+   20
+  ],
+  "offset": [
+   14,
+   7,
+   19
+  ]
+ },
+ "nogg/noggtowngenhealthcare": {
+  "size": [
+   20,
+   18,
+   20
+  ],
+  "offset": [
+   10,
+   5,
+   19
+  ]
+ },
+ "nogg/noggtowngenthreelittlepigs": {
+  "size": [
+   17,
+   14,
+   16
+  ],
+  "offset": [
+   8,
+   5,
+   15
+  ]
+ },
+ "nogg/noggtowngenchurchsmall": {
+  "size": [
+   42,
+   31,
+   30
+  ],
+  "offset": [
+   21,
+   6,
+   29
+  ]
+ },
+ "nogg/noggtowngenshopgemsbop": {
+  "size": [
+   21,
+   14,
+   18
+  ],
+  "offset": [
+   3,
+   5,
+   11
+  ]
+ },
+ "nogg/noggtowngenhouse1": {
+  "size": [
+   16,
+   19,
+   17
+  ],
+  "offset": [
+   6,
+   6,
+   16
+  ]
+ },
+ "nogg/noggtowngenhouse2": {
+  "size": [
+   14,
+   14,
+   16
+  ],
+  "offset": [
+   6,
+   5,
+   15
+  ]
+ },
+ "nogg/noggtowngenhouse3": {
+  "size": [
+   16,
+   18,
+   17
+  ],
+  "offset": [
+   9,
+   5,
+   16
+  ]
+ },
+ "nogg/noggtowngenhouse4": {
+  "size": [
+   19,
+   14,
+   14
+  ],
+  "offset": [
+   8,
+   5,
+   13
+  ]
+ },
+ "nogg/noggtowngenhouse5": {
+  "size": [
+   19,
+   20,
+   26
+  ],
+  "offset": [
+   9,
+   7,
+   25
+  ]
+ },
+ "nogg/noggtowngenhouse6": {
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   8,
+   5,
+   15
+  ]
+ },
+ "nogg/noggtowngenhouse7": {
+  "size": [
+   9,
+   12,
+   11
+  ],
+  "offset": [
+   3,
+   5,
+   10
+  ]
+ },
+ "nogg/noggtowngenhouse8": {
+  "size": [
+   14,
+   15,
+   12
+  ],
+  "offset": [
+   6,
+   5,
+   11
+  ]
+ },
+ "nogg/noggtowngenhouse9": {
+  "size": [
+   17,
+   15,
+   17
+  ],
+  "offset": [
+   11,
+   5,
+   16
+  ]
+ },
+ "nogg/noggtowngenhouse10": {
+  "size": [
+   17,
+   15,
+   16
+  ],
+  "offset": [
+   7,
+   5,
+   15
+  ]
+ },
+ "nogg/noggtowngenhouse11": {
+  "size": [
+   14,
+   15,
+   15
+  ],
+  "offset": [
+   9,
+   5,
+   14
+  ]
+ },
+ "nogg/noggtowngenhouse12": {
+  "size": [
+   10,
+   15,
+   13
+  ],
+  "offset": [
+   5,
+   5,
+   12
+  ]
+ },
+ "nogg/noggtowngenhouse13": {
+  "size": [
+   8,
+   11,
+   8
+  ],
+  "offset": [
+   3,
+   5,
+   7
+  ]
+ },
+ "nogg/noggtowngenweapondealer": {
+  "size": [
+   19,
+   21,
+   26
+  ],
+  "offset": [
+   8,
+   8,
+   25
+  ]
+ },
+ "nogg/noggtowngenbakery": {
+  "size": [
+   16,
+   15,
+   15
+  ],
+  "offset": [
+   8,
+   5,
+   14
+  ]
+ },
+ "nogg/noggtowngenforge": {
+  "size": [
+   12,
+   13,
+   12
+  ],
+  "offset": [
+   6,
+   5,
+   11
+  ]
+ },
+ "nogg/noggtowngeninn": {
+  "size": [
+   21,
+   15,
+   26
+  ],
+  "offset": [
+   8,
+   5,
+   25
+  ]
+ },
+ "nogg/noggtowngenrestaurant": {
+  "size": [
+   16,
+   14,
+   16
+  ],
+  "offset": [
+   5,
+   5,
+   15
+  ]
+ },
+ "generic/towngenbirchtreemedium1": {
+  "size": [
+   11,
+   14,
+   12
+  ],
+  "offset": [
+   5,
+   2,
+   11
+  ]
+ },
+ "generic/towngenbirchtreelarge1": {
+  "size": [
+   17,
+   23,
+   17
+  ],
+  "offset": [
+   8,
+   5,
+   16
+  ]
+ },
+ "generic/towngenbirchtreesmall1": {
+  "size": [
+   7,
+   14,
+   8
+  ],
+  "offset": [
+   3,
+   3,
+   7
+  ]
+ },
+ "generic/towngenbirchtreetallthin": {
+  "size": [
+   9,
+   27,
+   10
+  ],
+  "offset": [
+   4,
+   3,
+   9
+  ]
+ },
+ "nogg/noggtowngenhenhouse": {
+  "size": [
+   8,
+   7,
+   7
+  ],
+  "offset": [
+   3,
+   2,
+   6
+  ]
+ },
+ "nogg/noggtowngenpigpen": {
+  "size": [
+   7,
+   6,
+   10
+  ],
+  "offset": [
+   3,
+   2,
+   9
+  ]
+ },
+ "nogg/noggtowngenstables": {
+  "size": [
+   9,
+   7,
+   8
+  ],
+  "offset": [
+   4,
+   2,
+   7
+  ]
+ },
+ "nogg/noggtowngenworkshed": {
+  "size": [
+   8,
+   7,
+   9
+  ],
+  "offset": [
+   4,
+   2,
+   8
+  ]
+ },
+ "nogg/noggtowngencharcoalburner": {
+  "size": [
+   23,
+   16,
+   39
+  ],
+  "offset": [
+   10,
+   3,
+   38
+  ]
+ },
+ "nogg/noggtowngenmediumfieldmixed": {
+  "size": [
+   17,
+   4,
+   13
+  ],
+  "offset": [
+   8,
+   2,
+   12
+  ]
+ },
+ "nogg/noggtowngenmediumfieldwheat": {
+  "size": [
+   17,
+   5,
+   13
+  ],
+  "offset": [
+   8,
+   3,
+   12
+  ]
+ },
+ "nogg/noggtowngenlargefieldwheat": {
+  "size": [
+   17,
+   4,
+   22
+  ],
+  "offset": [
+   8,
+   2,
+   21
+  ]
+ },
+ "nogg/noggtowngensmallfieldmixed": {
+  "size": [
+   13,
+   5,
+   11
+  ],
+  "offset": [
+   6,
+   3,
+   10
+  ]
+ },
+ "nogg/noggtowngenblacksmithandstables": {
+  "size": [
+   31,
+   17,
+   32
+  ],
+  "offset": [
+   14,
+   5,
+   31
+  ]
+ },
+ "nogg/noggtowngenhorsetrader": {
+  "size": [
+   19,
+   20,
+   14
+  ],
+  "offset": [
+   12,
+   6,
+   13
+  ]
+ },
+ "nogg/noggtowngenlumberjacks": {
+  "size": [
+   40,
+   19,
+   24
+  ],
+  "offset": [
+   16,
+   6,
+   23
+  ]
+ },
+ "nogg/noggtowngenwatermill": {
+  "size": [
+   20,
+   21,
+   23
+  ],
+  "offset": [
+   9,
+   6,
+   22
+  ]
+ },
+ "nogg/noggtowngenwindmill": {
+  "size": [
+   31,
+   33,
+   26
+  ],
+  "offset": [
+   15,
+   6,
+   25
+  ]
+ },
+ "nogg/noggtowngenappleorchardrustic": {
+  "size": [
+   16,
+   13,
+   13
+  ],
+  "offset": [
+   6,
+   6,
+   12
+  ]
+ },
+ "generic/towngenbirchtreevillagepond": {
+  "size": [
+   18,
+   27,
+   19
+  ],
+  "offset": [
+   9,
+   3,
+   17
+  ]
+ },
+ "nogg/noggtowngenarborist": {
+  "size": [
+   46,
+   37,
+   39
+  ],
+  "offset": [
+   20,
+   6,
+   38
+  ]
+ },
+ "nogg/noggtowngenlamppost": {
+  "size": [
+   3,
+   8,
+   3
+  ],
+  "offset": [
+   1,
+   2,
+   2
+  ]
+ },
+ "nogg/noggtowngentownhall": {
+  "size": [
+   31,
+   62,
+   21
+  ],
+  "offset": [
+   19,
+   6,
+   20
+  ]
+ },
+ "nogg/noggtowngenunseenuniversity": {
+  "size": [
+   31,
+   44,
+   34
+  ],
+  "offset": [
+   15,
+   11,
+   33
+  ]
+ },
+ "nogg_walls/noggcitywallscorner": {
+  "size": [
+   16,
+   16,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallsstraightsection": {
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallsgate": {
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallsrgate": {
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallslgate": {
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallssupplysection": {
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallsstairssection": {
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallsballistaewall": {
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallsleftgatetower": {
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallsrightgatetower": {
+  "size": [
+   16,
+   17,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "nogg_walls/noggcitywallshorntowerwall": {
+  "size": [
+   16,
+   20,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "norska/norskatowngenthingmeetingplace": {
+  "size": [
+   19,
+   27,
+   25
+  ],
+  "offset": [
+   10,
+   4,
+   24
+  ]
+ },
+ "norska/norskatowngenmainwaystone": {
+  "size": [
+   11,
+   19,
+   11
+  ],
+  "offset": [
+   5,
+   5,
+   10
+  ]
+ },
+ "norska/norskatowngenmarketplace": {
+  "size": [
+   17,
+   9,
+   17
+  ],
+  "offset": [
+   8,
+   5,
+   16
+  ]
+ },
+ "norska/norskatowngencouncilhouse": {
+  "size": [
+   19,
+   18,
+   20
+  ],
+  "offset": [
+   9,
+   5,
+   19
+  ]
+ },
+ "norska/norskatowngenmagetower": {
+  "size": [
+   11,
+   34,
+   11
+  ],
+  "offset": [
+   5,
+   7,
+   10
+  ]
+ },
+ "norska/norskatowngentavernbaldursbladdered": {
+  "size": [
+   15,
+   20,
+   18
+  ],
+  "offset": [
+   9,
+   7,
+   17
+  ]
+ },
+ "norska/norskatowngentavernwodinsrest": {
+  "size": [
+   28,
+   15,
+   20
+  ],
+  "offset": [
+   9,
+   6,
+   19
+  ]
+ },
+ "norska/norskatowngengrainstore": {
+  "size": [
+   14,
+   23,
+   15
+  ],
+  "offset": [
+   7,
+   7,
+   14
+  ]
+ },
+ "norska/norskatowngenmeetinghall": {
+  "size": [
+   20,
+   28,
+   20
+  ],
+  "offset": [
+   9,
+   7,
+   19
+  ]
+ },
+ "norska/norskatowngenadventurershouse": {
+  "size": [
+   22,
+   28,
+   22
+  ],
+  "offset": [
+   11,
+   7,
+   21
+  ]
+ },
+ "norska/norskatowngenbloodjarlshouse": {
+  "size": [
+   17,
+   22,
+   17
+  ],
+  "offset": [
+   8,
+   7,
+   16
+  ]
+ },
+ "norska/norskatowngenblacksmithssmall": {
+  "size": [
+   9,
+   14,
+   16
+  ],
+  "offset": [
+   4,
+   6,
+   15
+  ]
+ },
+ "norska/norskatowngenhouse1": {
+  "size": [
+   14,
+   17,
+   11
+  ],
+  "offset": [
+   5,
+   6,
+   10
+  ]
+ },
+ "norska/norskatowngenhouse2": {
+  "size": [
+   11,
+   55,
+   15
+  ],
+  "offset": [
+   6,
+   6,
+   14
+  ]
+ },
+ "norska/norskatowngenhouse3": {
+  "size": [
+   15,
+   14,
+   12
+  ],
+  "offset": [
+   6,
+   5,
+   11
+  ]
+ },
+ "norska/norskatowngenhovel1": {
+  "size": [
+   7,
+   10,
+   8
+  ],
+  "offset": [
+   3,
+   4,
+   7
+  ]
+ },
+ "norska/norskatowngenhovel2": {
+  "size": [
+   12,
+   11,
+   9
+  ],
+  "offset": [
+   5,
+   4,
+   8
+  ]
+ },
+ "norska/norskatowngenhovel3": {
+  "size": [
+   17,
+   11,
+   9
+  ],
+  "offset": [
+   9,
+   4,
+   10
+  ]
+ },
+ "norska/norskatowngenhovel4": {
+  "size": [
+   14,
+   9,
+   9
+  ],
+  "offset": [
+   7,
+   4,
+   8
+  ]
+ },
+ "norska/norskatowngencraftsmancarpenterspruce": {
+  "size": [
+   25,
+   14,
+   15
+  ],
+  "offset": [
+   14,
+   5,
+   14
+  ]
+ },
+ "norska/norskatowngencraftsmanjewel": {
+  "size": [
+   26,
+   14,
+   13
+  ],
+  "offset": [
+   15,
+   5,
+   12
+  ]
+ },
+ "norska/norskatowngencraftsmanpottery": {
+  "size": [
+   13,
+   15,
+   27
+  ],
+  "offset": [
+   6,
+   5,
+   26
+  ]
+ },
+ "norska/norskatowngencraftsmantanneryzawa": {
+  "size": [
+   26,
+   15,
+   12
+  ],
+  "offset": [
+   14,
+   5,
+   11
+  ]
+ },
+ "norska/norskatowngenstonetrader": {
+  "size": [
+   15,
+   15,
+   12
+  ],
+  "offset": [
+   7,
+   8,
+   11
+  ]
+ },
+ "norska/norskatowngenmarketchipsanddrinks": {
+  "size": [
+   14,
+   11,
+   13
+  ],
+  "offset": [
+   6,
+   4,
+   12
+  ]
+ },
+ "norska/norskatowngenmarketstalls1": {
+  "size": [
+   38,
+   6,
+   11
+  ],
+  "offset": [
+   19,
+   2,
+   10
+  ]
+ },
+ "norska/norskatowngenmarketstalls2": {
+  "size": [
+   36,
+   6,
+   10
+  ],
+  "offset": [
+   14,
+   2,
+   9
+  ]
+ },
+ "norska/norskatowngenmarkettavern": {
+  "size": [
+   15,
+   13,
+   15
+  ],
+  "offset": [
+   7,
+   6,
+   14
+  ]
+ },
+ "norska/norskatowngenblacksmithsmedium": {
+  "size": [
+   17,
+   15,
+   14
+  ],
+  "offset": [
+   7,
+   6,
+   13
+  ]
+ },
+ "norska/norskatowngenstables": {
+  "size": [
+   9,
+   7,
+   8
+  ],
+  "offset": [
+   6,
+   2,
+   7
+  ]
+ },
+ "norska/norskatowngenworkshed": {
+  "size": [
+   9,
+   7,
+   8
+  ],
+  "offset": [
+   2,
+   2,
+   7
+  ]
+ },
+ "norska/norskatowngenpigpen": {
+  "size": [
+   10,
+   6,
+   7
+  ],
+  "offset": [
+   1,
+   2,
+   6
+  ]
+ },
+ "norska/norskatowngenhenhouse": {
+  "size": [
+   8,
+   7,
+   7
+  ],
+  "offset": [
+   2,
+   2,
+   6
+  ]
+ },
+ "norska/norskatowngenwoodpile": {
+  "size": [
+   15,
+   4,
+   5
+  ],
+  "offset": [
+   8,
+   2,
+   4
+  ]
+ },
+ "generic/towngensprucelarge1": {
+  "size": [
+   11,
+   22,
+   14
+  ],
+  "offset": [
+   5,
+   3,
+   13
+  ]
+ },
+ "generic/towngensprucelarge2": {
+  "size": [
+   7,
+   20,
+   8
+  ],
+  "offset": [
+   3,
+   4,
+   7
+  ]
+ },
+ "generic/towngensprucelarge3": {
+  "size": [
+   15,
+   30,
+   14
+  ],
+  "offset": [
+   7,
+   5,
+   13
+  ]
+ },
+ "generic/towngensprucemedium1": {
+  "size": [
+   11,
+   22,
+   10
+  ],
+  "offset": [
+   5,
+   3,
+   9
+  ]
+ },
+ "generic/towngensprucesmall1": {
+  "size": [
+   9,
+   13,
+   7
+  ],
+  "offset": [
+   4,
+   2,
+   6
+  ]
+ },
+ "generic/towngensprucesmall2": {
+  "size": [
+   8,
+   15,
+   9
+  ],
+  "offset": [
+   4,
+   3,
+   8
+  ]
+ },
+ "norska/norskatowngenfieldlarge": {
+  "size": [
+   9,
+   5,
+   13
+  ],
+  "offset": [
+   3,
+   3,
+   12
+  ]
+ },
+ "norska/norskatowngenfieldsmall": {
+  "size": [
+   9,
+   5,
+   7
+  ],
+  "offset": [
+   3,
+   2,
+   6
+  ]
+ },
+ "norska/norskatowngenbarn": {
+  "size": [
+   15,
+   16,
+   17
+  ],
+  "offset": [
+   8,
+   5,
+   16
+  ]
+ },
+ "norska/norskatowngenpeasantfarmtiny": {
+  "size": [
+   9,
+   12,
+   16
+  ],
+  "offset": [
+   5,
+   6,
+   15
+  ]
+ },
+ "norska/norskatowngenmine": {
+  "size": [
+   14,
+   54,
+   25
+  ],
+  "offset": [
+   7,
+   35,
+   24
+  ]
+ },
+ "norska/norskatowngenfeastinghall": {
+  "size": [
+   20,
+   12,
+   11
+  ],
+  "offset": [
+   11,
+   3,
+   10
+  ]
+ },
+ "norska/norskatowngenbeacontower": {
+  "size": [
+   14,
+   27,
+   16
+  ],
+  "offset": [
+   5,
+   7,
+   15
+  ]
+ },
+ "norska/norskatowngenguardtower": {
+  "size": [
+   15,
+   39,
+   16
+  ],
+  "offset": [
+   7,
+   7,
+   15
+  ]
+ },
+ "norska/norskatowngenlumberjacklarge": {
+  "size": [
+   22,
+   16,
+   22
+  ],
+  "offset": [
+   7,
+   7,
+   21
+  ]
+ },
+ "generic/towngensprucevillagepond": {
+  "size": [
+   16,
+   22,
+   14
+  ],
+  "offset": [
+   9,
+   3,
+   13
+  ]
+ },
+ "norska/norskatowngenlamppost": {
+  "size": [
+   3,
+   9,
+   3
+  ],
+  "offset": [
+   2,
+   2,
+   2
+  ]
+ },
+ "norska/norskatowngenbreweryaleestriuderustic": {
+  "size": [
+   26,
+   21,
+   19
+  ],
+  "offset": [
+   12,
+   5,
+   18
+  ]
+ },
+ "norska/norskatowngencraftsmanglassworker": {
+  "size": [
+   22,
+   17,
+   13
+  ],
+  "offset": [
+   15,
+   5,
+   12
+  ]
+ },
+ "norska/norskatowngencraftsmanboat": {
+  "size": [
+   31,
+   16,
+   19
+  ],
+  "offset": [
+   20,
+   5,
+   18
+  ]
+ },
+ "norska/norskatowngenberserkertraining": {
+  "size": [
+   13,
+   14,
+   18
+  ],
+  "offset": [
+   6,
+   7,
+   17
+  ]
+ },
+ "norska/norskatowngenlumberjacksmall": {
+  "size": [
+   18,
+   14,
+   15
+  ],
+  "offset": [
+   7,
+   5,
+   14
+  ]
+ },
+ "norska_walls/norskatownwallcorner": {
+  "size": [
+   16,
+   22,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "norska_walls/norskatownwallstraight": {
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "norska_walls/norskatownwallgate": {
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "norska_walls/norskatownwallgate_r": {
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "norska_walls/norskatownwallgate_l": {
+  "size": [
+   16,
+   13,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "norska_walls/norskatownwalltower": {
+  "size": [
+   16,
+   22,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "sarkonid/sarkonidtowngentownhall": {
+  "size": [
+   24,
+   29,
+   24
+  ],
+  "offset": [
+   12,
+   5,
+   23
+  ]
+ },
+ "sarkonid/sarkonidtowngenmainoasis": {
+  "size": [
+   15,
+   17,
+   22
+  ],
+  "offset": [
+   8,
+   5,
+   21
+  ]
+ },
+ "generic/sarkonidtowngenwaystone": {
+  "size": [
+   13,
+   23,
+   13
+  ],
+  "offset": [
+   6,
+   5,
+   12
+  ]
+ },
+ "sarkonid/sarkonidtowngenmarketsquare": {
+  "size": [
+   24,
+   16,
+   24
+  ],
+  "offset": [
+   11,
+   5,
+   23
+  ]
+ },
+ "sarkonid/sarkonidtowngeninn": {
+  "size": [
+   26,
+   17,
+   33
+  ],
+  "offset": [
+   14,
+   5,
+   31
+  ]
+ },
+ "sarkonid/sarkonidtowngenmainchurch": {
+  "size": [
+   24,
+   31,
+   24
+  ],
+  "offset": [
+   11,
+   5,
+   23
+  ]
+ },
+ "sarkonid/sarkonidtowngenbarracks": {
+  "size": [
+   24,
+   24,
+   24
+  ],
+  "offset": [
+   8,
+   5,
+   23
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse1": {
+  "size": [
+   9,
+   11,
+   9
+  ],
+  "offset": [
+   6,
+   5,
+   8
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse2": {
+  "size": [
+   15,
+   21,
+   14
+  ],
+  "offset": [
+   10,
+   5,
+   13
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse3": {
+  "size": [
+   22,
+   18,
+   14
+  ],
+  "offset": [
+   10,
+   5,
+   13
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse4": {
+  "size": [
+   17,
+   14,
+   14
+  ],
+  "offset": [
+   6,
+   5,
+   13
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse5": {
+  "size": [
+   9,
+   10,
+   8
+  ],
+  "offset": [
+   5,
+   5,
+   7
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse6": {
+  "size": [
+   6,
+   11,
+   16
+  ],
+  "offset": [
+   1,
+   5,
+   15
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse7": {
+  "size": [
+   21,
+   21,
+   16
+  ],
+  "offset": [
+   9,
+   5,
+   15
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse8": {
+  "size": [
+   9,
+   21,
+   8
+  ],
+  "offset": [
+   3,
+   5,
+   7
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse9": {
+  "size": [
+   16,
+   15,
+   18
+  ],
+  "offset": [
+   7,
+   5,
+   16
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse10": {
+  "size": [
+   16,
+   19,
+   28
+  ],
+  "offset": [
+   10,
+   5,
+   27
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse11": {
+  "size": [
+   9,
+   14,
+   9
+  ],
+  "offset": [
+   4,
+   5,
+   8
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse12": {
+  "size": [
+   15,
+   14,
+   9
+  ],
+  "offset": [
+   10,
+   5,
+   8
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse13": {
+  "size": [
+   20,
+   20,
+   15
+  ],
+  "offset": [
+   11,
+   5,
+   14
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse14": {
+  "size": [
+   9,
+   10,
+   16
+  ],
+  "offset": [
+   4,
+   5,
+   1
+  ]
+ },
+ "sarkonid/sarkonidtowngenhouse15": {
+  "size": [
+   16,
+   14,
+   15
+  ],
+  "offset": [
+   7,
+   5,
+   14
+  ]
+ },
+ "sarkonid/sarkonidtowngenguardtower": {
+  "size": [
+   10,
+   19,
+   10
+  ],
+  "offset": [
+   4,
+   5,
+   9
+  ]
+ },
+ "sarkonid/sarkonidtowngenminichurch": {
+  "size": [
+   25,
+   18,
+   13
+  ],
+  "offset": [
+   12,
+   5,
+   12
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillchickenpen": {
+  "size": [
+   7,
+   7,
+   7
+  ],
+  "offset": [
+   3,
+   5,
+   6
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillcowpen": {
+  "size": [
+   7,
+   8,
+   9
+  ],
+  "offset": [
+   2,
+   5,
+   8
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillpigpen": {
+  "size": [
+   7,
+   8,
+   7
+  ],
+  "offset": [
+   2,
+   5,
+   6
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillfield1": {
+  "size": [
+   9,
+   8,
+   13
+  ],
+  "offset": [
+   4,
+   5,
+   12
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillfield2": {
+  "size": [
+   9,
+   8,
+   9
+  ],
+  "offset": [
+   4,
+   5,
+   8
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillfield3": {
+  "size": [
+   9,
+   8,
+   9
+  ],
+  "offset": [
+   4,
+   5,
+   8
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillfield4rustic": {
+  "size": [
+   13,
+   8,
+   11
+  ],
+  "offset": [
+   6,
+   5,
+   10
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillfield5rustic": {
+  "size": [
+   11,
+   8,
+   18
+  ],
+  "offset": [
+   5,
+   5,
+   17
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillhayshack": {
+  "size": [
+   5,
+   8,
+   4
+  ],
+  "offset": [
+   2,
+   5,
+   3
+  ]
+ },
+ "sarkonid/sarkonidtowngenfilllamppost2": {
+  "size": [
+   3,
+   10,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "sarkonid/sarkonidtowngenfilllamppost1": {
+  "size": [
+   3,
+   10,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillllama1parking": {
+  "size": [
+   7,
+   10,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillllama2parking1": {
+  "size": [
+   10,
+   10,
+   6
+  ],
+  "offset": [
+   4,
+   5,
+   5
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillllama2parking2": {
+  "size": [
+   7,
+   10,
+   9
+  ],
+  "offset": [
+   3,
+   5,
+   8
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillllama3parking": {
+  "size": [
+   12,
+   10,
+   7
+  ],
+  "offset": [
+   7,
+   5,
+   6
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillpalmtree": {
+  "size": [
+   7,
+   14,
+   7
+  ],
+  "offset": [
+   3,
+   5,
+   6
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillpalmtree2": {
+  "size": [
+   7,
+   14,
+   7
+  ],
+  "offset": [
+   3,
+   5,
+   6
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillpicnic": {
+  "size": [
+   7,
+   9,
+   8
+  ],
+  "offset": [
+   3,
+   5,
+   7
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillwatertank1": {
+  "size": [
+   6,
+   10,
+   6
+  ],
+  "offset": [
+   3,
+   5,
+   5
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillwatertank2": {
+  "size": [
+   5,
+   10,
+   5
+  ],
+  "offset": [
+   2,
+   5,
+   4
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillworkshed": {
+  "size": [
+   9,
+   9,
+   6
+  ],
+  "offset": [
+   4,
+   5,
+   5
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillcacti": {
+  "size": [
+   3,
+   8,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "sarkonid/sarkonidtowngenfillwell": {
+  "size": [
+   6,
+   9,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "sarkonid/sarkonidtowngenlamp": {
+  "size": [
+   1,
+   5,
+   1
+  ],
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "sarkonid_walls/sarkonidgentownwallcorner": {
+  "size": [
+   16,
+   25,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "sarkonid_walls/sarkonidgentownwallgate": {
+  "size": [
+   16,
+   16,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "sarkonid_walls/sarkonidgentownwallgater": {
+  "size": [
+   16,
+   16,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "sarkonid_walls/sarkonidgentownwallgatel": {
+  "size": [
+   16,
+   16,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "sarkonid_walls/sarkonidgentownwallstairs": {
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "sarkonid_walls/sarkonidgentownwallstraight": {
+  "size": [
+   16,
+   12,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "sarkonid_walls/sarkonidgentownwalltower": {
+  "size": [
+   16,
+   25,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "undead/undeadcemetarychapelmain": {
+  "size": [
+   18,
+   30,
+   18
+  ],
+  "offset": [
+   11,
+   5,
+   17
+  ]
+ },
+ "undead/undeadcemetarysfxtower": {
+  "size": [
+   13,
+   55,
+   16
+  ],
+  "offset": [
+   6,
+   15,
+   15
+  ]
+ },
+ "undead/undeadcemetarysmallcatacombsmain": {
+  "size": [
+   11,
+   21,
+   13
+  ],
+  "offset": [
+   4,
+   8,
+   12
+  ]
+ },
+ "undead/undeadcemetarymausoleum1": {
+  "size": [
+   8,
+   10,
+   12
+  ],
+  "offset": [
+   4,
+   5,
+   11
+  ]
+ },
+ "undead/undeadcemeterymausoleum2": {
+  "size": [
+   32,
+   15,
+   32
+  ],
+  "offset": [
+   16,
+   9,
+   26
+  ]
+ },
+ "undead/undeadcemetarystatuelordmortis": {
+  "size": [
+   10,
+   24,
+   7
+  ],
+  "offset": [
+   4,
+   9,
+   6
+  ]
+ },
+ "undead/undeadcemetaryspiretower": {
+  "size": [
+   6,
+   38,
+   6
+  ],
+  "offset": [
+   2,
+   10,
+   5
+  ]
+ },
+ "undead/undeadcemetaryskeletonfountain": {
+  "size": [
+   25,
+   27,
+   13
+  ],
+  "offset": [
+   12,
+   13,
+   12
+  ]
+ },
+ "undead/undeadcemetarygogboneknighttower": {
+  "size": [
+   16,
+   37,
+   16
+  ],
+  "offset": [
+   5,
+   15,
+   15
+  ]
+ },
+ "undead/undeadcemetarygargoyletower": {
+  "size": [
+   9,
+   27,
+   9
+  ],
+  "offset": [
+   4,
+   9,
+   8
+  ]
+ },
+ "undead/undeadcemetarysimplegrave1": {
+  "size": [
+   3,
+   7,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave2": {
+  "size": [
+   3,
+   7,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave3": {
+  "size": [
+   3,
+   7,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave4": {
+  "size": [
+   3,
+   7,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave5": {
+  "size": [
+   3,
+   7,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave6": {
+  "size": [
+   5,
+   7,
+   3
+  ],
+  "offset": [
+   4,
+   5,
+   1
+  ]
+ },
+ "undead/undeadcemetarysimplegrave7": {
+  "size": [
+   3,
+   8,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave8": {
+  "size": [
+   3,
+   8,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave9": {
+  "size": [
+   4,
+   7,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave10": {
+  "size": [
+   4,
+   7,
+   5
+  ],
+  "offset": [
+   1,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetarysimplegrave11": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave12": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave13": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave14": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave15": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave16": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave17": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave18": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave19": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarysimplegrave20": {
+  "size": [
+   5,
+   7,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetaryfamilygrave1": {
+  "size": [
+   6,
+   10,
+   7
+  ],
+  "offset": [
+   2,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfamilygrave2": {
+  "size": [
+   6,
+   10,
+   7
+  ],
+  "offset": [
+   2,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfamilygrave3": {
+  "size": [
+   6,
+   10,
+   7
+  ],
+  "offset": [
+   2,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfamilygrave4": {
+  "size": [
+   6,
+   10,
+   7
+  ],
+  "offset": [
+   2,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfamilygrave5": {
+  "size": [
+   6,
+   9,
+   7
+  ],
+  "offset": [
+   2,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfamilygrave6": {
+  "size": [
+   7,
+   10,
+   6
+  ],
+  "offset": [
+   6,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryfamilygravelarge1": {
+  "size": [
+   7,
+   10,
+   10
+  ],
+  "offset": [
+   3,
+   5,
+   9
+  ]
+ },
+ "undead/undeadcemetaryfamilygravelarge2": {
+  "size": [
+   7,
+   12,
+   10
+  ],
+  "offset": [
+   3,
+   5,
+   9
+  ]
+ },
+ "undead/undeadcemetaryfamilygravelarge3": {
+  "size": [
+   7,
+   10,
+   10
+  ],
+  "offset": [
+   3,
+   5,
+   9
+  ]
+ },
+ "undead/undeadcemetaryfamilygravelarge4": {
+  "size": [
+   7,
+   11,
+   10
+  ],
+  "offset": [
+   3,
+   5,
+   9
+  ]
+ },
+ "undead/undeadcemetaryfamilygravelarge5": {
+  "size": [
+   7,
+   14,
+   10
+  ],
+  "offset": [
+   3,
+   5,
+   9
+  ]
+ },
+ "undead/undeadcemetaryfamilygravelarge6": {
+  "size": [
+   7,
+   12,
+   10
+  ],
+  "offset": [
+   3,
+   5,
+   9
+  ]
+ },
+ "undead/undeadcemetaryfamilygravelarge7": {
+  "size": [
+   7,
+   13,
+   10
+  ],
+  "offset": [
+   3,
+   5,
+   9
+  ]
+ },
+ "undead/undeadcemetaryawgravelv1": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryawgravelv2": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryawgravelv3": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryawgravelv4": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryawgrave1": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   0
+  ]
+ },
+ "undead/undeadcemetaryawgrave2": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   0
+  ]
+ },
+ "undead/undeadcemetaryawgrave3": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   0,
+   5,
+   1
+  ]
+ },
+ "undead/undeadcemetaryawgrave4": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   2,
+   5,
+   1
+  ]
+ },
+ "undead/undeadcemetarygraveunderground1": {
+  "size": [
+   5,
+   8,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarygraveunderground2": {
+  "size": [
+   5,
+   8,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarygraveunderground3": {
+  "size": [
+   5,
+   8,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarygraveunderground4": {
+  "size": [
+   5,
+   8,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarygraveunderground5": {
+  "size": [
+   5,
+   8,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetarygraveunderground6": {
+  "size": [
+   6,
+   8,
+   5
+  ],
+  "offset": [
+   5,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetarygraveunderground7": {
+  "size": [
+   5,
+   8,
+   6
+  ],
+  "offset": [
+   2,
+   5,
+   5
+  ]
+ },
+ "undead/undeadcemetaryfill1": {
+  "size": [
+   1,
+   1,
+   1
+  ],
+  "offset": [
+   0,
+   1,
+   0
+  ]
+ },
+ "undead/undeadcemetaryfill2": {
+  "size": [
+   1,
+   1,
+   1
+  ],
+  "offset": [
+   0,
+   1,
+   0
+  ]
+ },
+ "undead/undeadcemetaryfill3": {
+  "size": [
+   1,
+   1,
+   1
+  ],
+  "offset": [
+   0,
+   1,
+   0
+  ]
+ },
+ "undead/undeadcemetaryfillskull1": {
+  "size": [
+   1,
+   3,
+   1
+  ],
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "undead/undeadcemetaryfillskull2": {
+  "size": [
+   1,
+   2,
+   1
+  ],
+  "offset": [
+   0,
+   0,
+   0
+  ]
+ },
+ "undead/undeadcemetaryawgravemv1": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryawgravemv2": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryawgravemv3": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryawgravemv4": {
+  "size": [
+   3,
+   6,
+   3
+  ],
+  "offset": [
+   1,
+   5,
+   2
+  ]
+ },
+ "undead/undeadcemetaryfillfountain1": {
+  "size": [
+   7,
+   7,
+   7
+  ],
+  "offset": [
+   3,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfillfountain1filled": {
+  "size": [
+   7,
+   8,
+   7
+  ],
+  "offset": [
+   3,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfilltree1": {
+  "size": [
+   5,
+   10,
+   5
+  ],
+  "offset": [
+   2,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetaryfilltree2": {
+  "size": [
+   7,
+   11,
+   7
+  ],
+  "offset": [
+   3,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfilltree3": {
+  "size": [
+   6,
+   12,
+   5
+  ],
+  "offset": [
+   3,
+   5,
+   4
+  ]
+ },
+ "undead/undeadcemetaryfilltree4": {
+  "size": [
+   6,
+   13,
+   7
+  ],
+  "offset": [
+   2,
+   5,
+   6
+  ]
+ },
+ "undead/undeadcemetaryfilltree5": {
+  "size": [
+   9,
+   17,
+   9
+  ],
+  "offset": [
+   4,
+   5,
+   8
+  ]
+ },
+ "undead/undeadcemetarychurchmain": {
+  "size": [
+   17,
+   47,
+   17
+  ],
+  "offset": [
+   8,
+   5,
+   16
+  ]
+ },
+ "undead/undeadcemeterymausoleum": {
+  "size": [
+   32,
+   24,
+   32
+  ],
+  "offset": [
+   18,
+   18,
+   21
+  ]
+ },
+ "undead/undeadcemetarycatacombsmain": {
+  "size": [
+   24,
+   28,
+   30
+  ],
+  "offset": [
+   11,
+   12,
+   29
+  ]
+ },
+ "undead/undeadcemetarymausoleum2": {
+  "size": [
+   8,
+   10,
+   12
+  ],
+  "offset": [
+   4,
+   5,
+   11
+  ]
+ },
+ "undead/undeadcemetarymausoleum3": {
+  "size": [
+   10,
+   11,
+   12
+  ],
+  "offset": [
+   5,
+   5,
+   11
+  ]
+ },
+ "undead/undeadcemetarymausoleum4": {
+  "size": [
+   7,
+   12,
+   13
+  ],
+  "offset": [
+   3,
+   5,
+   11
+  ]
+ },
+ "undead/undeadcemetarymausoleum5": {
+  "size": [
+   11,
+   16,
+   12
+  ],
+  "offset": [
+   5,
+   5,
+   11
+  ]
+ },
+ "undead/undeadcemetarymausoleum6": {
+  "size": [
+   10,
+   13,
+   11
+  ],
+  "offset": [
+   4,
+   5,
+   10
+  ]
+ },
+ "undead/undeadcemetaryfillfountain2": {
+  "size": [
+   9,
+   9,
+   9
+  ],
+  "offset": [
+   4,
+   5,
+   8
+  ]
+ },
+ "undead/undeadcemetaryfillfountain2filled": {
+  "size": [
+   9,
+   10,
+   9
+  ],
+  "offset": [
+   4,
+   5,
+   8
+  ]
+ },
+ "undead_walls/undeadcemetarywallstraight": {
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ]
+ },
+ "undead_walls/undeadcemetarywallstraightbroke": {
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ]
+ },
+ "undead_walls/undeadcemetarywallcorner": {
+  "size": [
+   16,
+   10,
+   16
+  ],
+  "offset": [
+   15,
+   5,
+   15
+  ]
+ },
+ "undead_walls/undeadcemetarywallgate": {
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ]
+ },
+ "undead_walls/undeadcemetarywallgatel": {
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ]
+ },
+ "undead_walls/undeadcemetarywallgater": {
+  "size": [
+   16,
+   10,
+   8
+  ],
+  "offset": [
+   15,
+   5,
+   7
+  ]
+ }
+}

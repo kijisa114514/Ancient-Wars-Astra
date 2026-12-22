@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "awr:block/structure/orc_totem_front_2_lit",
+    "down": "awr:block/structure/totem_bottom",
+    "up": "awr:block/structure/totem_top_2",
+    "north": "awr:block/structure/orc_totem_front_2_lit",
+    "south": "awr:block/structure/orc_totem_front_2_lit",
+    "west": "awr:block/structure/totem_side_2",
+    "east": "awr:block/structure/totem_side_2"
+  }
+}

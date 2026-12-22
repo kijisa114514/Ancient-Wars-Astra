@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "awr:block/foundry"
+    },
+    "facing=east": {
+      "model": "awr:block/foundry",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "awr:block/foundry",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "awr:block/foundry",
+      "y": 270
+    }
+  }
+}

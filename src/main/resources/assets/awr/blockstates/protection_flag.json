@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "awr:block/protection_flag"
+    }
+  }
+}

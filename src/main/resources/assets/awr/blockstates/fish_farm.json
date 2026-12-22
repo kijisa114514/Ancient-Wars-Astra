@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "awr:block/fish_farm"
+    },
+    "facing=east": {
+      "model": "awr:block/fish_farm",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "awr:block/fish_farm",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "awr:block/fish_farm",
+      "y": 270
+    }
+  }
+}

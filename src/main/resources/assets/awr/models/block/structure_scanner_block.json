@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/cube","textures":{"particle":"awr:block/structure/scanner_front","down":"awr:block/structure/scanner_top","up":"awr:block/structure/scanner_top","north":"awr:block/structure/scanner_front","south":"awr:block/structure/scanner_rear","west":"awr:block/structure/scanner_right","east":"awr:block/structure/scanner_left"}}

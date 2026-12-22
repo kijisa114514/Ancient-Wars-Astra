@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "awr:block/automation/crop_farm_north",
+    "down": "awr:block/automation/crop_farm_down",
+    "up": "awr:block/automation/crop_farm_up",
+    "north": "awr:block/automation/crop_farm_north",
+    "south": "awr:block/automation/crop_farm_south",
+    "west": "awr:block/automation/crop_farm_west",
+    "east": "awr:block/automation/crop_farm_east"
+  }
+}

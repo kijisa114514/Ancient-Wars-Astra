@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "awr:ballista_mobile_turret_tier_3"}, {"item": "minecraft:iron_block"}, {"item": "minecraft:iron_block"}], "result": {"id": "awr:ballista_mobile_turret_tier_4", "count": 1}}

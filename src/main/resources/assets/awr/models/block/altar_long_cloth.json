@@ -1,0 +1,36 @@
+{
+    "parent": "block/block",
+    "textures": {
+        "bottom": "awr:block/structure/altar_long_cloth_bottom",
+        "top": "awr:block/structure/altar_long_cloth_top",
+        "side": "awr:block/structure/altar_long_cloth_side",
+        "top_overlay": "awr:block/structure/altar_long_cloth_top_overlay",
+        "side_overlay": "awr:block/structure/altar_long_cloth_side_overlay",
+        "particle": "#side"
+    },
+    "elements": [
+        {
+            "from": [0, 0, 0],
+            "to": [16, 16, 16],
+            "faces": {
+                "down": {"texture": "#bottom", "cullface": "down"},
+                "up": {"texture": "#top", "cullface": "up"},
+                "north": {"texture": "#side", "cullface": "north"},
+                "south": {"texture": "#side", "cullface": "south"},
+                "west": {"texture": "#side", "cullface": "west"},
+                "east": {"texture": "#side", "cullface": "east"}
+            }
+        },
+        {
+            "from": [0, 0, 0],
+            "to": [16, 16, 16],
+            "faces": {
+                "up": {"texture": "#top_overlay", "cullface": "up", "tintindex": 0},
+                "north": {"texture": "#side_overlay", "cullface": "north", "tintindex": 0},
+                "south": {"texture": "#side_overlay", "cullface": "south", "tintindex": 0},
+                "west": {"texture": "#side_overlay", "cullface": "west", "tintindex": 0},
+                "east": {"texture": "#side_overlay", "cullface": "east", "tintindex": 0}
+            }
+        }
+    ]
+}

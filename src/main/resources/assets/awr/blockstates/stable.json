@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "awr:block/stable"
+    },
+    "facing=east": {
+      "model": "awr:block/stable",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "awr:block/stable",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "awr:block/stable",
+      "y": 270
+    }
+  }
+}

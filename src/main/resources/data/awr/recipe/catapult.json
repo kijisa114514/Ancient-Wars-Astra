@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "awr:rough_wood" },
+    { "item": "awr:torsion_unit" },
+    { "item": "awr:torsion_unit" },
+    { "item": "awr:torsion_unit" },
+    { "item": "awr:equipment_bay" }
+  ],
+  "result": { "id": "awr:catapult", "count": 1 }
+}

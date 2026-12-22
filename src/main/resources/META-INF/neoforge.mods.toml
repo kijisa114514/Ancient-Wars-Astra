@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+issueTrackerURL=""
+
+[[mods]]
+modId="awr"
+version="0.1.0"
+displayName="AWR Core"
+description="Ancient Warfare structures port: unit stations, faction data, invasion groundwork."
+
+[[dependencies.awr]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.awr]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="awr.allies.json"

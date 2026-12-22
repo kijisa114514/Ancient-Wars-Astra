@@ -1,0 +1,10 @@
+{
+  "enableWorldGen": true,
+  "enableStructureGeneration": true,
+  "enableTownGeneration": true,
+  "randomGenerationChance": 0.075,
+  "spawnProtectionRange": 400,
+  "townClosestDistance": 1440,
+  "townGenerationChance": 0.125,
+  "chunkClusterValue": 1.0
+}

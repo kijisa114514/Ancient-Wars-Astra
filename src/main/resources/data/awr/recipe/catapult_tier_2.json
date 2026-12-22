@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "awr:catapult"}, {"item": "awr:rough_wood"}, {"item": "awr:rough_wood"}], "result": {"id": "awr:catapult_tier_2", "count": 1}}

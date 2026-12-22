@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "awr:block/automation/fish_farm_north",
+    "down": "awr:block/automation/fish_farm_down",
+    "up": "awr:block/automation/fish_farm_up",
+    "north": "awr:block/automation/fish_farm_north",
+    "south": "awr:block/automation/fish_farm_south",
+    "west": "awr:block/automation/fish_farm_west",
+    "east": "awr:block/automation/fish_farm_east"
+  }
+}

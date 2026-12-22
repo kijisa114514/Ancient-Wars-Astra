@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "awr:boat_transport"}, {"item": "awr:catapult"}], "result": {"id": "awr:boat_catapult", "count": 1}}
