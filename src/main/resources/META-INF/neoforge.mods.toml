@@ -6,8 +6,8 @@ issueTrackerURL=""
 [[mods]]
 modId="awr"
 version="0.1.0"
-displayName="AWR Core"
-description="Ancient Warfare structures port: unit stations, faction data, invasion groundwork."
+displayName="古代战争2：阿斯特拉"
+description="Ancient Warfare 2: Astra · 建立领地、组织生产、指挥军团，使用攻城器、装甲载具和双翼机抵御入侵。"
 
 [[dependencies.awr]]
 modId="neoforge"

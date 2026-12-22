@@ -1,0 +1,1752 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>古代战争2：阿斯特拉 · 项目说明书</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f3ea;color:#233531;font:16px/1.84 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#173d39;color:#fff9e5;padding:52px max(6vw,24px);border-bottom:5px solid #b9904d}header strong{display:block;font:700 clamp(29px,5vw,50px)/1.45 serif;margin:12px 0}
+small{color:#e8cb90;letter-spacing:.12em}nav{position:sticky;top:0;background:#fffdf7;box-shadow:0 2px 6px #16292118;overflow:auto;white-space:nowrap;padding:12px 5vw}nav a{margin-right:22px;font-weight:650}
+main{max-width:1040px;padding:20px 24px 72px;margin:auto}a{color:#14635d;text-underline-offset:4px}h1{font:700 28px/1.5 serif;margin-top:50px;color:#164841}h2{font-size:23px;margin-top:36px;border-bottom:2px solid #c6b085}h3{color:#885526}li{margin:.48em 0}
+table{border-collapse:collapse;width:100%;background:#fffdf7;font-size:15px}th,td{padding:9px 13px;border:1px solid #ded8c7;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#1f4a43;color:white}tr:nth-child(even){background:#eeeee2}code{font-size:.9em;color:#7d401a;overflow-wrap:anywhere}pre{overflow:auto;background:#ede8dc;padding:16px}input{width:min(490px,100%);padding:12px;border:1px solid #8fa59b;border-radius:5px;background:white;font-size:16px;margin-bottom:14px}output{padding:10px}#recipes td:first-child{width:25%}#recipes td:nth-child(2){width:27%}
+@media(max-width:630px){table{display:block;overflow:auto}td,th{min-width:96px}main{padding:14px}nav{font-size:14px}}
+@media print{body{background:white;font-size:10pt}header{padding:16px}nav,input,output{display:none}th,header,small{color:#162921;background:white}h1{break-before:page}h2,h3{break-after:avoid}tr{break-inside:avoid}table{font-size:9pt}a{text-decoration:none;color:inherit}tr[hidden]{display:table-row}}
+</style>
+<header><small>ASTRA　 /　 项目说明书　 ·　 0.1.0</small><strong>古代战争2：阿斯特拉</strong>Minecraft Java 1.21.1　 ·　 NeoForge 21.1.268</header>
+<nav><a href="#start">开局</a><a href="#economy">经营</a><a href="#army">军团</a><a href="#siege">攻防</a><a href="#air">航空</a><a href="#faq">排错</a><a href="#recipes">配方查询</a><a href="#maintenance">开发与维护</a><a href="#about">项目与许可</a></nav><main>
+<section id="guide"><h1>古代战争2：阿斯特拉 · 玩家手册</h1>
+<p><a href="#about">项目首页</a> · <a href="#recipes">配方索引</a> · <a href="#maintenance">开发与维护</a></p>
+<p><a href="#start">开局</a>　<a href="#economy">经营</a>　<a href="#army">军团</a>　<a href="#siege">攻防</a>　<a href="#air">航空</a>　<a href="#faq">排错</a></p>
+<p>本手册适用模组 0.1.0。时间按每秒 20 游戏刻换算。服务器卡顿时，同样的动作在现实中会花更久。</p>
+<p><a id="start"></a></p>
+<h2>1　安装与开局</h2>
+<p>使用 Minecraft Java 版 1.21.1、Java 21 和 NeoForge 21.1.268。关闭游戏，把构建好的 JAR 放入当前实例的 <code>mods</code> 目录。联机时客户端与服务端使用相同版本。进入模组列表，确认显示「古代战争2：阿斯特拉」。只有源码时先按<a href="#build">构建步骤</a>生成 JAR。</p>
+<p>旧存档升级前复制整个世界目录。移走旧版 AWR，目录内只留一份注册 ID 为 <code>awr</code> 的模组。若提示大量方块或实体缺失，退出检查模组列表，用备份继续排查。</p>
+<h3>默认操作</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>条件</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K</td>
+<td>生存开局后</td>
+<td>打开亲卫管理</td>
+</tr>
+<tr>
+<td>右键工作方块</td>
+<td>已放置</td>
+<td>查看施工、生产或调度</td>
+</tr>
+<tr>
+<td>右键空气</td>
+<td>手持令旗或步话机</td>
+<td>打开相应指挥界面</td>
+</tr>
+<tr>
+<td>英文逗号 / 句号</td>
+<td>手持令旗</td>
+<td>切换小队 / 军令</td>
+</tr>
+<tr>
+<td>英文分号 / 单引号</td>
+<td>手持步话机</td>
+<td>切换支援 / 标定并呼叫</td>
+</tr>
+<tr>
+<td>潜行 + 右键</td>
+<td>手持令旗</td>
+<td>设置驻守阵线端点，或结束巡逻绘制</td>
+</tr>
+</tbody>
+</table>
+<p>按键冲突时在「选项 → 控制 → 按键绑定」搜索亲卫、令旗或步话机。下文的潜行键默认是 Shift。</p>
+<h3>第一座领地</h3>
+<ol>
+<li>首次进入生存模式会获得四名亲卫。先按 K 确认补给。如果只想安心施工，可回收部分亲卫。</li>
+<li>在工作台按下表合成王国核心。给核心预留 3×3 平地，并在附近留出仓库和道路。</li>
+<li>放下核心并右键打开地图。滚轮缩放，拖动选区或输入半径并回车。半径为 1 至 8 个区块，半径 2 对应 5×5 个区块。领地不能重叠。普通访客的放置、破坏及部分交互受限。</li>
+<li>查看「臣民」「工坊」「配装」「军团」。先确认新建筑的位置在边界内，再交材料。核心放置后就开始计算入侵日期。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>左</th>
+<th>中</th>
+<th>右</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>木板</td>
+<td>铁锭</td>
+<td>木板</td>
+</tr>
+<tr>
+<td>箱子</td>
+<td>金块</td>
+<td>箱子</td>
+</tr>
+<tr>
+<td>木板</td>
+<td>铁锭</td>
+<td>木板</td>
+</tr>
+</tbody>
+</table>
+<p><a id="economy"></a></p>
+<h2>2　把原料送进仓库</h2>
+<h3>招募费用</h3>
+<p>每人都需要苹果、面包、熟牛肉、熟鸡肉、熟猪排、熟羊肉各一份。材料放在领主身上。下表列出额外费用。</p>
+<table>
+<thead>
+<tr>
+<th>岗位</th>
+<th>额外费用</th>
+<th>入口和用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工人</td>
+<td>默认 2 金锭、1 把铁镐</td>
+<td>核心「臣民」或工地补招。随身带走交付的镐</td>
+</tr>
+<tr>
+<td>战斗兵</td>
+<td>4 金锭、1 把铁剑</td>
+<td>核心招募。可编入小队、成为骑手或飞行员</td>
+</tr>
+<tr>
+<td>信使</td>
+<td>4 金锭、1 个空背包</td>
+<td>核心招募时寻找最近可用仓库。要指定仓库，在控制器界面按 C</td>
+</tr>
+<tr>
+<td>德鲁伊</td>
+<td>4 金锭、4 绿宝石</td>
+<td>在建好的德鲁伊小屋招募</td>
+</tr>
+</tbody>
+</table>
+<p>右栏正在显示配装时，关闭绑定栏再选择招募。指定某把工具或某个空包时优先拿在手里。</p>
+<h3>施工与岗位</h3>
+<ol>
+<li>手持工作方块指向地面上表面，转向观察建筑虚影。避开领地边界、其他建筑和出入口。矿场没有这一套建筑范式。</li>
+<li>放置后右键打开施工页。新建筑采用石构方案。农田可在开工前切换田型，通用材料会保留，多余材料退还。背包已满时查看脚边。</li>
+<li>按图标补单项材料，或点「投入所需」。地基有洞时按缺口加收泥土。需要注水时备水桶，注水后取回空桶。</li>
+<li>派驻持镐工人。每名工人每 16 刻贡献一次施工动作，默认最多 4 人。先拆除障碍再填建。撤走全部工人会暂停，开始挖填后锁定图纸。遇到保护方块时按提示坐标处理并复勘。</li>
+<li>建成后更换生产工具，再从核心「工坊」选择工人。瞄准方块或打开界面检查范围，金色线框表示工作区，青线表示水平轮廓。给工作方块后方留出站位与通路。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>设施</th>
+<th>主手工具</th>
+<th>开工后还要做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>农田</td>
+<td>锄</td>
+<td>自行种下第一批作物，检查田型与光照、水和支架</td>
+</tr>
+<tr>
+<td>伐木场</td>
+<td>斧</td>
+<td>准备树苗并给树冠留空间</td>
+</tr>
+<tr>
+<td>畜牧场</td>
+<td>剪刀</td>
+<td>引入动物，选物种、繁殖与数量上限</td>
+</tr>
+<tr>
+<td>渔场</td>
+<td>钓鱼竿</td>
+<td>保留至少 4 格水，选择鱼获或墨囊</td>
+</tr>
+<tr>
+<td>矿场</td>
+<td>镐</td>
+<td>检查实际采掘范围与可采方块</td>
+</tr>
+<tr>
+<td>铸造、工程调度、机场地勤</td>
+<td>镐</td>
+<td>分别准备工单、路线或出击物资</td>
+</tr>
+<tr>
+<td>马厩</td>
+<td>拴绳</td>
+<td>可通过「交绳并派驻」给空闲工人换装</td>
+</tr>
+</tbody>
+</table>
+<p>拿合适工具右键工人可交换主手。若已绑定固定配装，记得同步修改方案，否则工人可能再次领回原工具。工具不合岗位时原派驻会解除。</p>
+<h3>田型与生产设置</h3>
+<ul>
+<li>农田提供通用耕地、浅水稻田、攀藤绳架田、瓜垄田、浆果园、菌菇棚、高秆作物圃和特种试种圃。生产页的偏好不会重建田地。先小规模试种依赖专属生长机制的模组植物。</li>
+<li>农场有 27 格产品、18 格留种。专用种子优先留种。胡萝卜、土豆、洋葱等按各自种植格数逐步留足，剩余部分作为产品。信使不取留种，种子栏满时手动清理。</li>
+<li>渔场可分别开关鱼获和墨囊。两项同开时每轮有 20% 概率产出墨囊，其余走钓鱼掉落表。只开墨囊时每轮一份。</li>
+<li>牧场可选全部或单一物种，分别控制剪毛、繁殖、超额屠宰。上限范围为 1 至 32。超额处理跳过幼体、命名、牵引和载客动物，驯服宠物不作普通牲畜。先设上限再启用屠宰。</li>
+</ul>
+<h3>仓储与信使</h3>
+<p>先建仓库控制器，在工作区放入小、中、大型物资点，每个分别提供 27、45、54 格。控制器负责组织库存，物资点提供实际容量。建好后检查成员列表，再配信使和终端。</p>
+<ul>
+<li>存取终端按物品 ID 汇总成 9×5 格。滚轮翻行，左键取一组，右键取一个，点「存入主手」入库。可查中文名、英文 ID 或 <code>@模组名</code>。同 ID 的装备合计展示，取出时仍保留各自数据。库存查看器只读。</li>
+<li>信使可用 9、18、27、36 格背包。空闲时持空包右键交换，运输中不能更换。每格遵守物品堆叠上限，大订单分批完成。信使自动收货时跳过树苗及留种格。</li>
+<li>首次验收建议只开渔场的墨囊选项。确保渔场在仓库收货范围内，生产后查看缓存、信使去向和终端库存。终端能取出墨囊后，再扩建其他工坊。</li>
+</ul>
+<h3>配装与领装</h3>
+<p>在核心「配装」新建方案，取名并点击背包物品作样本。护甲自动归位，其余通常放主手，副手先选「副」。右键清空样本位。每个核心最多 24 套，名称最多 24 个字符。样本不消耗，空位保留原装备。</p>
+<p>在「臣民」选中 NPC 后绑定方案。把真实装备放入可达的领地仓库，让 NPC 回仓领装。解除绑定会保留已穿装备。亲卫通过 K 单独配装。</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>匹配规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两项都关</td>
+<td>优先准备与样本相同的物品和数据</td>
+</tr>
+<tr>
+<td>模糊查找</td>
+<td>忽略附魔和耐久差异，自定义名称等其他数据仍需匹配</td>
+</tr>
+<tr>
+<td>向下兼容</td>
+<td>缺货时向低一档的同类材质查找。未开启模糊时仍检查耐久与附魔</td>
+</tr>
+<tr>
+<td>两项都开</td>
+<td>适合批量发放有损耗的同类工具。无明确材质等级的装备仍须匹配同一物品</td>
+</tr>
+</tbody>
+</table>
+<p><a id="army"></a></p>
+<h2>3　亲卫、军团与伙伴</h2>
+<h3>亲卫</h3>
+<p>四名亲卫每人 40 点生命，初始两把石剑、两把弓。K 界面可调整护具、主副手和行为。回收时保留生命与装备，阵亡装备也可以取回。重新进入存档不会重发。</p>
+<p>拖入食物或 Shift 点击后确认，每点饱食度换 1 点补给。初始 48，上限 30000。每名存活且出战的亲卫每 30 秒耗 1 点。四人每分钟耗 8 点。补给大于零时脱战 10 秒后开始回血，之后每 5 秒恢复 1 点。阵亡后等 600 刻，再支付 80 点补给满血复活。</p>
+<table>
+<thead>
+<tr>
+<th>行为</th>
+<th>攻击对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自由攻击</td>
+<td>附近敌对目标</td>
+</tr>
+<tr>
+<td>命令攻击</td>
+<td>玩家攻击过或伤害过玩家的目标</td>
+</tr>
+<tr>
+<td>反击</td>
+<td>伤害过玩家的目标</td>
+</tr>
+<tr>
+<td>停火</td>
+<td>保持跟随，停止攻击</td>
+</tr>
+</tbody>
+</table>
+<h3>小队和令旗</h3>
+<p>核心「军团」可以建队、重命名、调整成员和解散。队名为 1 至 12 字。每名士兵只属于一个小队。手持令旗右键空气打开指挥页，右键己方战斗兵临时单选。重新选队即可恢复整队指挥。</p>
+<ul>
+<li><strong>驻守</strong>　右键地面确定中心。多人会分散站位。潜行右键依次选两个端点可展开阵线。近战兵追击后归位，远程兵在各自站位周围 3×3 格内活动。</li>
+<li><strong>巡逻</strong>　按顺序右键标记 2 至 128 个路径点，再潜行右键结束。结束点击不计为新点，末点自动接回起点。战后从最近点继续。</li>
+<li><strong>保存</strong>　下达后输入名称，点「保存上次」。每个核心最多 32 条，名称最多 12 字。在令旗或「军团 → 军令」里选队和命令再下达。列阵按当前队员人数重新分配。</li>
+<li><strong>看路线</strong>　金色表示绘制中，重新拿旗或重新选择对象后绿色显示驻守点，青色显示巡逻线。连线只表示顺序。取消绘制只清稿，撤销军令才会终止执行。下令时保持单位、路径点已加载，不会跨维度补发。</li>
+</ul>
+<h3>骑兵与德鲁伊</h3>
+<p>马厩占地 25×25，围栏内 19×15，门外预留约 7 格净空。将自己的成年驯服坐骑带入围栏。马、驴、骡需装鞍。派驻马夫，左选坐骑，右选待命战斗兵，确认编组后在栏外出发。近战战马会掠过挥剑并回转追击。安装对应模组后，大象与撼地龙可和远程骑手分别索敌。要换人，在「现役骑兵」召回并解绑。交战或领装期间要先等任务结束。</p>
+<p>德鲁伊小屋占地 15×15。叶片和藤蔓不计入交料。招募后左选德鲁伊，右栏点入自己的成年战斗宠物，每人最多 5 只。宠物须未载人且未被其他人或马厩管理。中栏右键解除，原驯服归属不变。德鲁伊在 24 格内搜敌，每 10 秒给 16 格内受其领导的宠物施加 5 秒生命恢复 I。德鲁伊阵亡会自动解除领导。</p>
+<p><a id="siege"></a></p>
+<h2>4　工程器、攻城与领地防守</h2>
+<h3>铸造与调度</h3>
+<p>新建铸造车间预留 <strong>49×29 格</strong>。三个车位由栅栏隔开，同时只加工一个订单。右键车间选机型，查看模型及成本。备齐材料，派驻持镐工人，再确认建造。车位先出现底盘，完工后才安装上部结构。车位全满时先调走一台。</p>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th style="text-align: right;">铁锭</th>
+<th style="text-align: right;">铜锭</th>
+<th style="text-align: right;">煤炭</th>
+<th style="text-align: right;">原木</th>
+<th style="text-align: right;">工序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通木制器械、重型云梯</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>巨型投石机</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>移动舟桥</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>常规黄铜火炮等</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>M50 昂托斯</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>T-35</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>红隼 K-01</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>上表是车间订单成本。工作台可合成的器械及升级物品另见<a href="#recipes">配方索引</a>。生产完成后的工程器在世界中调度。</p>
+<ol>
+<li><strong>直接出库</strong>　在「车位调度」选车位，留空命令栏。系统从车位前方 12 格起寻找可用停车点。</li>
+<li><strong>指定驻扎</strong>　持驻扎命令右键本领地地面，核对坐标后放入车间，选择车位并确认派遣，消耗一份命令。</li>
+<li><strong>运输</strong>　持镐的空闲工人或本厂工人可担任技师。可行驶器械由技师驾驶，固定器械由板车牵引。保持道路和目标已加载，给转弯和停车留空间。调度负责送达，战斗操作另行安排。</li>
+<li><strong>飞机</strong>　使用机库直送功能，不走地面运输。详见<a href="#air">航空支援</a>。</li>
+</ol>
+<h3>器械与武器选择</h3>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>装备与特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>古典攻城</td>
+<td>固定与移动弩炮、投石机、配重投石机、巨型投石机、攻城锤、古代火炮、火箱车。部分有转盘版本</td>
+</tr>
+<tr>
+<td>渡河与运输</td>
+<td>运输船、弩炮船、投石船、货车。干壕和窄水壕可改用舟桥</td>
+</tr>
+<tr>
+<td>黄铜火力</td>
+<td>马克沁 M1910、Pak 36、76 毫米 ZiS-3、5 厘米及 8.8 厘米 FlaK 41、M2 60 毫米迫击炮</td>
+</tr>
+<tr>
+<td>装甲</td>
+<td>T-35 五座炮塔可分头索敌和射击。M50 六管分次齐射，失去瞄准可能跳过单发</td>
+</tr>
+<tr>
+<td>步兵</td>
+<td>黄铜莫辛纳甘和巴祖卡供 NPC 主手使用。玩家手持只展示。持枪时不举盾，注意火箭弹爆炸半径</td>
+</tr>
+</tbody>
+</table>
+<p>T-35 主炮基础周期 210 刻，M50 完整周期 360 刻，六管分别在周期内第 0、20、40、60、80、100 刻开火。不要把连发间隔当成整轮装填时间。载具朝向与炮塔转向分别计算。移动器械可以尝试通过一格台阶，长车仍需要足够宽度和顶部净空。</p>
+<p>右键车体打开载具界面并接管。可移动载具用 W/S 行驶、A/D 转向，普通武器松开跳跃键开火，潜行离开。云梯和舟桥的跳跃键负责架设。手持对应升级件右键己方载具安装。速度升级需要可移动载具，石、铁、黑曜石装甲互斥。先用低阶器械试验路线，再把重型车辆送到前线。</p>
+<h3>云梯和舟桥</h3>
+<p><strong>重型云梯</strong>支持 2 至 12 格整数墙高，按地面到墙顶可站立面的差计算。空手潜行右键登车，正对墙面，车体中心离墙面约 4.5 格。在干燥平地停稳至少 0.4 秒，保留支腿、车尾梯脚及墙顶落脚空间。下车空手右键展开，约 5 秒开放通行。再次空手右键可让附近亲卫登梯，潜行空手右键收梯。有人在梯上时先等通道清空。</p>
+<p><strong>移动舟桥</strong>适合等高两岸、跨度 3 至 8 格的直壕。对准东南西北之一，使车心前第 3 格为壕沟起点。横向留 7 格、上方留 4 格，桥面约 6 格净宽。驾驶时按跳跃键，或下车后空手右键展开。让步兵、骑兵和工程器依次过桥。收桥前清空桥面与两侧坡口。</p>
+<h3>坦克判伤和友伤</h3>
+<table>
+<thead>
+<tr>
+<th>伤害来源</th>
+<th style="text-align: right;">进入护甲计算前的倍率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通箭矢、投矛、弩炮箭、投石、莫辛纳甘、火焰</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>近战</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr>
+<td>古代火炮实心弹、葡萄弹和罐装霰弹</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>马克沁、T-35 机枪、机载机枪</td>
+<td style="text-align: right;">30%</td>
+</tr>
+<tr>
+<td>现代火炮、迫击炮、巴祖卡、原版爆炸</td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+<p>坦克免燃，箭矢等可反弹。乘员通常由车体保护，原版爆炸会把实际车体伤害的 10% 传给乘员。最终扣血还受护甲和其他效果影响。</p>
+<p>常规攻击对可识别的友方单位有保护。潜行直接近战可伤害能确认归属自己的单位。地形破坏、坠落和环境伤害仍有风险。<strong>航空炸弹与机枪扫射会误伤友军</strong>，不会把这类支援伤害记成飞行员或呼叫者的攻击仇恨。</p>
+<h3>入侵日历与胜负</h3>
+<ul>
+<li>各已圈地核心单独计时。新核心放下 10 个游戏日后迎来首场，此后每 5 日一次。睡觉会推进日期，冻结昼夜会冻结日历。旧核心首次加载后开始计时。</li>
+<li>战前 1200 刻预警。敌人从领地实际边界外 12 至 24 格搜索出生位置，找不到合适地面时换方向重试。首场 3 波，此后每两场增加一波，最多 6 波。波间休整 20 秒。</li>
+<li>黄条表示预警或休整，红条表示本波剩余兵力，紫条表示占领。<strong>必须把核心周围半径 5 格球形范围内的入侵步兵全部清出</strong>。敌军连续占据 60 秒即失守，换人不重置，车上乘员不计。清空范围立即重置进度。</li>
+<li>失守会通报并撤军，保留核心和库存。没有玩家靠近时不推进波次或占领，错过的场次不会同时补发。</li>
+</ul>
+<p>建议在壕沟后设弓兵阵线，在核心附近留一支近战预备队。城墙一旦被突破，先清核心圈内的步兵，再追击外围工程器。</p>
+<p><a id="air"></a></p>
+<h2>5　从造飞机到第二次出击</h2>
+<h3>场地和人员</h3>
+<p>机场占地约 35×77 格。面朝起飞方向放置，右侧是跑道，左侧是三座机库。两端进近、爬升和转弯区域也要避开高塔、树冠与山坡。机场三架飞机共用一条跑道。</p>
+<ol>
+<li>在铸造车间选「飞机」，造好红隼后打开「车位调度」。选中飞机，切换到同领地已加载且完工的机场，选空机库并传送。原车位随即释放，无需驻扎命令和技师。</li>
+<li>也可在机场选「飞机入库」。优先寻找 28 格内自己的空载红隼，其次检查背包。旧飞机已装 TNT 时先潜行空手右键卸弹。</li>
+<li>选「派驻驾驶员」，从 40 格内本领地的空闲战斗兵中选择。可先持空袭令右键士兵，再持令打开机场指定人选。亲卫、德鲁伊和已编组骑兵不可兼任。</li>
+<li>派驻持镐地勤，点「存一架次」。<strong>每架次需 4 火药、4 煤炭、24 箭矢</strong>，开始整备时扣除。单人需 600 刻，多人可以加速。地勤撤离会暂停，库存只能取回尚未投入整备的物资。</li>
+</ol>
+<h3>两种呼叫方式</h3>
+<p><strong>空袭令</strong>　持令右键目标方块。回到机场，持令打开界面，选择机位并下达打击命令。适合提前勘察、指定飞机。</p>
+<p><strong>步话机</strong>　右键空气打开「轰炸」，选择 1 至 9 架次，保存并返回。用英文分号切换频道，瞄准无遮挡的方块，核对屏幕坐标，再按英文单引号呼叫。炮击频道尚未开放，切到该频道不会产生炮击。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标定距离</td>
+<td>玩家到目标的视线长度受玩家和服务器较小视距限制，上限 512 格。双方视距为 12 区块时最多约 192 格</td>
+</tr>
+<tr>
+<td>航程</td>
+<td>跑道中心到目标方块上方的目标点至少 48 格且不足 384 格。高差最多 12 格，边界按实际坐标计算</td>
+</tr>
+<tr>
+<td>调度</td>
+<td>呼叫时机场须属于自己、已完工、同维度且已加载。优先整备完成的空闲飞机，再比较距离</td>
+</tr>
+<tr>
+<td>出击</td>
+<td>领主在起飞前须在线且同维度。架次多于飞机时会排队并重复整备。已经起飞的本轮任务继续执行</td>
+</tr>
+<tr>
+<td>散布</td>
+<td>每次重新选瞄准点。半径为水平航程的 7.5%，下限 8 格，上限 26 格。弹道与地形还会影响落点</td>
+</tr>
+</tbody>
+</table>
+<p>飞行员从待命区步行登机，飞机检查航线后起飞，进入攻击航段扫射和投弹，再返航降落。飞行员离机后约一秒回库。机载 TNT 不破坏方块，但会伤害友军。多架次任务要持续供应地勤与物资。</p>
+<p><strong>演练例子</strong>　准备一架红隼、一个驾驶员、一名地勤和两份物资，共 8 火药、8 煤炭、48 箭矢。选择距跑道约 300 格的空旷靶场。玩家移动到机场和靶场之间，确保机场仍加载且准星能命中靶面。选择两架次，确认首次起飞后再离开。观察第一次回库后的整备条是否重新增长。第二次落地后检查驾驶员、机库和剩余架次。</p>
+<p><a id="faq"></a></p>
+<h2>6　常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找不到方块或物品</td>
+<td>搜索中文名或旧注册 ID。创造模式可用 <code>/give @s awr:kingdom_core</code> 验证是否加载</td>
+</tr>
+<tr>
+<td>建筑长时间不动</td>
+<td>看材料缺口和受阻坐标。地基需泥土，工人要持镐，站位和道路都要可达</td>
+</tr>
+<tr>
+<td>工人没有出现在岗位名单</td>
+<td>查归属、空闲状态、工具和固定配装。完成建造后按生产职业换工具</td>
+</tr>
+<tr>
+<td>仓库显示有货却拿不到指定装备</td>
+<td>汇总按 ID 统计，实际附魔、耐久和名称可能不同。查仓库容量、配装选项和领装路线</td>
+</tr>
+<tr>
+<td>车间无法出车</td>
+<td>查是否选中已完工车位、有无持镐技师、出库点和路线是否已加载</td>
+</tr>
+<tr>
+<td>骑兵或宠物未列出</td>
+<td>确认成年、驯服、归属、装鞍条件、围栏范围和现有绑定</td>
+</tr>
+<tr>
+<td>入侵没按现实时间到来</td>
+<td>查看世界日期、是否冻结昼夜、领地是否已圈定、附近有无玩家及边界外出生空间</td>
+</tr>
+<tr>
+<td>步话机提示无可用飞机</td>
+<td>依次检查视线、频道、机场加载、所属维度、跑道距离、高差和机组占用</td>
+</tr>
+<tr>
+<td>飞机在跑道上等待或直接回库</td>
+<td>查驾驶员步行路线、物资、整备进度和航线净空。预检失败时先移除遮挡</td>
+</tr>
+<tr>
+<td>军令下达后有队员没动</td>
+<td>确认队员和路径点已加载，在同维度重新下达。巡逻需要至少两个点并潜行右键结束</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#about">返回项目首页</a> · <a href="#maintenance">查看开发与测试说明</a></p>
+</section>
+<section id="recipes"><h1>古代战争2：阿斯特拉 · 工作台配方索引</h1><input type="search" id="filter" aria-label="查找配方" placeholder="输入中文名、物品 ID 或材料 ID"><output id="count"></output>
+<p><a href="#about">项目首页</a> · <a href="#guide">玩家手册</a> · <a href="https://github.com/kijisa114514/astra/blob/main/tools/recipes.py">生成脚本</a></p>
+<p>共 189 份工作台配方。用页面搜索查中文名或 ID，点击产物 ID 查看配方源文件。带 # 的条目代表可接受该标签下的任一材料。铸造车间、建筑施工、招募和机场补给另行结算，不在本表内。</p>
+<h2>有序合成（26）</h2>
+<p>按行从上往下摆放，· 代表空格。字母只在当前行所示的配方内有效。</p>
+<table>
+<thead>
+<tr>
+<th>产物</th>
+<th>ID</th>
+<th>布局</th>
+<th>材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>机场 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/airfield.json"><code>awr:airfield</code></a></td>
+<td><code>·F·</code><br><code>PCP</code><br><code>SSS</code></td>
+<td>F = <code>minecraft:feather</code><br>P = <code>minecraft:oak_planks</code><br>C = <code>minecraft:compass</code><br>S = <code>minecraft:stone_bricks</code></td>
+</tr>
+<tr>
+<td>畜牧场 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/animal_pen.json"><code>awr:animal_pen</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:shears</code></td>
+</tr>
+<tr>
+<td>中型背包 · 18 格 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/backpack_18.json"><code>awr:backpack_18</code></a></td>
+<td><code>LWL</code><br><code>WCW</code><br><code>LWL</code></td>
+<td>L = <code>minecraft:leather</code><br>W = <code>#minecraft:wool</code><br>C = <code>minecraft:chest</code></td>
+</tr>
+<tr>
+<td>大型背包 · 27 格 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/backpack_27.json"><code>awr:backpack_27</code></a></td>
+<td><code>LCL</code><br><code>WCW</code><br><code>LWL</code></td>
+<td>L = <code>minecraft:leather</code><br>W = <code>#minecraft:wool</code><br>C = <code>minecraft:chest</code></td>
+</tr>
+<tr>
+<td>远行背包 · 36 格 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/backpack_36.json"><code>awr:backpack_36</code></a></td>
+<td><code>LCL</code><br><code>WCW</code><br><code>LCL</code></td>
+<td>L = <code>minecraft:leather</code><br>W = <code>#minecraft:wool</code><br>C = <code>minecraft:chest</code></td>
+</tr>
+<tr>
+<td>小型背包 · 9 格 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/backpack_9.json"><code>awr:backpack_9</code></a></td>
+<td><code>LWL</code><br><code>WWW</code><br><code>LWL</code></td>
+<td>L = <code>minecraft:leather</code><br>W = <code>#minecraft:wool</code></td>
+</tr>
+<tr>
+<td>黄铜巴祖卡火箭筒 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/bazooka_m1a1_brass.json"><code>awr:bazooka_m1a1_brass</code></a></td>
+<td><code>ICI</code><br><code>IPI</code><br><code>·WC</code></td>
+<td>I = <code>minecraft:iron_block</code><br>C = <code>minecraft:copper_block</code><br>W = <code>minecraft:oak_planks</code><br>P = <code>minecraft:fire_charge</code></td>
+</tr>
+<tr>
+<td>令旗 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/command_flag.json"><code>awr:command_flag</code></a></td>
+<td><code>GRR</code><br><code>SRR</code><br><code>S··</code></td>
+<td>G = <code>minecraft:gold_nugget</code><br>R = <code>minecraft:red_wool</code><br>S = <code>minecraft:stick</code></td>
+</tr>
+<tr>
+<td>农田 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/crop_farm.json"><code>awr:crop_farm</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:iron_hoe</code></td>
+</tr>
+<tr>
+<td>德鲁伊小屋 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/druid_hut.json"><code>awr:druid_hut</code></a></td>
+<td><code>·P·</code><br><code>LBL</code><br><code>SSS</code></td>
+<td>P = <code>minecraft:oak_sapling</code><br>L = <code>minecraft:oak_log</code><br>B = <code>minecraft:bone</code><br>S = <code>minecraft:stone_bricks</code></td>
+</tr>
+<tr>
+<td>渔场 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/fish_farm.json"><code>awr:fish_farm</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:fishing_rod</code></td>
+</tr>
+<tr>
+<td>铸造车间 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/foundry.json"><code>awr:foundry</code></a></td>
+<td><code>CCC</code><br><code>SFS</code><br><code>SSS</code></td>
+<td>C = <code>minecraft:copper_ingot</code><br>F = <code>minecraft:furnace</code><br>S = <code>minecraft:stone_bricks</code></td>
+</tr>
+<tr>
+<td>铜栅栏 × 6</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/foundry_fence.json"><code>awr:foundry_fence</code></a></td>
+<td><code>CCC</code><br><code>CCC</code></td>
+<td>C = <code>minecraft:copper_ingot</code></td>
+</tr>
+<tr>
+<td>红隼橡木双翼机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/kestrel.json"><code>awr:kestrel</code></a></td>
+<td><code>WPW</code><br><code>DCD</code><br><code>I·I</code></td>
+<td>W = <code>minecraft:oak_planks</code><br>P = <code>minecraft:iron_ingot</code><br>D = <code>minecraft:dispenser</code><br>C = <code>minecraft:chest</code><br>I = <code>minecraft:iron_block</code></td>
+</tr>
+<tr>
+<td>王国核心 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/kingdom_core.json"><code>awr:kingdom_core</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:gold_block</code></td>
+</tr>
+<tr>
+<td>矿场 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/mine_farm.json"><code>awr:mine_farm</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:iron_pickaxe</code></td>
+</tr>
+<tr>
+<td>黄铜莫辛纳甘步枪 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/mosin_9130_brass.json"><code>awr:mosin_9130_brass</code></a></td>
+<td><code>··I</code><br><code>·C·</code><br><code>W··</code></td>
+<td>I = <code>minecraft:iron_block</code><br>C = <code>minecraft:copper_block</code><br>W = <code>minecraft:oak_planks</code></td>
+</tr>
+<tr>
+<td>步话机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/radio.json"><code>awr:radio</code></a></td>
+<td><code>·C·</code><br><code>IRI</code><br><code>·B·</code></td>
+<td>C = <code>minecraft:copper_ingot</code><br>I = <code>minecraft:iron_ingot</code><br>R = <code>minecraft:redstone</code><br>B = <code>minecraft:note_block</code></td>
+</tr>
+<tr>
+<td>马厩 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/stable.json"><code>awr:stable</code></a></td>
+<td><code>FFF</code><br><code>PLP</code><br><code>SSS</code></td>
+<td>F = <code>minecraft:oak_fence</code><br>P = <code>minecraft:oak_planks</code><br>L = <code>minecraft:lead</code><br>S = <code>minecraft:stone_bricks</code></td>
+</tr>
+<tr>
+<td>伐木场 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/tree_farm.json"><code>awr:tree_farm</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:iron_axe</code></td>
+</tr>
+<tr>
+<td>仓库控制器 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/warehouse_control.json"><code>awr:warehouse_control</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:comparator</code></td>
+</tr>
+<tr>
+<td>存取终端 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/warehouse_interface.json"><code>awr:warehouse_interface</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:hopper</code></td>
+</tr>
+<tr>
+<td>库存查看器 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/warehouse_stock_viewer.json"><code>awr:warehouse_stock_viewer</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:spyglass</code></td>
+</tr>
+<tr>
+<td>大型物资点 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/warehouse_storage_large.json"><code>awr:warehouse_storage_large</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>awr:warehouse_storage_medium</code></td>
+</tr>
+<tr>
+<td>中型物资点 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/warehouse_storage_medium.json"><code>awr:warehouse_storage_medium</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>awr:warehouse_storage_small</code></td>
+</tr>
+<tr>
+<td>小型物资点 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/warehouse_storage_small.json"><code>awr:warehouse_storage_small</code></a></td>
+<td><code>PIP</code><br><code>CXC</code><br><code>PIP</code></td>
+<td>P = <code>#minecraft:planks</code><br>I = <code>minecraft:iron_ingot</code><br>C = <code>minecraft:chest</code><br>X = <code>minecraft:barrel</code></td>
+</tr>
+</tbody>
+</table>
+<h2>无序合成（163）</h2>
+<p>材料可放任意位置。数量代表所占合成格数，每格消耗一件。</p>
+<table>
+<thead>
+<tr>
+<th>产物</th>
+<th>ID</th>
+<th>材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空袭令 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/air_order.json"><code>awr:air_order</code></a></td>
+<td><code>minecraft:paper</code> × 1、<code>minecraft:feather</code> × 1、<code>minecraft:red_dye</code> × 1</td>
+</tr>
+<tr>
+<td>铁装甲 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/armor_iron.json"><code>awr:armor_iron</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:iron_ingot</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>黑曜石装甲 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/armor_obsidian.json"><code>awr:armor_obsidian</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:obsidian</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>石装甲 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/armor_stone.json"><code>awr:armor_stone</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:stone</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>固定弩炮 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista.json"><code>awr:ballista</code></a></td>
+<td><code>awr:rough_wood</code> × 1、<code>minecraft:string</code> × 5、<code>awr:torsion_unit</code> × 2、<code>awr:equipment_bay</code> × 1</td>
+</tr>
+<tr>
+<td>移动弩炮 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile.json"><code>awr:ballista_mobile</code></a></td>
+<td><code>awr:ballista</code> × 1、<code>awr:rough_wood</code> × 1、<code>awr:rough_iron</code> × 1、<code>minecraft:oak_slab</code> × 2</td>
+</tr>
+<tr>
+<td>移动弩炮 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_tier_2.json"><code>awr:ballista_mobile_tier_2</code></a></td>
+<td><code>awr:ballista_mobile</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>移动弩炮 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_tier_3.json"><code>awr:ballista_mobile_tier_3</code></a></td>
+<td><code>awr:ballista_mobile_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>移动弩炮 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_tier_4.json"><code>awr:ballista_mobile_tier_4</code></a></td>
+<td><code>awr:ballista_mobile_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>移动弩炮 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_tier_5.json"><code>awr:ballista_mobile_tier_5</code></a></td>
+<td><code>awr:ballista_mobile_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>移动转台弩炮 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_turret.json"><code>awr:ballista_mobile_turret</code></a></td>
+<td><code>awr:ballista_mobile</code> × 1、<code>minecraft:iron_ingot</code> × 1、<code>minecraft:redstone</code> × 1、<code>minecraft:piston</code> × 1</td>
+</tr>
+<tr>
+<td>移动转台弩炮 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_turret_tier_2.json"><code>awr:ballista_mobile_turret_tier_2</code></a></td>
+<td><code>awr:ballista_mobile_turret</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>移动转台弩炮 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_turret_tier_3.json"><code>awr:ballista_mobile_turret_tier_3</code></a></td>
+<td><code>awr:ballista_mobile_turret_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>移动转台弩炮 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_turret_tier_4.json"><code>awr:ballista_mobile_turret_tier_4</code></a></td>
+<td><code>awr:ballista_mobile_turret_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>移动转台弩炮 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_mobile_turret_tier_5.json"><code>awr:ballista_mobile_turret_tier_5</code></a></td>
+<td><code>awr:ballista_mobile_turret_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>转台弩炮 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_stand_turret.json"><code>awr:ballista_stand_turret</code></a></td>
+<td><code>awr:ballista</code> × 1、<code>minecraft:iron_ingot</code> × 1、<code>minecraft:redstone</code> × 1、<code>minecraft:piston</code> × 1</td>
+</tr>
+<tr>
+<td>转台弩炮 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_stand_turret_tier_2.json"><code>awr:ballista_stand_turret_tier_2</code></a></td>
+<td><code>awr:ballista_stand_turret</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>转台弩炮 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_stand_turret_tier_3.json"><code>awr:ballista_stand_turret_tier_3</code></a></td>
+<td><code>awr:ballista_stand_turret_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>转台弩炮 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_stand_turret_tier_4.json"><code>awr:ballista_stand_turret_tier_4</code></a></td>
+<td><code>awr:ballista_stand_turret_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>转台弩炮 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_stand_turret_tier_5.json"><code>awr:ballista_stand_turret_tier_5</code></a></td>
+<td><code>awr:ballista_stand_turret_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>固定弩炮 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_tier_2.json"><code>awr:ballista_tier_2</code></a></td>
+<td><code>awr:ballista</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>固定弩炮 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_tier_3.json"><code>awr:ballista_tier_3</code></a></td>
+<td><code>awr:ballista_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>固定弩炮 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_tier_4.json"><code>awr:ballista_tier_4</code></a></td>
+<td><code>awr:ballista_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>固定弩炮 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/ballista_tier_5.json"><code>awr:ballista_tier_5</code></a></td>
+<td><code>awr:ballista_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>攻城冲车 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/battering_ram.json"><code>awr:battering_ram</code></a></td>
+<td><code>awr:rough_wood</code> × 2、<code>awr:rough_iron</code> × 1、<code>awr:equipment_bay</code> × 1、<code>minecraft:chain</code> × 2、<code>minecraft:oak_log</code> × 1</td>
+</tr>
+<tr>
+<td>攻城冲车 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/battering_ram_tier_2.json"><code>awr:battering_ram_tier_2</code></a></td>
+<td><code>awr:battering_ram</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>攻城冲车 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/battering_ram_tier_3.json"><code>awr:battering_ram_tier_3</code></a></td>
+<td><code>awr:battering_ram_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>攻城冲车 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/battering_ram_tier_4.json"><code>awr:battering_ram_tier_4</code></a></td>
+<td><code>awr:battering_ram_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>攻城冲车 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/battering_ram_tier_5.json"><code>awr:battering_ram_tier_5</code></a></td>
+<td><code>awr:battering_ram_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>弩炮船 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_ballista.json"><code>awr:boat_ballista</code></a></td>
+<td><code>awr:boat_transport</code> × 1、<code>awr:ballista</code> × 1</td>
+</tr>
+<tr>
+<td>弩炮船 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_ballista_tier_2.json"><code>awr:boat_ballista_tier_2</code></a></td>
+<td><code>awr:boat_ballista</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>弩炮船 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_ballista_tier_3.json"><code>awr:boat_ballista_tier_3</code></a></td>
+<td><code>awr:boat_ballista_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>弩炮船 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_ballista_tier_4.json"><code>awr:boat_ballista_tier_4</code></a></td>
+<td><code>awr:boat_ballista_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>弩炮船 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_ballista_tier_5.json"><code>awr:boat_ballista_tier_5</code></a></td>
+<td><code>awr:boat_ballista_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>投石船 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_catapult.json"><code>awr:boat_catapult</code></a></td>
+<td><code>awr:boat_transport</code> × 1、<code>awr:catapult</code> × 1</td>
+</tr>
+<tr>
+<td>投石船 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_catapult_tier_2.json"><code>awr:boat_catapult_tier_2</code></a></td>
+<td><code>awr:boat_catapult</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>投石船 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_catapult_tier_3.json"><code>awr:boat_catapult_tier_3</code></a></td>
+<td><code>awr:boat_catapult_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>投石船 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_catapult_tier_4.json"><code>awr:boat_catapult_tier_4</code></a></td>
+<td><code>awr:boat_catapult_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>投石船 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_catapult_tier_5.json"><code>awr:boat_catapult_tier_5</code></a></td>
+<td><code>awr:boat_catapult_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>运输船 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_transport.json"><code>awr:boat_transport</code></a></td>
+<td><code>awr:rough_wood</code> × 2、<code>minecraft:oak_boat</code> × 1、<code>minecraft:chest</code> × 1、<code>awr:equipment_bay</code> × 1</td>
+</tr>
+<tr>
+<td>运输船 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_transport_tier_2.json"><code>awr:boat_transport_tier_2</code></a></td>
+<td><code>awr:boat_transport</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>运输船 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_transport_tier_3.json"><code>awr:boat_transport_tier_3</code></a></td>
+<td><code>awr:boat_transport_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>运输船 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_transport_tier_4.json"><code>awr:boat_transport_tier_4</code></a></td>
+<td><code>awr:boat_transport_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>运输船 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/boat_transport_tier_5.json"><code>awr:boat_transport_tier_5</code></a></td>
+<td><code>awr:boat_transport_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>固定火炮 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon.json"><code>awr:cannon</code></a></td>
+<td><code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 2、<code>awr:equipment_bay</code> × 1</td>
+</tr>
+<tr>
+<td>移动火炮 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_mobile.json"><code>awr:cannon_mobile</code></a></td>
+<td><code>awr:cannon</code> × 1、<code>awr:rough_wood</code> × 1、<code>awr:rough_iron</code> × 1、<code>minecraft:oak_slab</code> × 2</td>
+</tr>
+<tr>
+<td>移动火炮 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_mobile_tier_2.json"><code>awr:cannon_mobile_tier_2</code></a></td>
+<td><code>awr:cannon_mobile</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>移动火炮 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_mobile_tier_3.json"><code>awr:cannon_mobile_tier_3</code></a></td>
+<td><code>awr:cannon_mobile_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>移动火炮 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_mobile_tier_4.json"><code>awr:cannon_mobile_tier_4</code></a></td>
+<td><code>awr:cannon_mobile_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>移动火炮 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_mobile_tier_5.json"><code>awr:cannon_mobile_tier_5</code></a></td>
+<td><code>awr:cannon_mobile_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>转台火炮 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_stand_turret.json"><code>awr:cannon_stand_turret</code></a></td>
+<td><code>awr:cannon</code> × 1、<code>minecraft:iron_ingot</code> × 1、<code>minecraft:redstone</code> × 1、<code>minecraft:piston</code> × 1</td>
+</tr>
+<tr>
+<td>转台火炮 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_stand_turret_tier_2.json"><code>awr:cannon_stand_turret_tier_2</code></a></td>
+<td><code>awr:cannon_stand_turret</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>转台火炮 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_stand_turret_tier_3.json"><code>awr:cannon_stand_turret_tier_3</code></a></td>
+<td><code>awr:cannon_stand_turret_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>转台火炮 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_stand_turret_tier_4.json"><code>awr:cannon_stand_turret_tier_4</code></a></td>
+<td><code>awr:cannon_stand_turret_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>转台火炮 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_stand_turret_tier_5.json"><code>awr:cannon_stand_turret_tier_5</code></a></td>
+<td><code>awr:cannon_stand_turret_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>固定火炮 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_tier_2.json"><code>awr:cannon_tier_2</code></a></td>
+<td><code>awr:cannon</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>固定火炮 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_tier_3.json"><code>awr:cannon_tier_3</code></a></td>
+<td><code>awr:cannon_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>固定火炮 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_tier_4.json"><code>awr:cannon_tier_4</code></a></td>
+<td><code>awr:cannon_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>固定火炮 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/cannon_tier_5.json"><code>awr:cannon_tier_5</code></a></td>
+<td><code>awr:cannon_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>固定投石机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult.json"><code>awr:catapult</code></a></td>
+<td><code>awr:rough_wood</code> × 1、<code>awr:torsion_unit</code> × 3、<code>awr:equipment_bay</code> × 1</td>
+</tr>
+<tr>
+<td>移动投石机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile.json"><code>awr:catapult_mobile</code></a></td>
+<td><code>awr:catapult</code> × 1、<code>awr:rough_wood</code> × 1、<code>awr:rough_iron</code> × 1、<code>minecraft:oak_slab</code> × 2</td>
+</tr>
+<tr>
+<td>移动投石机 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_tier_2.json"><code>awr:catapult_mobile_tier_2</code></a></td>
+<td><code>awr:catapult_mobile</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>移动投石机 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_tier_3.json"><code>awr:catapult_mobile_tier_3</code></a></td>
+<td><code>awr:catapult_mobile_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>移动投石机 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_tier_4.json"><code>awr:catapult_mobile_tier_4</code></a></td>
+<td><code>awr:catapult_mobile_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>移动投石机 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_tier_5.json"><code>awr:catapult_mobile_tier_5</code></a></td>
+<td><code>awr:catapult_mobile_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>移动转台投石机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_turret.json"><code>awr:catapult_mobile_turret</code></a></td>
+<td><code>awr:catapult_mobile</code> × 1、<code>minecraft:iron_ingot</code> × 1、<code>minecraft:redstone</code> × 1、<code>minecraft:piston</code> × 1</td>
+</tr>
+<tr>
+<td>移动转台投石机 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_turret_tier_2.json"><code>awr:catapult_mobile_turret_tier_2</code></a></td>
+<td><code>awr:catapult_mobile_turret</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>移动转台投石机 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_turret_tier_3.json"><code>awr:catapult_mobile_turret_tier_3</code></a></td>
+<td><code>awr:catapult_mobile_turret_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>移动转台投石机 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_turret_tier_4.json"><code>awr:catapult_mobile_turret_tier_4</code></a></td>
+<td><code>awr:catapult_mobile_turret_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>移动转台投石机 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_mobile_turret_tier_5.json"><code>awr:catapult_mobile_turret_tier_5</code></a></td>
+<td><code>awr:catapult_mobile_turret_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>转台投石机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_stand_turret.json"><code>awr:catapult_stand_turret</code></a></td>
+<td><code>awr:catapult</code> × 1、<code>minecraft:iron_ingot</code> × 1、<code>minecraft:redstone</code> × 1、<code>minecraft:piston</code> × 1</td>
+</tr>
+<tr>
+<td>转台投石机 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_stand_turret_tier_2.json"><code>awr:catapult_stand_turret_tier_2</code></a></td>
+<td><code>awr:catapult_stand_turret</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>转台投石机 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_stand_turret_tier_3.json"><code>awr:catapult_stand_turret_tier_3</code></a></td>
+<td><code>awr:catapult_stand_turret_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>转台投石机 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_stand_turret_tier_4.json"><code>awr:catapult_stand_turret_tier_4</code></a></td>
+<td><code>awr:catapult_stand_turret_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>转台投石机 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_stand_turret_tier_5.json"><code>awr:catapult_stand_turret_tier_5</code></a></td>
+<td><code>awr:catapult_stand_turret_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>固定投石机 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_tier_2.json"><code>awr:catapult_tier_2</code></a></td>
+<td><code>awr:catapult</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>固定投石机 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_tier_3.json"><code>awr:catapult_tier_3</code></a></td>
+<td><code>awr:catapult_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>固定投石机 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_tier_4.json"><code>awr:catapult_tier_4</code></a></td>
+<td><code>awr:catapult_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>固定投石机 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/catapult_tier_5.json"><code>awr:catapult_tier_5</code></a></td>
+<td><code>awr:catapult_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>载货手推车 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/chest_cart.json"><code>awr:chest_cart</code></a></td>
+<td><code>awr:rough_wood</code> × 1、<code>awr:rough_iron</code> × 1、<code>minecraft:chest</code> × 1、<code>minecraft:stick</code> × 1</td>
+</tr>
+<tr>
+<td>载货手推车 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/chest_cart_tier_2.json"><code>awr:chest_cart_tier_2</code></a></td>
+<td><code>awr:chest_cart</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>载货手推车 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/chest_cart_tier_3.json"><code>awr:chest_cart_tier_3</code></a></td>
+<td><code>awr:chest_cart_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>载货手推车 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/chest_cart_tier_4.json"><code>awr:chest_cart_tier_4</code></a></td>
+<td><code>awr:chest_cart_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>载货手推车 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/chest_cart_tier_5.json"><code>awr:chest_cart_tier_5</code></a></td>
+<td><code>awr:chest_cart_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>配重组件 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/counter_weight_unit.json"><code>awr:counter_weight_unit</code></a></td>
+<td><code>minecraft:iron_ingot</code> × 2、<code>minecraft:cobblestone</code> × 4、<code>minecraft:string</code> × 3</td>
+</tr>
+<tr>
+<td>设备舱 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/equipment_bay.json"><code>awr:equipment_bay</code></a></td>
+<td><code>minecraft:iron_ingot</code> × 5、<code>#minecraft:wool</code> × 2、<code>#minecraft:planks</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 8.8厘米 FlaK 41 高射炮 Ⅰ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41.json"><code>awr:flak_41</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 1、<code>minecraft:gold_nugget</code> × 1、<code>minecraft:gold_block</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 5厘米 FlaK 41 高射炮 Ⅰ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_5cm.json"><code>awr:flak_41_5cm</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 1、<code>minecraft:gold_nugget</code> × 1、<code>minecraft:gold_ingot</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 5厘米 FlaK 41 高射炮 Ⅱ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_5cm_tier_2.json"><code>awr:flak_41_5cm_tier_2</code></a></td>
+<td><code>awr:flak_41_5cm</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 5厘米 FlaK 41 高射炮 Ⅲ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_5cm_tier_3.json"><code>awr:flak_41_5cm_tier_3</code></a></td>
+<td><code>awr:flak_41_5cm_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 5厘米 FlaK 41 高射炮 Ⅳ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_5cm_tier_4.json"><code>awr:flak_41_5cm_tier_4</code></a></td>
+<td><code>awr:flak_41_5cm_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 5厘米 FlaK 41 高射炮 Ⅴ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_5cm_tier_5.json"><code>awr:flak_41_5cm_tier_5</code></a></td>
+<td><code>awr:flak_41_5cm_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 8.8厘米 FlaK 41 高射炮 Ⅱ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_tier_2.json"><code>awr:flak_41_tier_2</code></a></td>
+<td><code>awr:flak_41</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 8.8厘米 FlaK 41 高射炮 Ⅲ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_tier_3.json"><code>awr:flak_41_tier_3</code></a></td>
+<td><code>awr:flak_41_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 8.8厘米 FlaK 41 高射炮 Ⅳ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_tier_4.json"><code>awr:flak_41_tier_4</code></a></td>
+<td><code>awr:flak_41_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 8.8厘米 FlaK 41 高射炮 Ⅴ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/flak_41_tier_5.json"><code>awr:flak_41_tier_5</code></a></td>
+<td><code>awr:flak_41_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>驻扎命令 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/garrison_order.json"><code>awr:garrison_order</code></a></td>
+<td><code>minecraft:paper</code> × 1、<code>minecraft:red_dye</code> × 1</td>
+</tr>
+<tr>
+<td>火厢车 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/hwacha.json"><code>awr:hwacha</code></a></td>
+<td><code>awr:rough_wood</code> × 1、<code>awr:powder_case</code> × 1、<code>awr:equipment_bay</code> × 1、<code>minecraft:crossbow</code> × 1、<code>minecraft:firework_rocket</code> × 1、<code>minecraft:arrow</code> × 1</td>
+</tr>
+<tr>
+<td>火厢车 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/hwacha_tier_2.json"><code>awr:hwacha_tier_2</code></a></td>
+<td><code>awr:hwacha</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>火厢车 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/hwacha_tier_3.json"><code>awr:hwacha_tier_3</code></a></td>
+<td><code>awr:hwacha_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>火厢车 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/hwacha_tier_4.json"><code>awr:hwacha_tier_4</code></a></td>
+<td><code>awr:hwacha_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>火厢车 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/hwacha_tier_5.json"><code>awr:hwacha_tier_5</code></a></td>
+<td><code>awr:hwacha_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M2 60毫米迫击炮 Ⅰ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m2_60mm.json"><code>awr:m2_60mm</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 1、<code>minecraft:gold_nugget</code> × 1、<code>minecraft:copper_ingot</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M2 60毫米迫击炮 Ⅱ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m2_60mm_tier_2.json"><code>awr:m2_60mm_tier_2</code></a></td>
+<td><code>awr:m2_60mm</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M2 60毫米迫击炮 Ⅲ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m2_60mm_tier_3.json"><code>awr:m2_60mm_tier_3</code></a></td>
+<td><code>awr:m2_60mm_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M2 60毫米迫击炮 Ⅳ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m2_60mm_tier_4.json"><code>awr:m2_60mm_tier_4</code></a></td>
+<td><code>awr:m2_60mm_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M2 60毫米迫击炮 Ⅴ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m2_60mm_tier_5.json"><code>awr:m2_60mm_tier_5</code></a></td>
+<td><code>awr:m2_60mm_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M50 昂托斯 Ⅰ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m50_ontos.json"><code>awr:m50_ontos</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 1、<code>minecraft:gold_nugget</code> × 1、<code>minecraft:diamond</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M50 昂托斯 Ⅱ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m50_ontos_tier_2.json"><code>awr:m50_ontos_tier_2</code></a></td>
+<td><code>awr:m50_ontos</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M50 昂托斯 Ⅲ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m50_ontos_tier_3.json"><code>awr:m50_ontos_tier_3</code></a></td>
+<td><code>awr:m50_ontos_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M50 昂托斯 Ⅳ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m50_ontos_tier_4.json"><code>awr:m50_ontos_tier_4</code></a></td>
+<td><code>awr:m50_ontos_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · M50 昂托斯 Ⅴ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/m50_ontos_tier_5.json"><code>awr:m50_ontos_tier_5</code></a></td>
+<td><code>awr:m50_ontos_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 马克沁 M1910 沙包掩体 Ⅰ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/maxim_m1910.json"><code>awr:maxim_m1910</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 1、<code>minecraft:gold_nugget</code> × 1、<code>minecraft:sand</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 马克沁 M1910 沙包掩体 Ⅱ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/maxim_m1910_tier_2.json"><code>awr:maxim_m1910_tier_2</code></a></td>
+<td><code>awr:maxim_m1910</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 马克沁 M1910 沙包掩体 Ⅲ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/maxim_m1910_tier_3.json"><code>awr:maxim_m1910_tier_3</code></a></td>
+<td><code>awr:maxim_m1910_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 马克沁 M1910 沙包掩体 Ⅳ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/maxim_m1910_tier_4.json"><code>awr:maxim_m1910_tier_4</code></a></td>
+<td><code>awr:maxim_m1910_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · 马克沁 M1910 沙包掩体 Ⅴ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/maxim_m1910_tier_5.json"><code>awr:maxim_m1910_tier_5</code></a></td>
+<td><code>awr:maxim_m1910_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · PaK 36 反坦克炮 Ⅰ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/pak36.json"><code>awr:pak36</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 1、<code>minecraft:gold_nugget</code> × 1、<code>minecraft:iron_ingot</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · PaK 36 反坦克炮 Ⅱ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/pak36_tier_2.json"><code>awr:pak36_tier_2</code></a></td>
+<td><code>awr:pak36</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · PaK 36 反坦克炮 Ⅲ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/pak36_tier_3.json"><code>awr:pak36_tier_3</code></a></td>
+<td><code>awr:pak36_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · PaK 36 反坦克炮 Ⅳ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/pak36_tier_4.json"><code>awr:pak36_tier_4</code></a></td>
+<td><code>awr:pak36_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · PaK 36 反坦克炮 Ⅴ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/pak36_tier_5.json"><code>awr:pak36_tier_5</code></a></td>
+<td><code>awr:pak36_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>火药箱 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/powder_case.json"><code>awr:powder_case</code></a></td>
+<td><code>minecraft:iron_ingot</code> × 4、<code>#minecraft:wool</code> × 2</td>
+</tr>
+<tr>
+<td>粗制铁料 × 8</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/rough_iron.json"><code>awr:rough_iron</code></a></td>
+<td><code>minecraft:iron_ingot</code> × 8</td>
+</tr>
+<tr>
+<td>粗制木材 × 8</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/rough_wood.json"><code>awr:rough_wood</code></a></td>
+<td><code>minecraft:leather</code> × 1、<code>#minecraft:planks</code> × 7</td>
+</tr>
+<tr>
+<td>黄铜工坊 · T-35 多炮塔坦克 Ⅰ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/t35.json"><code>awr:t35</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 1、<code>minecraft:gold_nugget</code> × 1、<code>minecraft:diamond_block</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · T-35 多炮塔坦克 Ⅱ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/t35_tier_2.json"><code>awr:t35_tier_2</code></a></td>
+<td><code>awr:t35</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · T-35 多炮塔坦克 Ⅲ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/t35_tier_3.json"><code>awr:t35_tier_3</code></a></td>
+<td><code>awr:t35_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · T-35 多炮塔坦克 Ⅳ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/t35_tier_4.json"><code>awr:t35_tier_4</code></a></td>
+<td><code>awr:t35_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · T-35 多炮塔坦克 Ⅴ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/t35_tier_5.json"><code>awr:t35_tier_5</code></a></td>
+<td><code>awr:t35_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>扭力组件 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/torsion_unit.json"><code>awr:torsion_unit</code></a></td>
+<td><code>minecraft:iron_ingot</code> × 1、<code>minecraft:stick</code> × 2、<code>minecraft:string</code> × 4</td>
+</tr>
+<tr>
+<td>固定配重投石机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet.json"><code>awr:trebuchet</code></a></td>
+<td><code>awr:rough_wood</code> × 1、<code>minecraft:leather</code> × 6、<code>awr:counter_weight_unit</code> × 1、<code>awr:equipment_bay</code> × 1</td>
+</tr>
+<tr>
+<td>巨型配重投石机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_giant.json"><code>awr:trebuchet_giant</code></a></td>
+<td><code>awr:trebuchet</code> × 1、<code>awr:counter_weight_unit</code> × 2、<code>awr:rough_wood</code> × 1、<code>awr:rough_iron</code> × 1、<code>minecraft:chain</code> × 1</td>
+</tr>
+<tr>
+<td>巨型配重投石机 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_giant_tier_2.json"><code>awr:trebuchet_giant_tier_2</code></a></td>
+<td><code>awr:trebuchet_giant</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>巨型配重投石机 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_giant_tier_3.json"><code>awr:trebuchet_giant_tier_3</code></a></td>
+<td><code>awr:trebuchet_giant_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>巨型配重投石机 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_giant_tier_4.json"><code>awr:trebuchet_giant_tier_4</code></a></td>
+<td><code>awr:trebuchet_giant_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>巨型配重投石机 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_giant_tier_5.json"><code>awr:trebuchet_giant_tier_5</code></a></td>
+<td><code>awr:trebuchet_giant_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>移动配重投石机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_mobile.json"><code>awr:trebuchet_mobile</code></a></td>
+<td><code>awr:trebuchet</code> × 1、<code>awr:rough_wood</code> × 1、<code>awr:rough_iron</code> × 1、<code>minecraft:oak_slab</code> × 2</td>
+</tr>
+<tr>
+<td>移动配重投石机 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_mobile_tier_2.json"><code>awr:trebuchet_mobile_tier_2</code></a></td>
+<td><code>awr:trebuchet_mobile</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>移动配重投石机 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_mobile_tier_3.json"><code>awr:trebuchet_mobile_tier_3</code></a></td>
+<td><code>awr:trebuchet_mobile_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>移动配重投石机 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_mobile_tier_4.json"><code>awr:trebuchet_mobile_tier_4</code></a></td>
+<td><code>awr:trebuchet_mobile_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>移动配重投石机 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_mobile_tier_5.json"><code>awr:trebuchet_mobile_tier_5</code></a></td>
+<td><code>awr:trebuchet_mobile_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>转台配重投石机 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_stand_turret.json"><code>awr:trebuchet_stand_turret</code></a></td>
+<td><code>awr:trebuchet</code> × 1、<code>minecraft:iron_ingot</code> × 1、<code>minecraft:redstone</code> × 1、<code>minecraft:piston</code> × 1</td>
+</tr>
+<tr>
+<td>转台配重投石机 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_stand_turret_tier_2.json"><code>awr:trebuchet_stand_turret_tier_2</code></a></td>
+<td><code>awr:trebuchet_stand_turret</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>转台配重投石机 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_stand_turret_tier_3.json"><code>awr:trebuchet_stand_turret_tier_3</code></a></td>
+<td><code>awr:trebuchet_stand_turret_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>转台配重投石机 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_stand_turret_tier_4.json"><code>awr:trebuchet_stand_turret_tier_4</code></a></td>
+<td><code>awr:trebuchet_stand_turret_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>转台配重投石机 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_stand_turret_tier_5.json"><code>awr:trebuchet_stand_turret_tier_5</code></a></td>
+<td><code>awr:trebuchet_stand_turret_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>固定配重投石机 II × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_tier_2.json"><code>awr:trebuchet_tier_2</code></a></td>
+<td><code>awr:trebuchet</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>固定配重投石机 III × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_tier_3.json"><code>awr:trebuchet_tier_3</code></a></td>
+<td><code>awr:trebuchet_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>固定配重投石机 IV × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_tier_4.json"><code>awr:trebuchet_tier_4</code></a></td>
+<td><code>awr:trebuchet_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>固定配重投石机 V × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/trebuchet_tier_5.json"><code>awr:trebuchet_tier_5</code></a></td>
+<td><code>awr:trebuchet_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+<tr>
+<td>瞄准组件 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/upgrade_aim.json"><code>awr:upgrade_aim</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:spyglass</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>俯角组件 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/upgrade_pitch_down.json"><code>awr:upgrade_pitch_down</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:anvil</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>仰角组件 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/upgrade_pitch_up.json"><code>awr:upgrade_pitch_up</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:feather</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>增力组件 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/upgrade_power.json"><code>awr:upgrade_power</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:blaze_rod</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>装填组件 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/upgrade_reload.json"><code>awr:upgrade_reload</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:hopper</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>动力组件 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/upgrade_speed.json"><code>awr:upgrade_speed</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:powered_rail</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>俯仰扩展 × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/upgrade_turret_pitch.json"><code>awr:upgrade_turret_pitch</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>minecraft:piston</code> × 1、<code>awr:rough_iron</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · ZiS-3 76毫米野战炮 Ⅰ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/zis3.json"><code>awr:zis3</code></a></td>
+<td><code>awr:equipment_bay</code> × 1、<code>awr:rough_iron</code> × 1、<code>awr:powder_case</code> × 1、<code>minecraft:gold_nugget</code> × 1、<code>minecraft:iron_block</code> × 1</td>
+</tr>
+<tr>
+<td>黄铜工坊 · ZiS-3 76毫米野战炮 Ⅱ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/zis3_tier_2.json"><code>awr:zis3_tier_2</code></a></td>
+<td><code>awr:zis3</code> × 1、<code>awr:rough_wood</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · ZiS-3 76毫米野战炮 Ⅲ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/zis3_tier_3.json"><code>awr:zis3_tier_3</code></a></td>
+<td><code>awr:zis3_tier_2</code> × 1、<code>awr:rough_iron</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · ZiS-3 76毫米野战炮 Ⅳ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/zis3_tier_4.json"><code>awr:zis3_tier_4</code></a></td>
+<td><code>awr:zis3_tier_3</code> × 1、<code>minecraft:iron_block</code> × 2</td>
+</tr>
+<tr>
+<td>黄铜工坊 · ZiS-3 76毫米野战炮 Ⅴ × 1</td>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/recipe/zis3_tier_5.json"><code>awr:zis3_tier_5</code></a></td>
+<td><code>awr:zis3_tier_4</code> × 1、<code>minecraft:diamond</code> × 2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="maintenance"><h1>古代战争2：阿斯特拉 · 开发与维护</h1>
+<p><a href="#about">项目首页</a> · <a href="#guide">玩家手册</a> · <a href="#recipes">配方索引</a></p>
+<p><a id="build"></a></p>
+<h2>构建与发布</h2>
+<p>仓库为 <a href="https://github.com/kijisa114514/astra">kijisa114514/astra</a>，默认分支为 <code>main</code>。克隆私有仓库需要访问权限。旧工作副本在仓库根目录运行 <code>git remote set-url origin https://github.com/kijisa114514/astra.git</code> 即可继续使用。</p>
+<p>使用 JDK 21、Gradle 8.12、NeoForge ModDev 2.0.78、NeoForge 21.1.268。首次构建需要下载 Gradle、插件和游戏依赖。Gradle 属性默认允许构建进程使用 4 GiB 堆，该值与游戏内存设置独立。</p>
+<pre><code class="language-powershell">git clone https://github.com/kijisa114514/astra.git
+Set-Location astra
+java -version
+.\gradlew.bat --version
+.\gradlew.bat clean jar
+Get-FileHash build/libs/awr-1.21-0.1.0.jar -Algorithm SHA256
+</code></pre>
+<p>Linux 和 macOS 可用 <code>./gradlew clean jar</code>。已有完整离线缓存时可传 <code>--offline</code>。本次验证使用本机 Gradle 8.12 的离线构建。发布前检查 <code>build/libs</code> 中的成品，只分发正常模组 JAR。不要分发本地游戏目录、世界副本、登录信息或调试记录。</p>
+<h3>升级和回退</h3>
+<ol>
+<li>退出客户端并停止服务端，备份世界、配置及旧 JAR。确认装载的世界没有正在写盘。</li>
+<li>替换两端旧文件。项目名为 <code>astra</code>，显示名为「古代战争2：阿斯特拉」。保留 <code>awr</code>、Java 包名 <code>com.dsh.awr</code>、物品 ID、命令前缀和原有 JAR 文件名。</li>
+<li>在世界副本中确认核心所有权、配装、军令、仓库库存、车位和飞行员关联。旧世界不会随改名自动摆放新建筑。</li>
+<li>需要回退时先关服，恢复配套的旧 JAR、配置和世界备份。避免让缺少模组的环境保存正式世界。</li>
+<li>修改配方后在仓库根目录运行 <code>python tools/recipes.py</code>，把配方源文件和更新后的索引一同提交。脚本需要 Python 3.9 或更新版本，无外部依赖。修改说明书后用 PowerShell 7 执行 <code>./tools/handbook.ps1 -OutFile docs/astra-handbook.html</code> 更新离线阅读版。</li>
+</ol>
+<h2>工程导航</h2>
+<p>Java 根目录为 <a href="https://github.com/kijisa114514/astra/blob/main/src/main/java/com/dsh/awr">com/dsh/awr</a>。游戏逻辑、持久化与命令由服务端判定，界面显示和输入在客户端处理。新增功能时同时检查注册、存档、网络同步、本地化和资源。</p>
+<table>
+<thead>
+<tr>
+<th>路径或类</th>
+<th>负责内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/java/com/dsh/awr/AwrMod.java">AwrMod.java</a>、registry</td>
+<td>模组入口、物品、方块和创造栏</td>
+</tr>
+<tr>
+<td>core、territory、core/client</td>
+<td>核心、领地保护、地图、臣民、配装与军团</td>
+</tr>
+<tr>
+<td>building、worksite、warehouse</td>
+<td>图纸、施工、生产、仓库与物流</td>
+</tr>
+<tr>
+<td>guard、entity/FactionUnit、combat</td>
+<td>亲卫补给、阵营 AI、友伤与箭矢弹道</td>
+</tr>
+<tr>
+<td>entity/SiegeEngine、GroundDrive、Deployment</td>
+<td>载具、地面行驶、技师运输</td>
+</tr>
+<tr>
+<td>entity/Invasion、HeavyLadder、Pontoon</td>
+<td>入侵、登城和跨壕</td>
+</tr>
+<tr>
+<td>worksite/Foundry、entity/Airfield、Kestrel、FlightPath</td>
+<td>铸造、机库、飞行状态和航线</td>
+</tr>
+<tr>
+<td>item/CommandFlag、Radio、network、menu、client</td>
+<td>军令、步话机、数据包、容器与渲染</td>
+</tr>
+<tr>
+<td>structure、garrison、worldgen</td>
+<td>结构、驻军和世界生成</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/assets/awr">assets/awr</a></td>
+<td>贴图、语言、模型、建筑资源</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr">data/awr</a></td>
+<td>工作台配方、掉落表、世界生成数据</td>
+</tr>
+</tbody>
+</table>
+<h3>世界生成与扩展</h3>
+<p><a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/data/awr/worldgen/worldgen_settings.json">世界生成设置</a> 默认开启结构和城镇生成。出生保护范围为 400 格，城镇最短间距设置为 1440 格。生成还受群系、地形与概率影响。建议在新世界或新探索的区块检查。自然生成配置中的领地参数和玩家在核心设置的领地半径分开处理。</p>
+<p>在有权限的测试世界中，可用 <code>/awr gen stats</code> 查看生成统计，<code>/awr stations 32</code> 查看附近站位，<code>/awr station</code> 查询站位信息。以游戏命令补全为准。不要在正式世界开启 <code>-Dawr.autotest=true</code>，该开发入口会改变游戏模式、传送和清理指定实体。</p>
+<p>基础运行依赖见 <a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/META-INF/neoforge.mods.toml">neoforge.mods.toml</a>。外部模组的物种、作物和物品需要在对应实例中安装。已有农夫乐事部分作物及 Alex’s Mobs、Alex’s Caves 部分动物的测试记录。自定义生长、繁殖、骑乘或战斗机制需逐项验证。当前没有覆盖所有第三方物种的兼容性保证。</p>
+<h2>性能记录与回归方法</h2>
+<p>以下为改名前同一游戏逻辑版本的单机整合服务器实测。测试机为 i5-14600KF、RTX 5060 Ti、Java 21、最大堆 8 GiB，29 个模组。渲染和模拟距离均为 12，帧率上限 120。每组从相同存档副本设置阵型，预热 60 刻、采样 180 刻。压力场景提高了单位生命，战斗经过仍有随机性。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th style="text-align: right;">平均 MSPT 前 → 后</th>
+<th style="text-align: right;">优化后 P95 毫秒</th>
+<th style="text-align: right;">优化后 TPS</th>
+<th style="text-align: right;">优化后 FPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空场</td>
+<td style="text-align: right;">2.4 → 2.1</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">119.0</td>
+</tr>
+<tr>
+<td>50 工人、10 信使、20 渔场</td>
+<td style="text-align: right;">2.8 → 2.5</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">119.0</td>
+</tr>
+<tr>
+<td>130 工人、20 信使、40 渔场</td>
+<td style="text-align: right;">4.4 → 3.4</td>
+<td style="text-align: right;">5.9</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">118.6</td>
+</tr>
+<tr>
+<td>50 对 50</td>
+<td style="text-align: right;">9.8 → 5.0</td>
+<td style="text-align: right;">9.2</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">118.6</td>
+</tr>
+<tr>
+<td>100 对 100，另加 10 辆坦克</td>
+<td style="text-align: right;">22.6 → 11.0</td>
+<td style="text-align: right;">17.8</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">56.8</td>
+</tr>
+<tr>
+<td>200 对 200，含额外混合兵种</td>
+<td style="text-align: right;">42.8 → 21.8</td>
+<td style="text-align: right;">32.4</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">37.4</td>
+</tr>
+<tr>
+<td>260 对 260 攻城，另加支援单位</td>
+<td style="text-align: right;">63.4 → 36.8</td>
+<td style="text-align: right;">57.7</td>
+<td style="text-align: right;">19.9</td>
+<td style="text-align: right;">27.9</td>
+</tr>
+</tbody>
+</table>
+<p>20 TPS 对应每刻 50 毫秒预算。最大场景还有 27/180 刻超时，寻路约占服务端线程采样的 58.5%。渲染帧率与模拟速度应分开观察。短期数据不能推算长时间内存占用、多人公网延迟或服务器人数上限。</p>
+<p>优化包括空区域磁性方块扫描、弓箭求解、失败路线重试间隔、错开索敌和黄铜模型法线复用。原地障碍移除后，重复寻路可能等待 12 至 15 刻。Alex’s Caves 2.0.10 的兼容逻辑在存在候选磁性方块时保留原扫描。已检查 512 组弹道和 12 项磁性方块增删结果。</p>
+<h3>建议的验收顺序</h3>
+<ol>
+<li><strong>新世界</strong>　生存模式领取四名亲卫，保存重进，检查补给与装备没有重复发放。</li>
+<li><strong>生产</strong>　从空地建成渔场和仓库，确认信使送货。重进存档后核对库存、空闲岗位和配装。</li>
+<li><strong>军团</strong>　用两点设置阵线，再下达闭环巡逻，确认战后归位并能撤销命令。</li>
+<li><strong>载具</strong>　检查车位占用、技师运输、一格坡、独立炮塔、桥面通行和墙顶落脚。对照攻击次数和存活数排除单位停止工作造成的假提速。</li>
+<li><strong>航空</strong>　沿用 383 格平地靶场。上轮加速测试中，玩家在距目标约 183 格处标定，随后撤至 483 格外。两次起飞前目标区块均未加载。两次爆点离标记约 12.25 和 22.31 格，距各自随机瞄准点约 0.39 格。4761 块靶面全部保留。两次均返航，飞行员离机，临时航空票据归零。此测试没有覆盖复杂地形或飞行中断线。</li>
+<li><strong>部署前</strong>　核对模组列表、日志与资源缺失提示。专用服务器、长时间运行、跨维度切换和多人高负载仍需单独验证。</li>
+</ol>
+<p><a href="#guide">返回玩家手册</a> · <a href="#about">项目首页</a></p>
+</section>
+<section id="about"><h1>古代战争2：阿斯特拉</h1>
+<p><strong>Ancient Warfare 2: Astra</strong>　·　Minecraft Java 1.21.1　·　NeoForge 21.1.268　·　模组版本 0.1.0</p>
+<p>从四名亲卫和一座王国核心起步，建造农场与仓库，招募工人和士兵，再用铸造车间把领地的产出变成攻城器、坦克和双翼机。第一场入侵会在核心建立十个游戏日后到来。</p>
+<p>本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 <code>awr</code>。仓库包含模组源码和资源，完整整合包、游戏存档和第三方模组需自行准备。</p>
+<h2>项目说明书</h2>
+<table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>阅读入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安装、开局、查看按键</td>
+<td><a href="#start">玩家手册 · 从零开始</a></td>
+</tr>
+<tr>
+<td>建造工坊、派工、配装、物流</td>
+<td><a href="#economy">领地经营</a></td>
+</tr>
+<tr>
+<td>管理亲卫、指挥小队、培养骑兵和宠物</td>
+<td><a href="#army">军团与伙伴</a></td>
+</tr>
+<tr>
+<td>调动坦克、架桥、登城、抵御入侵</td>
+<td><a href="#siege">工程器与攻防</a></td>
+</tr>
+<tr>
+<td>造飞机、安排地勤、呼叫轰炸</td>
+<td><a href="#air">航空支援</a></td>
+</tr>
+<tr>
+<td>查找合成材料、物品 ID 和升级配方</td>
+<td><a href="#recipes">工作台配方索引</a></td>
+</tr>
+<tr>
+<td>查错、迁移存档、从源码构建、了解压测</td>
+<td><a href="#faq">常见问题</a> · <a href="#maintenance">开发与维护</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/kijisa114514/astra/raw/refs/heads/main/docs/astra-handbook.html">下载离线说明书</a> 后用浏览器打开，可搜索配方或打印。源码和配方原文链接需要联网并登录有权限的 GitHub 账号。</p>
+<h2>五分钟入门</h2>
+<ol>
+<li>在 JDK 21 环境中运行 <code>.\gradlew.bat jar</code>，Linux 和 macOS 用 <code>./gradlew jar</code>。首次构建需要联网。将 <code>build/libs/awr-1.21-0.1.0.jar</code> 放入对应实例的 <code>mods</code> 文件夹。已有旧版时先备份世界并移走旧 JAR。</li>
+<li>进入生存模式，按 <strong>K</strong> 查看亲卫和补给。四人同时出战时，初始补给约够六分钟。</li>
+<li>准备四块木板、两个铁锭、两个箱子和一个金块，合成王国核心。放在开阔处，右键划定领地。</li>
+<li>先建一个渔场、一个仓库，用一名工人和一名信使跑通生产与收货。再扩展农场、铸造车间和防线。</li>
+</ol>
+<blockquote>
+<p><strong>开战前注意</strong>　步话机轰炸有散布并会伤害友军。炮击频道尚未开放。近距离防御时先确认己方位置。</p>
+</blockquote>
+<h2>来源与许可</h2>
+<p>本项目保留原素材的署名和许可。请阅读 <a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/AW2-NOTICE.txt">AW2 素材来源</a> 和 <a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/AW2-LICENSE.txt">GPL-3.0 许可文本</a>。涉及原有模型、贴图、NPC 皮肤的再分发应遵守对应条款。项目其余内容的许可标记见 <a href="https://github.com/kijisa114514/astra/blob/main/src/main/resources/META-INF/neoforge.mods.toml">模组元数据</a>。</p>
+</section>
+</main><script>
+const rows=[...document.querySelectorAll('#recipes tbody tr')],box=document.getElementById('filter');
+function search(){let n=0;const q=box.value.trim().toLowerCase();for(const row of rows){row.hidden=!row.textContent.toLowerCase().includes(q);if(!row.hidden)n++}document.getElementById('count').value=n+' / '+rows.length+' 份配方'}
+box.addEventListener('input',search);search()
+</script></html>

@@ -1,36 +1,34 @@
-# AWR 1.21.1
+# 古代战争2：阿斯特拉
 
-面向 Minecraft Java 版 1.21.1 的 NeoForge 模组。围绕领地建设、生产物流、军团编制和攻城战展开。
+**Ancient Warfare 2: Astra**　·　Minecraft Java 1.21.1　·　NeoForge 21.1.268　·　模组版本 0.1.0
 
-## 构建
+从四名亲卫和一座王国核心起步，建造农场与仓库，招募工人和士兵，再用铸造车间把领地的产出变成攻城器、坦克和双翼机。第一场入侵会在核心建立十个游戏日后到来。
 
-使用 JDK 21，项目自带 Gradle 8.12 Wrapper，目标 NeoForge 版本为 21.1.268。首次构建需要联网下载构建工具与依赖。
+本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 `awr`。仓库包含模组源码和资源，完整整合包、游戏存档和第三方模组需自行准备。
 
-Windows PowerShell
+## 项目说明书
 
-```powershell
-.\gradlew.bat jar
-```
+| 想做什么 | 阅读入口 |
+| --- | --- |
+| 安装、开局、查看按键 | [玩家手册 · 从零开始](docs/guide.md#start) |
+| 建造工坊、派工、配装、物流 | [领地经营](docs/guide.md#economy) |
+| 管理亲卫、指挥小队、培养骑兵和宠物 | [军团与伙伴](docs/guide.md#army) |
+| 调动坦克、架桥、登城、抵御入侵 | [工程器与攻防](docs/guide.md#siege) |
+| 造飞机、安排地勤、呼叫轰炸 | [航空支援](docs/guide.md#air) |
+| 查找合成材料、物品 ID 和升级配方 | [工作台配方索引](docs/recipes.md) |
+| 查错、迁移存档、从源码构建、了解压测 | [常见问题](docs/guide.md#faq) · [开发与维护](docs/maintenance.md) |
 
-Linux 或 macOS
+[下载离线说明书](https://github.com/kijisa114514/astra/raw/refs/heads/main/docs/astra-handbook.html) 后用浏览器打开，可搜索配方或打印。源码和配方原文链接需要联网并登录有权限的 GitHub 账号。
 
-```sh
-./gradlew jar
-```
+## 五分钟入门
 
-生成文件位于 `build/libs/awr-1.21-0.1.0.jar`。游戏关闭后将该文件放入对应实例的 `mods` 目录，同一实例只保留一个 AWR 版本。更新前请备份存档。
+1. 在 JDK 21 环境中运行 `.\gradlew.bat jar`，Linux 和 macOS 用 `./gradlew jar`。首次构建需要联网。将 `build/libs/awr-1.21-0.1.0.jar` 放入对应实例的 `mods` 文件夹。已有旧版时先备份世界并移走旧 JAR。
+2. 进入生存模式，按 **K** 查看亲卫和补给。四人同时出战时，初始补给约够六分钟。
+3. 准备四块木板、两个铁锭、两个箱子和一个金块，合成王国核心。放在开阔处，右键划定领地。
+4. 先建一个渔场、一个仓库，用一名工人和一名信使跑通生产与收货。再扩展农场、铸造车间和防线。
 
-## 当前内容
+> **开战前注意**　步话机轰炸有散布并会伤害友军。炮击频道尚未开放。近距离防御时先确认己方位置。
 
-- 领地核心、建筑虚影与施工、工坊、仓库和信使
-- 亲卫、配装、军团令旗、骑兵、德鲁伊和入侵
-- 攻城器械、云梯、舟桥、黄铜载具和步兵武器
-- 飞机制造、机场整备、步话机轰炸和自动返航。炮击频道尚未开放。
+## 来源与许可
 
-## 验证范围
-
-当前版本已在本地整合环境完成经营和大规模战斗的短时压测。远距离轰炸测试在跑道距目标 383 格、标定后玩家撤离的条件下完成两次出击。测试存档、自动修改世界的测试脚本和第三方整合包不随源码分发。
-
-## 素材说明
-
-部分模型、贴图和 NPC 皮肤源自 Ancient Warfare 2。见 [素材来源](src/main/resources/AW2-NOTICE.txt) 和 [相关许可](src/main/resources/AW2-LICENSE.txt)。
+本项目保留原素材的署名和许可。请阅读 [AW2 素材来源](src/main/resources/AW2-NOTICE.txt) 和 [GPL-3.0 许可文本](src/main/resources/AW2-LICENSE.txt)。涉及原有模型、贴图、NPC 皮肤的再分发应遵守对应条款。项目其余内容的许可标记见 [模组元数据](src/main/resources/META-INF/neoforge.mods.toml)。
