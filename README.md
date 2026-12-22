@@ -4,7 +4,13 @@
 
 从四名亲卫和一座王国核心起步，建造农场与仓库，招募工人和士兵，再用铸造车间把领地的产出变成攻城器、坦克和双翼机。第一场入侵会在核心建立十个游戏日后到来。
 
-本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 `awr`。仓库包含模组源码和资源，另附展示存档。完整整合包和第三方模组需自行准备。
+本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 `awr`。仓库包含模组源码、完整整合包及展示存档。
+
+## 完整整合包
+
+[下载 Ancient Wars: Astra 整合包](https://github.com/kijisa114514/Ancient-Wars-Astra/releases/download/pack-0.1.0-1/Ancient-Wars-Astra-1.21.1-pack.1.mrpack) · [安装说明与备用下载](https://github.com/kijisa114514/Ancient-Wars-Astra/tree/main/modpack)
+
+使用支持 `.mrpack` 的启动器导入新实例。已包含展示存档，首次导入会自动联网下载 28 个第三方模组。游戏使用 Java 21、Minecraft 1.21.1 和 NeoForge 21.1.268。
 
 ## 展示存档
 
@@ -24,11 +30,11 @@
 | 查找合成材料、物品 ID 和升级配方 | [工作台配方索引](docs/recipes.md) |
 | 查错、迁移存档、从源码构建、了解压测 | [常见问题](docs/guide.md#faq) · [开发与维护](docs/maintenance.md) |
 
-[下载离线说明书](https://github.com/kijisa114514/Ancient-Wars-Astra/raw/refs/heads/main/docs/astra-handbook.html) 后用浏览器打开，可搜索配方或打印。源码和配方原文链接需要联网并登录有权限的 GitHub 账号。
+[下载离线说明书](https://github.com/kijisa114514/Ancient-Wars-Astra/raw/refs/heads/main/docs/astra-handbook.html) 后用浏览器打开，可搜索配方或打印。源码和配方原文链接需要联网。
 
 ## 五分钟入门
 
-1. 在 JDK 21 环境中运行 `.\gradlew.bat jar`，Linux 和 macOS 用 `./gradlew jar`。首次构建需要联网。将 `build/libs/awr-1.21-0.1.0.jar` 放入对应实例的 `mods` 文件夹。已有旧版时先备份世界并移走旧 JAR。
+1. 可直接导入上面的整合包。若仅需自行构建单模组，在 JDK 21 环境中运行 `.\gradlew.bat jar`，Linux 和 macOS 用 `./gradlew jar`。首次构建需要联网。将 `build/libs/awr-1.21-0.1.0.jar` 放入对应实例的 `mods` 文件夹。已有旧版时先备份世界并移走旧 JAR。
 2. 进入生存模式，按 **K** 查看亲卫和补给。四人同时出战时，初始补给约够六分钟。
 3. 准备四块木板、两个铁锭、两个箱子和一个金块，合成王国核心。放在开阔处，右键划定领地。
 4. 先建一个渔场、一个仓库，用一名工人和一名信使跑通生产与收货。再扩展农场、铸造车间和防线。

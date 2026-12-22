@@ -1533,7 +1533,7 @@ table{border-collapse:collapse;width:100%;background:#fffdf7;font-size:15px}th,t
 <p><a href="#about">项目首页</a> · <a href="#guide">玩家手册</a> · <a href="#recipes">配方索引</a></p>
 <p><a id="build"></a></p>
 <h2>构建与发布</h2>
-<p>仓库为 <a href="https://github.com/kijisa114514/Ancient-Wars-Astra">kijisa114514/Ancient-Wars-Astra</a>，默认分支为 <code>main</code>。克隆私有仓库需要访问权限。旧工作副本在仓库根目录运行 <code>git remote set-url origin https://github.com/kijisa114514/Ancient-Wars-Astra.git</code> 即可继续使用。</p>
+<p>仓库为 <a href="https://github.com/kijisa114514/Ancient-Wars-Astra">kijisa114514/Ancient-Wars-Astra</a>，默认分支为 <code>main</code>。仓库已公开。旧工作副本在仓库根目录运行 <code>git remote set-url origin https://github.com/kijisa114514/Ancient-Wars-Astra.git</code> 即可继续使用。</p>
 <p>使用 JDK 21、Gradle 8.12、NeoForge ModDev 2.0.78、NeoForge 21.1.268。首次构建需要下载 Gradle、插件和游戏依赖。Gradle 属性默认允许构建进程使用 4 GiB 堆，该值与游戏内存设置独立。</p>
 <pre><code class="language-powershell">git clone https://github.com/kijisa114514/Ancient-Wars-Astra.git
 Set-Location Ancient-Wars-Astra
@@ -1691,7 +1691,10 @@ Get-FileHash build/libs/awr-1.21-0.1.0.jar -Algorithm SHA256
 <section id="about"><h1 id="ancient-wars-astra">Ancient Wars: Astra</h1>
 <p><strong>古代战争2：阿斯特拉</strong>　·　Minecraft Java 1.21.1　·　NeoForge 21.1.268　·　模组版本 0.1.0</p>
 <p>从四名亲卫和一座王国核心起步，建造农场与仓库，招募工人和士兵，再用铸造车间把领地的产出变成攻城器、坦克和双翼机。第一场入侵会在核心建立十个游戏日后到来。</p>
-<p>本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 <code>awr</code>。仓库包含模组源码和资源，另附展示存档。完整整合包和第三方模组需自行准备。</p>
+<p>本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 <code>awr</code>。仓库包含模组源码、完整整合包及展示存档。</p>
+<h2>完整整合包</h2>
+<p><a href="https://github.com/kijisa114514/Ancient-Wars-Astra/releases/download/pack-0.1.0-1/Ancient-Wars-Astra-1.21.1-pack.1.mrpack">下载 Ancient Wars: Astra 整合包</a> · <a href="https://github.com/kijisa114514/Ancient-Wars-Astra/tree/main/modpack">安装说明与备用下载</a></p>
+<p>使用支持 <code>.mrpack</code> 的启动器导入新实例。已包含展示存档，首次导入会自动联网下载 28 个第三方模组。游戏使用 Java 21、Minecraft 1.21.1 和 NeoForge 21.1.268。</p>
 <h2>展示存档</h2>
 <p><a href="https://github.com/kijisa114514/Ancient-Wars-Astra/raw/refs/heads/main/showcase/Astra_Showcase.zip">下载 Astra_Showcase.zip</a> · <a href="https://github.com/kijisa114514/Ancient-Wars-Astra/tree/main/showcase">安装说明与七区导览</a></p>
 <p>从中庭参观载具、殖民地建筑、八种农田、斯巴达武器和特殊骑兵。前往机场用步话机呼叫轰炸，或在演武台启动可复位的 90 秒攻城战。机场调度依赖原玩家 UUID。</p>
@@ -1734,10 +1737,10 @@ Get-FileHash build/libs/awr-1.21-0.1.0.jar -Algorithm SHA256
 </tr>
 </tbody>
 </table>
-<p><a href="https://github.com/kijisa114514/Ancient-Wars-Astra/raw/refs/heads/main/docs/astra-handbook.html">下载离线说明书</a> 后用浏览器打开，可搜索配方或打印。源码和配方原文链接需要联网并登录有权限的 GitHub 账号。</p>
+<p><a href="https://github.com/kijisa114514/Ancient-Wars-Astra/raw/refs/heads/main/docs/astra-handbook.html">下载离线说明书</a> 后用浏览器打开，可搜索配方或打印。源码和配方原文链接需要联网。</p>
 <h2>五分钟入门</h2>
 <ol>
-<li>在 JDK 21 环境中运行 <code>.\gradlew.bat jar</code>，Linux 和 macOS 用 <code>./gradlew jar</code>。首次构建需要联网。将 <code>build/libs/awr-1.21-0.1.0.jar</code> 放入对应实例的 <code>mods</code> 文件夹。已有旧版时先备份世界并移走旧 JAR。</li>
+<li>可直接导入上面的整合包。若仅需自行构建单模组，在 JDK 21 环境中运行 <code>.\gradlew.bat jar</code>，Linux 和 macOS 用 <code>./gradlew jar</code>。首次构建需要联网。将 <code>build/libs/awr-1.21-0.1.0.jar</code> 放入对应实例的 <code>mods</code> 文件夹。已有旧版时先备份世界并移走旧 JAR。</li>
 <li>进入生存模式，按 <strong>K</strong> 查看亲卫和补给。四人同时出战时，初始补给约够六分钟。</li>
 <li>准备四块木板、两个铁锭、两个箱子和一个金块，合成王国核心。放在开阔处，右键划定领地。</li>
 <li>先建一个渔场、一个仓库，用一名工人和一名信使跑通生产与收货。再扩展农场、铸造车间和防线。</li>
