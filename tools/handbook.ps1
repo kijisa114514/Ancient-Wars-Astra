@@ -23,7 +23,7 @@ $body=foreach($part in 'guide','recipes','maintenance','about'){
     $html=$html -replace 'href="(\.\./)?README.md"','href="#about"'
     $html=$html -replace 'href="(?:docs/)?(?:guide|maintenance|recipes)\.md#','href="#'
     $html=$html -replace 'href="(?:docs/)?(guide|maintenance|recipes)\.md"','href="#$1"'
-    $html=$html -replace 'href="(?:\.\./)?(src/|tools/)','href="https://github.com/kijisa114514/astra/blob/main/$1'
+    $html=$html -replace 'href="(?:\.\./)?(src/|tools/)','href="https://github.com/kijisa114514/Ancient-Wars-Astra/blob/main/$1'
     if($part -eq 'recipes'){
         $html=$html.Replace('</h1>','</h1><input type="search" id="filter" aria-label="查找配方" placeholder="输入中文名、物品 ID 或材料 ID"><output id="count"></output>')
     }

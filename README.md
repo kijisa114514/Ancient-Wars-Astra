@@ -1,10 +1,16 @@
-# 古代战争2：阿斯特拉
+# Ancient Wars: Astra
 
-**Ancient Warfare 2: Astra**　·　Minecraft Java 1.21.1　·　NeoForge 21.1.268　·　模组版本 0.1.0
+**古代战争2：阿斯特拉**　·　Minecraft Java 1.21.1　·　NeoForge 21.1.268　·　模组版本 0.1.0
 
 从四名亲卫和一座王国核心起步，建造农场与仓库，招募工人和士兵，再用铸造车间把领地的产出变成攻城器、坦克和双翼机。第一场入侵会在核心建立十个游戏日后到来。
 
-本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 `awr`。仓库包含模组源码和资源，完整整合包、游戏存档和第三方模组需自行准备。
+本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 `awr`。仓库包含模组源码和资源，另附展示存档。完整整合包和第三方模组需自行准备。
+
+## 展示存档
+
+[下载 Astra_Showcase.zip](https://github.com/kijisa114514/Ancient-Wars-Astra/raw/refs/heads/main/showcase/Astra_Showcase.zip) · [安装说明与七区导览](https://github.com/kijisa114514/Ancient-Wars-Astra/tree/main/showcase)
+
+从中庭参观载具、殖民地建筑、八种农田、斯巴达武器和特殊骑兵。前往机场用步话机呼叫轰炸，或在演武台启动可复位的 90 秒攻城战。机场调度依赖原玩家 UUID。
 
 ## 项目说明书
 
@@ -18,7 +24,7 @@
 | 查找合成材料、物品 ID 和升级配方 | [工作台配方索引](docs/recipes.md) |
 | 查错、迁移存档、从源码构建、了解压测 | [常见问题](docs/guide.md#faq) · [开发与维护](docs/maintenance.md) |
 
-[下载离线说明书](https://github.com/kijisa114514/astra/raw/refs/heads/main/docs/astra-handbook.html) 后用浏览器打开，可搜索配方或打印。源码和配方原文链接需要联网并登录有权限的 GitHub 账号。
+[下载离线说明书](https://github.com/kijisa114514/Ancient-Wars-Astra/raw/refs/heads/main/docs/astra-handbook.html) 后用浏览器打开，可搜索配方或打印。源码和配方原文链接需要联网并登录有权限的 GitHub 账号。
 
 ## 五分钟入门
 

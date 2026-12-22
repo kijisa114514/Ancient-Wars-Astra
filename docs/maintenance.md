@@ -6,13 +6,13 @@
 
 ## 构建与发布
 
-仓库为 [kijisa114514/astra](https://github.com/kijisa114514/astra)，默认分支为 `main`。克隆私有仓库需要访问权限。旧工作副本在仓库根目录运行 `git remote set-url origin https://github.com/kijisa114514/astra.git` 即可继续使用。
+仓库为 [kijisa114514/Ancient-Wars-Astra](https://github.com/kijisa114514/Ancient-Wars-Astra)，默认分支为 `main`。克隆私有仓库需要访问权限。旧工作副本在仓库根目录运行 `git remote set-url origin https://github.com/kijisa114514/Ancient-Wars-Astra.git` 即可继续使用。
 
 使用 JDK 21、Gradle 8.12、NeoForge ModDev 2.0.78、NeoForge 21.1.268。首次构建需要下载 Gradle、插件和游戏依赖。Gradle 属性默认允许构建进程使用 4 GiB 堆，该值与游戏内存设置独立。
 
 ```powershell
-git clone https://github.com/kijisa114514/astra.git
-Set-Location astra
+git clone https://github.com/kijisa114514/Ancient-Wars-Astra.git
+Set-Location Ancient-Wars-Astra
 java -version
 .\gradlew.bat --version
 .\gradlew.bat clean jar

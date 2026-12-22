@@ -8,6 +8,7 @@ out/
 *.log
 *.jfr
 *.zip
+!/showcase/Astra_Showcase.zip
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
 .env
