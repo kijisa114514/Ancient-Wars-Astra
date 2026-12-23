@@ -16,7 +16,7 @@ Set-Location Ancient-Wars-Astra
 java -version
 .\gradlew.bat --version
 .\gradlew.bat clean jar
-Get-FileHash build/libs/awr-1.21-0.1.0.jar -Algorithm SHA256
+Get-FileHash build/libs/awr-1.21-0.2.0.jar -Algorithm SHA256
 ```
 
 Linux 和 macOS 可用 `./gradlew clean jar`。已有完整离线缓存时可传 `--offline`。本次验证使用本机 Gradle 8.12 的离线构建。发布前检查 `build/libs` 中的成品，只分发正常模组 JAR。不要分发本地游戏目录、世界副本、登录信息或调试记录。

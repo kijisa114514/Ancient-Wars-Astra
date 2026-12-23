@@ -1,0 +1,33 @@
+{
+  "id": "community/orchard_stall",
+  "type": "ground",
+  "territory": "generic",
+  "faction": "",
+  "size": [
+    9,
+    5,
+    7
+  ],
+  "offset": [
+    4,
+    1,
+    3
+  ],
+  "worldGen": true,
+  "dimensionList": [
+    0
+  ],
+  "dimensionWhiteList": true,
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains"
+  ],
+  "biomeWhiteList": true,
+  "selectionWeight": 1,
+  "minDuplicateDistance": 512,
+  "clusterValue": 1,
+  "border": 0,
+  "fill": 1,
+  "leveling": 1,
+  "preserveBlocks": false
+}

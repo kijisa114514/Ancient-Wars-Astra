@@ -1,10 +1,22 @@
 # Ancient Wars: Astra
 
-**古代战争2：阿斯特拉**　·　Minecraft Java 1.21.1　·　NeoForge 21.1.268　·　模组版本 0.1.0
+**古代战争2：阿斯特拉**　·　Minecraft Java 1.21.1　·　NeoForge 21.1.268　·　模组版本 0.2.0
 
 从四名亲卫和一座王国核心起步，建造农场与仓库，招募工人和士兵，再用铸造车间把领地的产出变成攻城器、坦克和双翼机。第一场入侵会在核心建立十个游戏日后到来。
 
 本项目以 Ancient Warfare 2 为基础独立开发。历史工程名为 AWR，注册 ID 继续使用 `awr`。仓库包含模组源码、完整整合包及展示存档。
+
+## 0.2.0 单模组
+
+[下载 0.2.0 JAR](https://github.com/kijisa114514/Ancient-Wars-Astra/releases/download/v0.2.0/awr-1.21-0.2.0.jar) · [发布说明与校验值](https://github.com/kijisa114514/Ancient-Wars-Astra/releases/tag/v0.2.0)
+
+本版更新了殖民地补给、工程技师、野外势力建筑、一次性守军、工程器部署与生产区布局。下方完整整合包仍为 0.1.0-1。已有整合包的玩家请备份存档，退出游戏，在 mods 中移走旧版 awr JAR 再放入新版，其他依赖保留。
+
+## 建筑作者招募
+
+欢迎民居、村镇、商铺、磨坊、港口、桥梁、宗教建筑、自然景观、地下遗迹和军事设施。可以只交建筑，不需要会编程。维护者可协助格式转换、选址和玩法接入。
+
+[建筑创作者指南](docs/structures.md) · [下载果蔬摊示例](docs/structure-kit/orchard_stall.nbt) · [直接投稿](https://github.com/kijisa114514/Ancient-Wars-Astra/issues/new?template=structure.md) · [参与开发](CONTRIBUTING.md)
 
 ## 完整整合包
 
@@ -34,7 +46,7 @@
 
 ## 五分钟入门
 
-1. 可直接导入上面的整合包。若仅需自行构建单模组，在 JDK 21 环境中运行 `.\gradlew.bat jar`，Linux 和 macOS 用 `./gradlew jar`。首次构建需要联网。将 `build/libs/awr-1.21-0.1.0.jar` 放入对应实例的 `mods` 文件夹。已有旧版时先备份世界并移走旧 JAR。
+1. 可直接导入上面的整合包。若仅需自行构建单模组，在 JDK 21 环境中运行 `.\gradlew.bat jar`，Linux 和 macOS 用 `./gradlew jar`。首次构建需要联网。将 `build/libs/awr-1.21-0.2.0.jar` 放入对应实例的 `mods` 文件夹。已有旧版时先备份世界并移走旧 JAR。
 2. 进入生存模式，按 **K** 查看亲卫和补给。四人同时出战时，初始补给约够六分钟。
 3. 准备四块木板、两个铁锭、两个箱子和一个金块，合成王国核心。放在开阔处，右键划定领地。
 4. 先建一个渔场、一个仓库，用一名工人和一名信使跑通生产与收货。再扩展农场、铸造车间和防线。
