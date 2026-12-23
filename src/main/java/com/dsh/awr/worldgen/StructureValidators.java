@@ -20,7 +20,7 @@ public final class StructureValidators {
 
     public interface Validator {
         boolean shouldInclude(ServerLevel level, int x, int y, int z, Direction face,
-                              WorldgenIndex.Entry entry, StructureTemplate template);
+                              WorldgenIndex.Entry entry);
 
         default int adjustedSpawnY(ServerLevel level, int x, int y, int z, Direction face,
                                    WorldgenIndex.Entry entry, StructureBB bb) {
@@ -71,7 +71,7 @@ public final class StructureValidators {
     static final class Ground implements Validator {
         @Override
         public boolean shouldInclude(ServerLevel level, int x, int y, int z, Direction face,
-                                     WorldgenIndex.Entry entry, StructureTemplate template) {
+                                     WorldgenIndex.Entry entry) {
             return withinDimensions(entry, dimensionId(level))
                     && HeightTool.isValidTarget(level.getBlockState(new BlockPos(x, y - 1, z)));
         }
@@ -137,7 +137,7 @@ public final class StructureValidators {
     static final class Island implements Validator {
         @Override
         public boolean shouldInclude(ServerLevel level, int x, int y, int z, Direction face,
-                                     WorldgenIndex.Entry entry, StructureTemplate template) {
+                                     WorldgenIndex.Entry entry) {
             int startY = y - 1;
             int groundY = HeightTool.targetY(level, x, z, true) + 1;
             int water = startY - groundY + 1;
@@ -163,7 +163,7 @@ public final class StructureValidators {
         public void clear(ServerLevel level, BlockPos pos, StructureBB bb, WorldgenIndex.Entry entry) {
             int maxWaterY = bb.min.getY() + entry.oy() - 1;
             if (pos.getY() <= maxWaterY) {
-                level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
+                level.setBlock(pos, Blocks.WATER.defaultBlockState(), StructureWriter.WRITE_FLAGS);
             } else {
                 baseClear(level, pos, bb, entry);
             }
@@ -173,7 +173,7 @@ public final class StructureValidators {
     static final class Water implements Validator {
         @Override
         public boolean shouldInclude(ServerLevel level, int x, int y, int z, Direction face,
-                                     WorldgenIndex.Entry entry, StructureTemplate template) {
+                                     WorldgenIndex.Entry entry) {
             BlockState below = level.getBlockState(new BlockPos(x, y - 1, z));
             return HeightTool.isLiquid(below);
         }
@@ -195,7 +195,7 @@ public final class StructureValidators {
         @Override
         public void clear(ServerLevel level, BlockPos pos, StructureBB bb, WorldgenIndex.Entry entry) {
             if (pos.getY() < bb.min.getY() + entry.oy()) {
-                level.setBlock(pos, Blocks.WATER.defaultBlockState(), 2);
+                level.setBlock(pos, Blocks.WATER.defaultBlockState(), StructureWriter.WRITE_FLAGS);
             } else {
                 baseClear(level, pos, bb, entry);
             }
@@ -237,7 +237,7 @@ public final class StructureValidators {
                 }
                 BlockState topState = HeightTool.surfaceTop(level, x, z);
                 for (int y = top; y <= bb.min.getY() - 1; y++) {
-                    level.setBlock(new BlockPos(x, y, z), topState, 2);
+                    level.setBlock(new BlockPos(x, y, z), topState, StructureWriter.WRITE_FLAGS);
                 }
             }
         }
@@ -271,7 +271,7 @@ public final class StructureValidators {
             clearTree(level, pos, bb);
             return;
         }
-        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), StructureWriter.WRITE_FLAGS);
     }
 
     /** 原版木头清理：在 bb±10 范围内整树扫描；这里用有上限的洪泛等价实现。 */
@@ -300,7 +300,7 @@ public final class StructureValidators {
             if (!wood) {
                 continue;
             }
-            level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            level.setBlock(p, Blocks.AIR.defaultBlockState(), StructureWriter.WRITE_FLAGS);
             for (Direction d : Direction.values()) {
                 queue.add(p.relative(d));
             }

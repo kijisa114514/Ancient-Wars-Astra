@@ -61,7 +61,7 @@ public final class Kestrel extends Entity {
     public boolean isPushable(){return false;}
     public boolean canBeCollidedWith(){return false;}
     public boolean shouldRenderAtSqrDistance(double distance){return distance<512*512;}
-    protected boolean canAddPassenger(Entity e){return e instanceof FactionUnit&&getPassengers().isEmpty();}
+    protected boolean canAddPassenger(Entity e){return e instanceof FactionUnit u&&u.engineer()&&getPassengers().isEmpty();}
     protected void positionRider(Entity p,MoveFunction move){
         Vec3 seat=new Vec3(0,-.44,-.04).zRot(-bank()*Mth.DEG_TO_RAD).xRot(-getXRot()*Mth.DEG_TO_RAD).yRot(-getYRot()*Mth.DEG_TO_RAD);
         move.accept(p,getX()+seat.x,getY()+CENTER+seat.y,getZ()+seat.z);
@@ -103,7 +103,7 @@ public final class Kestrel extends Entity {
         public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
             var tag=com.dsh.awr.item.GarrisonOrder.data(s);
             lines.add(Component.literal(tag.contains("Target")?"目标 "+BlockPos.of(tag.getLong("Target")).toShortString():"右键地面标记空袭目标"));
-            lines.add(Component.literal(tag.hasUUID("Pilot")?"驾驶员 "+tag.getUUID("Pilot").toString().substring(0,4):"默认选择飞机附近的己方战斗兵"));
+            lines.add(Component.literal(tag.hasUUID("Pilot")?"驾驶员 "+tag.getUUID("Pilot").toString().substring(0,4):"默认选择领地内空闲工程技师"));
             lines.add(Component.literal("右键士兵指定或取消驾驶员，机场下达任务"));
         }
         public InteractionResult useOn(UseOnContext c){
@@ -121,7 +121,7 @@ public final class Kestrel extends Entity {
         public InteractionResult interactLivingEntity(ItemStack stack,Player p,LivingEntity other,InteractionHand hand){
             if(!(other instanceof FactionUnit f)||f instanceof com.dsh.awr.guard.Guard)return InteractionResult.PASS;
             if(!p.level().isClientSide){
-                if(!p.getUUID().equals(f.lord())){msg(p,"只能指定自己的战斗兵");return InteractionResult.FAIL;}
+                if(!f.engineer()||!p.getUUID().equals(f.lord())){msg(p,"只能指定自己的工程技师");return InteractionResult.FAIL;}
                 CustomData.update(DataComponents.CUSTOM_DATA,stack,t->{
                     if(t.hasUUID("Pilot")&&f.getUUID().equals(t.getUUID("Pilot"))){t.remove("Pilot");msg(p,"已恢复自动选人");}
                     else{t.putUUID("Pilot",f.getUUID());msg(p,"驾驶员 "+f.getUUID().toString().substring(0,4));}
@@ -154,7 +154,7 @@ public final class Kestrel extends Entity {
         return obstacle(l,Vec3.atBottomCenterOf(pos).add(0,CENTER,0),yaw,0,10.1f)!=null;
     }
     String launch(ServerLevel l,FactionUnit pilot,BlockPos goal){
-        if(!loaded()||path!=null||pilot.isPassenger()||!owned(pilot.lord())||pilot.distanceToSqr(this)>9)return "未就绪";
+        if(!pilot.engineer()||pilot.lord()==null||pilot.dispatched()||!loaded()||path!=null||pilot.isPassenger()||!owned(pilot.lord())||pilot.distanceToSqr(this)>9)return "未就绪";
         var bad=runway(l);
         if(bad!=null)return "跑道受阻 "+bad.toShortString();
         pilot.getNavigation().stop();pilot.stopUsingItem();
@@ -207,6 +207,9 @@ public final class Kestrel extends Entity {
             l.sendParticles(viewer,net.minecraft.core.particles.ParticleTypes.POOF,true,end.x,end.y,end.z,4,.12,.12,.12,.04);
         }
         l.playSound(null,muzzle.x,muzzle.y,muzzle.z,SoundEvents.FIREWORK_ROCKET_BLAST,SoundSource.HOSTILE,3f,1.65f+random.nextFloat()*.2f);
+    }
+    boolean runwayClear(){
+        return path!=null&&progress>48&&path.finals-progress>155;
     }
     private BlockPos runway(ServerLevel l){
         Direction d=Direction.fromYRot(heading);
@@ -270,11 +273,21 @@ public final class Kestrel extends Entity {
             message("驾驶员失去驾驶能力 · 任务中止");discard();return;
         }
         if(checked<path.end){
-            for(int i=0;i<12&&checked<path.end;i++,checked+=1.25){
+            for(int i=0;i<32&&checked<path.end;i++,checked+=1.25){
                 var s=path.sample(checked);
                 l.getChunkAt(BlockPos.containing(s.point()));
                 var bad=obstacle(l,s.point(),s.yaw(),s.bank(),s.pitch());
-                if(bad!=null){abort(bad);return;}
+                if(bad!=null){
+                    if(progress==0 && Integer.bitCount(path.excluded)<15){
+                        try{
+                            path=new FlightPath(base,heading,path.goal,path.excluded|path.bearingBit);
+                            checked=0;
+                            if(Integer.bitCount(path.excluded)==1)message("原航线有障碍，正在改选进场方向");
+                            return;
+                        }catch(IllegalArgumentException noRoute){ /* No other valid approach. */ }
+                    }
+                    abort(bad);return;
+                }
             }
             return;
         }
@@ -301,7 +314,7 @@ public final class Kestrel extends Entity {
         if(!released&&progress>=path.release&&loaded()){
             released=true;entityData.set(LOADED,false);
             Vec3 pos=path.sample(path.release).point().add(0,-1.35,0);
-            var tnt=new PrimedTnt(l,pos.x,pos.y,pos.z,null);tnt.setDeltaMovement(path.velocity(path.release));tnt.setFuse(path.fuse);tnt.getPersistentData().putBoolean("AwrAirBomb",true);
+            var tnt=new PrimedTnt(l,pos.x,pos.y,pos.z,null);tnt.setDeltaMovement(path.velocity(path.release));AirBomb.arm(tnt);
             if(l.addFreshEntity(tnt)){message("已投弹");playSound(SoundEvents.IRON_TRAPDOOR_OPEN,1.2f,.8f);}
             else{entityData.set(LOADED,true);message("投放被取消");}
         }
@@ -313,7 +326,7 @@ public final class Kestrel extends Entity {
         if(base!=null)t.putLong("Base",BlockPos.containing(base).asLong());
         t.putFloat("Heading",heading);t.putBoolean("Loaded",loaded());
         if(path!=null){
-            t.putLong("Goal",BlockPos.containing(path.goal).asLong());t.putDouble("Progress",progress);
+            t.putBoolean("AdaptiveFlight",!path.legacy);t.putInt("ExcludedApproaches",path.excluded);t.putLong("Goal",BlockPos.containing(path.goal).asLong());t.putDouble("Progress",progress);
             t.putDouble("Checked",checked);t.putInt("Warm",warm);t.putBoolean("Released",released);
         }
     }
@@ -323,7 +336,7 @@ public final class Kestrel extends Entity {
         base=t.contains("Base")?Vec3.atBottomCenterOf(BlockPos.of(t.getLong("Base"))):position();
         heading=t.getFloat("Heading");entityData.set(LOADED,t.getBoolean("Loaded"));
         if(t.contains("Goal")){
-            path=new FlightPath(base,heading,Vec3.atBottomCenterOf(BlockPos.of(t.getLong("Goal"))));
+            path=new FlightPath(base,heading,Vec3.atBottomCenterOf(BlockPos.of(t.getLong("Goal"))),t.getInt("ExcludedApproaches"),!t.getBoolean("AdaptiveFlight")&&t.getDouble("Progress")>0);
             progress=t.getDouble("Progress");checked=t.getDouble("Checked");warm=t.getInt("Warm");released=t.getBoolean("Released");
         }
     }

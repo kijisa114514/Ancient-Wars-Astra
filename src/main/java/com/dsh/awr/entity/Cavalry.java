@@ -337,8 +337,7 @@ public final class Cavalry {
             return;
         }
         if(!separate&&clear&&d<=reach&&now>=weapon){
-            u.swing(InteractionHand.MAIN_HAND,true);
-            u.doHurtTarget(target);weapon=now+22;
+            u.windUp(target,reach+1);weapon=now+22;
         }
         if(k==Kind.ELEPHANT&&now<charge-220){m.getNavigation().stop();return;}
         if(!clear||d>reach-.4)go(m,target.position(),1.08,now);

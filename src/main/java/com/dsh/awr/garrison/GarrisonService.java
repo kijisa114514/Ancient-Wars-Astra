@@ -37,6 +37,15 @@ public final class GarrisonService {
     private GarrisonService() {
     }
 
+    public static void once(ServerLevel level,BlockPos pos,UnitStationBlockEntity be){
+        if(be.spent() || !be.once() || level.getBlockEntity(pos)!=be)return;
+        if(liveCount(level)>=MAX_LIVE_UNITS){be.setGarrisonCooldown(60);return;}
+        var guard=spawnUnit(level,pos,be);
+        if(guard==null){be.setGarrisonCooldown(40);return;}
+        be.consume();
+        level.removeBlock(pos,false);
+    }
+
     public static void tickStation(ServerLevel level, BlockPos pos, UnitStationBlockEntity be,
                                    @Nullable Player spawner, @Nullable Player presence) {
         if (be.faction().isBlank()) return;
@@ -92,14 +101,30 @@ public final class GarrisonService {
         double x = pos.getX() + 0.5D + (level.random.nextDouble() - 0.5D) * 3.0D;
         double z = pos.getZ() + 0.5D + (level.random.nextDouble() - 0.5D) * 3.0D;
         double y = findSpawnY(level, BlockPos.containing(x, pos.getY(), z));
-        unit.moveTo(x, y, z, level.random.nextFloat() * 360.0F, 0.0F);
+        if(be.once()){x=pos.getX()+.5;z=pos.getZ()+.5;y=pos.getY();}
+        // Narrow guard posts often put the initial random point in a wall or over a ledge.
+        boolean clear=false;
+        for(int attempt=0;attempt<18;attempt++){
+            if(attempt>0){
+                x=pos.getX()+.5+level.random.nextInt(5)-2;
+                z=pos.getZ()+.5+level.random.nextInt(5)-2;
+                y=findSpawnY(level,BlockPos.containing(x,pos.getY(),z));
+            }
+            unit.moveTo(x,y,z,level.random.nextFloat()*360f,0);
+            if(be.once() && (Math.abs(y-pos.getY())>1 || !level.getFluidState(unit.blockPosition()).isEmpty()))continue;
+            if(level.noCollision(unit)&&!level.noCollision(unit,unit.getBoundingBox().move(0,-.1,0))
+                &&level.getEntitiesOfClass(FactionUnit.class,unit.getBoundingBox()).isEmpty()){clear=true;break;}
+        }
+        if(!clear){be.setGarrisonCooldown(40);return null;}
         unit.configure(be.faction(), be.role(), be.mainhand(), pos, stationId(pos));
+        if(be.once())unit.addTag("awr_once_guard");
         unit.setHealth(unit.getMaxHealth());
-        level.addFreshEntity(unit);
+        if(!level.addFreshEntity(unit))return null;
         if (unit.isCavalryRole()) {
             unit.mountCavalry(level);
         }
-        invalidateLiveCache(level);
+        long[] snapshot=LIVE_CACHE.get(level.dimension());
+        if(snapshot!=null) snapshot[1]++;
         return unit;
     }
 
@@ -156,7 +181,7 @@ public final class GarrisonService {
     public static int liveCount(ServerLevel level) {
         long now = level.getGameTime();
         long[] cached = LIVE_CACHE.get(level.dimension());
-        if (cached != null && now - cached[0] < 20L) {
+        if (cached != null && now>=cached[0] && now - cached[0] < 20L) {
             return (int) cached[1];
         }
         int count = 0;

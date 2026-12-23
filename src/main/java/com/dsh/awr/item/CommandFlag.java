@@ -62,7 +62,7 @@ public final class CommandFlag extends Item {
     }
     private static List<FactionUnit> troops(ServerPlayer p,KingdomCoreBlockEntity core){
         var list=new ArrayList<FactionUnit>();
-        for(var e:p.serverLevel().getAllEntities())if(e instanceof FactionUnit u&&Outfits.belongs(u,core))list.add(u);
+        for(var e:p.serverLevel().getAllEntities())if(e instanceof FactionUnit u&&!u.engineer()&&Outfits.belongs(u,core))list.add(u);
         list.sort(Comparator.comparing(u->u.getUUID().toString()));
         return list;
     }
@@ -158,7 +158,7 @@ public final class CommandFlag extends Item {
         if(!(e.getItemStack().getItem() instanceof CommandFlag)||!(e.getTarget() instanceof FactionUnit u))return;
         e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
         if(!(e.getEntity() instanceof ServerPlayer p))return;
-        if(!p.getUUID().equals(u.lord())||u.getHome()==null){say(p,"只能选择本领地战斗兵");return;}
+        if(u.engineer()||!p.getUUID().equals(u.lord())||u.getHome()==null){say(p,"只能选择本领地战斗兵");return;}
         var core=resolve(p,u.getHome());
         if(core!=null&&Outfits.belongs(u,core)){sessions.get(p).select(u.getUUID());sync(p,core,false,"临时选中 "+u.getUUID().toString().substring(0,4));}
     }

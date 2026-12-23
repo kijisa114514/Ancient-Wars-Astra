@@ -28,6 +28,16 @@ public final class TerritorySettings {
     private TerritorySettings() {
     }
 
+    private static float maxChanceMultiplier;
+    public static float maxChanceMultiplier(){
+        ensure();
+        if(maxChanceMultiplier==0){
+            float max=defaults.structureGenerationChanceMultiplier();
+            for(Settings value:BY_NAME.values())max=Math.max(max,value.structureGenerationChanceMultiplier());
+            maxChanceMultiplier=max;
+        }
+        return maxChanceMultiplier;
+    }
     public static Settings get(String territoryName) {
         ensure();
         return BY_NAME.getOrDefault(normalize(territoryName), defaults);

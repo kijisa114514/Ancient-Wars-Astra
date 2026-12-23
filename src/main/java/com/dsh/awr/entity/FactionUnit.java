@@ -128,6 +128,52 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         }
     }
     private UUID colonyOwner;
+    public boolean engineer(){
+        return ("engineer".equals(getRole()) || siteEngineer()) && !(this instanceof com.dsh.awr.guard.Guard);
+    }
+
+    private boolean siteEngineer(){
+        return ownerStation != null && "siege_engineer".equals(getRole()) && lord() == null;
+    }
+
+    private int boardingUntil;
+    private boolean seekArtillery(){
+        if ((tickCount + getId()) % 20 != 0) return tickCount < boardingUntil && !getNavigation().isDone();
+        var engines = level().getEntitiesOfClass(SiegeEngine.class, getBoundingBox().inflate(30),
+                e -> e.isAlive() && e.getOperator()==null && e.getTags().contains("awr_world_engine")
+                        && e.getEngineType()!=SiegeEngine.Type.CHEST_CART && getFaction().equalsIgnoreCase(e.getFaction())
+                        && distanceToSqr(e)<=900);
+        engines.sort(java.util.Comparator.comparingDouble(e -> distanceToSqr(e)));
+        int attempts=0;
+        for (SiegeEngine e : engines) {
+            if (distanceToSqr(e)<=12.25 && Math.abs(getY()-e.getY())<=2.5 && hasLineOfSight(e)) {
+                if (startRiding(e,false)) {
+                    setTarget(null);
+                    getNavigation().stop();
+                    return true;
+                }
+            } else if (++attempts<=2) {
+                var path=getNavigation().createPath(e,2);
+                if (path!=null && path.canReach() && getNavigation().moveTo(path,1.1)) {
+                    boardingUntil=tickCount+20;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    public void makeEngineer(){
+        setRole("engineer");
+        setCustomName(net.minecraft.network.chat.Component.literal("工程技师"));
+        setTarget(null);
+        getPersistentData().remove(FieldOrder.KEY);
+    }
+    public boolean dispatched(){return getPersistentData().hasUUID("AwrDispatch");}
+    private int missingRig;
+    @Override public boolean startRiding(net.minecraft.world.entity.Entity mount,boolean force){
+        if(!level().isClientSide && (mount instanceof SiegeEngine || mount instanceof Kestrel) && !engineer())return false;
+        return super.startRiding(mount,force);
+    }
     public UUID lord(){return colonyOwner;}
     public com.dsh.awr.core.Outfits.Trip trip;
     public boolean colonyMember(UUID id,BlockPos pos){return colonyOwner!=null&&colonyOwner.equals(id)&&pos.equals(home);}
@@ -192,7 +238,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
                 .add(Attributes.MOVEMENT_SPEED, 0.29D)
                 .add(Attributes.ATTACK_DAMAGE, 4.0D)
                 .add(Attributes.ARMOR, 4.0D)
-                .add(Attributes.FOLLOW_RANGE, 28.0D);
+                .add(Attributes.FOLLOW_RANGE, 56.0D);
     }
 
     @Override
@@ -215,6 +261,12 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
             public boolean canUse() {
                 return !crossing.controlsMove() && !isCavalryMounted() && !isVehicleController() && !isArcher() && super.canUse();
             }
+            @Override protected void checkAndPerformAttack(LivingEntity target){
+                if(canPerformAttack(target)&&canHarm(target)){
+                    resetAttackCooldown();
+                    windUp(target,0);
+                }
+            }
             @Override public boolean canContinueToUse(){
                 return !crossing.controlsMove()&&!isCavalryMounted()&&super.canContinueToUse();
             }
@@ -230,8 +282,30 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         return getMainHandItem().getItem() instanceof com.dsh.awr.item.NpcGun gun?gun:null;
     }
     int gunReady;
+    public static final int CONTACT_TICKS=4;
+    public int meleeSwing=-100;
+    private LivingEntity strikeTarget;
+    private int strikeTick;
+    private double strikeReach;
+    public void windUp(LivingEntity victim,double reach){
+        if(strikeTarget!=null||!canHarm(victim)||!hasLineOfSight(victim))return;
+        strikeTarget=victim;strikeTick=tickCount+CONTACT_TICKS;strikeReach=reach;
+        setShielding(false);
+        swing(InteractionHand.MAIN_HAND,true);
+        level().broadcastEntityEvent(this,(byte)92);
+    }
+    private void contact(){
+        var victim=strikeTarget;
+        if(victim==null||tickCount<strikeTick)return;
+        strikeTarget=null;
+        if(!isAlive()||getTarget()!=victim||victim.level()!=level()||isVehicleController()||crossing.controlsMove()
+            ||isArcher()||!canHarm(victim)||!hasLineOfSight(victim))return;
+        if(strikeReach==0?isWithinMeleeAttackRange(victim):distanceToSqr(victim)<=strikeReach*strikeReach)
+            doHurtTarget(victim);
+    }
     public int shotTick=-100, mountedSwing=-100;
     @Override public void handleEntityEvent(byte event){
+        if(event==92){meleeSwing=tickCount;return;}
         if(event==91){mountedSwing=tickCount;return;}
         if(event==90){shotTick=tickCount;return;}
         super.handleEntityEvent(event);
@@ -257,7 +331,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
     }
 
     public boolean isVehicleController() {
-        return getPersistentData().contains("AirPost")||this.getVehicle() instanceof CrewedVehicle||getVehicle() instanceof Kestrel;
+        return dispatched()||getPersistentData().contains("AirPost")||this.getVehicle() instanceof CrewedVehicle||getVehicle() instanceof Kestrel;
     }
 
     /** 生成一匹已驯服、无 AI 的马并骑上去；由 GarrisonService / 命令 / tick 调用。 */
@@ -270,6 +344,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
             return;
         }
         horse.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), 0.0F);
+        if(getTags().contains("astra_field")){horse.addTag("astra_battle");horse.addTag("astra_field");}
         horse.setTamed(true);
         horse.setAge(0);
         horse.setNoAi(true);
@@ -356,8 +431,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
             } else if (this.chargeCooldown > 0) {
                 this.chargeCooldown--;
             } else {
-                this.swing(InteractionHand.MAIN_HAND, true);
-                this.doHurtTarget(target);
+                windUp(target,4.5);
                 this.chargeCooldown = 20;
                 this.hasAttackedThisCharge = true;
                 this.passDestination = target.position().add(
@@ -445,6 +519,13 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         setDeltaMovement(sidestep.x,getDeltaMovement().y,sidestep.z);
         return true;
     }
+    @Override public void move(net.minecraft.world.entity.MoverType type,Vec3 step){
+        if(!level().isClientSide&&ShowcaseDrill.active(this)&&ShowcaseDrill.unsupported(this,step)){
+            step=new Vec3(0,step.y,0);
+            setDeltaMovement(0,getDeltaMovement().y,0);
+        }
+        super.move(type,step);
+    }
     @Override public void travel(Vec3 input){
         if(crossing!=null&&crossing.riding()){setDeltaMovement(Vec3.ZERO);return;}
         super.travel(input);
@@ -454,6 +535,15 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         super.tick();
         if (this.level().isClientSide) return;
         if(Invasion.stale(this))return;
+        contact();
+        if(dispatched()){
+            var rig=((net.minecraft.server.level.ServerLevel)level()).getEntity(getPersistentData().getUUID("AwrDispatch"));
+            if(rig instanceof SiegeEngine e && e.isAlive() && e.deployment.assigned(this)){
+                missingRig=0;if(getTarget()!=null)setTarget(null);return;
+            }
+            if(++missingRig<120)return;
+            getPersistentData().remove("AwrDispatch");missingRig=0;getNavigation().stop();
+        }
         if(Airfield.onDuty(this))return;
         lifeTicks++;
         if(Cavalry.bound(this)){
@@ -461,6 +551,8 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
             cavalry.tick(this);return;
         }
         if(trip!=null&&trip.walk(this))return;
+        if(!isPassenger() && siteEngineer() && seekArtillery())return;
+        if(engineer()&&lord()!=null&&!isPassenger()){if(getTarget()!=null)setTarget(null);return;}
         if (isVehicleController()) {
             if (getTarget()!=null) setTarget(null);
             if (isUsingItem()) stopUsingItem();
@@ -469,9 +561,10 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
 
         if(steppingAside())return;
         if(Invasion.raider(this)&&Invasion.advance(this))return;
-        if(!(this instanceof com.dsh.awr.guard.Guard)&&(crossing.controlsMove()||!isArcher())
+        if(ShowcaseDrill.active(this)&&ShowcaseDrill.advance(this))return;
+        if(!ShowcaseDrill.active(this)&&!(this instanceof com.dsh.awr.guard.Guard)&&(crossing.controlsMove()||!isArcher())
            &&crossing.tick(getTarget()==null||!getTarget().isAlive()?null:getTarget().position()))return;
-        updateShield();
+        if(strikeTarget==null)updateShield();
 
         if(this instanceof com.dsh.awr.guard.Guard)return;
         if (--targetScanCooldown <= 0) {
@@ -480,6 +573,9 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
             firstScan=false;
             updateTarget();
         }
+        if(!isArcher()&&!isCavalryMounted()&&!isVehicleController()&&getTarget()!=null
+                &&getNavigation().isDone()&&!isWithinMeleeAttackRange(getTarget())&&(tickCount+getId())%12==0)
+            refreshPath();
         if(field.active()){field.walk();return;}
         if (isCavalryRole()) {
             tickCavalry();
@@ -500,7 +596,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         if (this.level() instanceof net.minecraft.server.level.ServerLevel server) {
             if (!server.isLoaded(home)) return;
             // 命令生成的独立单位没有 ownerStation，保留到被清理/杀死。
-            if (ownerStation != null) {
+            if (ownerStation != null && !getTags().contains("awr_once_guard")) {
                 BlockEntity be = server.getBlockEntity(home);
                 if (!(be instanceof UnitStationBlockEntity station)) {
                     this.discard();
@@ -522,7 +618,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         if (!(target instanceof LivingEntity living) || living == this || !living.isAlive()) {
             return false;
         }
-        if (com.dsh.awr.combat.Allies.friendly(this,living)||TargetFilters.isBlacklisted(living)) {
+        if (TargetFilters.excluded(this,living)||com.dsh.awr.combat.Allies.friendly(this,living)||TargetFilters.isBlacklisted(living)) {
             return false;
         }
         if (living instanceof Player player) {
@@ -547,7 +643,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         return canHarm(target) && super.canAttack(target);
     }
 
-    private void updateTarget() {
+     private void updateTarget() {
         LivingEntity current = this.getTarget();
         if (current != null && (!canHarm(current)||!field.permits(current)||isArcher()&&distanceToSqr(current)>spottingRange()*spottingRange())) {
             setTarget(null);
@@ -577,6 +673,13 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         }
 
         LivingEntity nearest = findNearest(isArcher()?spottingRange():getAttributeValue(Attributes.FOLLOW_RANGE), null);
+        if(nearest==null&&ShowcaseDrill.active(this)&&!isArcher()){
+            // The parapet hides the courtyard. Walk to the opposing formation;
+            // contact still requires a clear sight line.
+            nearest=level().getEntitiesOfClass(FactionUnit.class,getBoundingBox().inflate(56,12,56),
+                enemy->canHarm(enemy)&&(getTags().contains("red")||enemy.getZ()>=103))
+                .stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
+        }
         if (nearest != null) {
             setTarget(nearest);
             logTarget(nearest, "acquire");
@@ -590,7 +693,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         double bestDistance = radius * radius;
         for (LivingEntity candidate : this.level().getEntitiesOfClass(LivingEntity.class, box)) {
             if (candidate == exclude || !canHarm(candidate)) continue;
-            if (field.active()?!field.permits(candidate):Cavalry.bound(this)?candidate.distanceToSqr(Vec3.atCenterOf(BlockPos.of(getPersistentData().getLong(Cavalry.POST))))>postRange()*postRange():!withinHome(candidate, isArcher()?spottingRange()+8:40.0D)) continue;
+            if (field.active()?!field.permits(candidate):Cavalry.bound(this)?candidate.distanceToSqr(Vec3.atCenterOf(BlockPos.of(getPersistentData().getLong(Cavalry.POST))))>postRange()*postRange():!withinHome(candidate, isArcher()?spottingRange()+8:64.0D)) continue;
             double distance = this.distanceToSqr(candidate);
             if (distance > bestDistance) continue;
             if (!this.hasLineOfSight(candidate)) continue;
@@ -628,7 +731,7 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
     private void refreshPath() {
         LivingEntity target = this.getTarget();
         if (target == null || !target.isAlive()) return;
-        if (this.distanceToSqr(target) < 9.0D) return;
+        if (isArcher()?distanceToSqr(target)<9:isWithinMeleeAttackRange(target)) return;
         if (!this.getNavigation().isDone()) return;
         if (isArcher() && distanceToSqr(target) <= firingRange() * firingRange() && hasLineOfSight(target)) return;
         this.getNavigation().moveTo(target, 1.0D);
@@ -730,11 +833,18 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
     public boolean hurt(DamageSource source, float amount) {
         if(com.dsh.awr.combat.Allies.blocked(source,this))return false;
         Entity attacker = source.getEntity() != null ? source.getEntity() : source.getDirectEntity();
+        if(!level().isClientSide&&attacker instanceof LivingEntity shooter&&source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile
+            &&!(this instanceof com.dsh.awr.guard.Guard)&&!isArcher()&&!engineer()&&!isPassenger()
+            &&!crossing.controlsMove()&&canHarm(shooter)&&field.permits(shooter)&&distanceToSqr(shooter)<=64*64
+            &&(getTarget()==null||!canHarm(getTarget())||distanceToSqr(getTarget())>16*16&&!hasLineOfSight(getTarget()))){
+            setTarget(shooter);
+            pathRefreshCooldown=1;
+        }
         // 近战 mobAttack 只有 entity、没有 directEntity；用 attacker 兜底，
         // 否则自定义正面格挡会被原版盾牌先吃掉，4.0 的 block 日志与反弹就不会触发。
         Entity direct = source.getDirectEntity() != null ? source.getDirectEntity() : attacker;
 
-        if (attacker instanceof Player player && (player.isCreative() && !(player.isShiftKeyDown()&&player.getUUID().equals(lord())) || player.isSpectator())) {
+        if (attacker instanceof Player player && (player.isCreative() && ownerStation==null && !(player.isShiftKeyDown()&&player.getUUID().equals(lord())) || player.isSpectator())) {
             return false;
         }
 
@@ -977,6 +1087,8 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        var follow=getAttribute(Attributes.FOLLOW_RANGE);
+        if(follow!=null&&follow.getBaseValue()==28.0D&&!(this instanceof com.dsh.awr.guard.Guard))follow.setBaseValue(56);
         setFaction(tag.getString("faction"));
         setRole(tag.getString("role"));
         setVariant(tag.getString("variant"));
@@ -1162,10 +1274,10 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         @Override
         public boolean canUse() {
             BlockPos home = unit.getHome();
-            if (unit.field.active() || home == null || unit.trip!=null||Invasion.raider(unit)) return false;
+            if (unit.field.active() || home == null || unit.trip!=null||Invasion.raider(unit)||ShowcaseDrill.active(unit)) return false;
             if (unit.isCavalryMounted() || unit.isVehicleController()) return false;
             if (unit.getTarget() != null) return false;
-            return unit.position().distanceToSqr(Vec3.atCenterOf(home)) > 18.0D * 18.0D;
+            return unit.position().distanceToSqr(Vec3.atCenterOf(home)) > (unit.ownerStation!=null?12.0D*12.0D:18.0D*18.0D);
         }
 
         @Override
@@ -1200,11 +1312,13 @@ public class FactionUnit extends PathfinderMob implements RangedAttackMob {
         @Override
         public boolean canUse() {
             BlockPos home = unit.getHome();
-            if (unit.field.active() || home == null || unit.trip!=null||Invasion.raider(unit)) return false;
+            if (unit.field.active() || home == null || unit.trip!=null||Invasion.raider(unit)||ShowcaseDrill.active(unit)) return false;
             if (unit.isCavalryMounted() || unit.isVehicleController()) return false;
             if (unit.getTarget() != null) return false;
-            if (unit.position().distanceToSqr(Vec3.atCenterOf(home)) > 10.0D * 10.0D) return false;
+            if (unit.position().distanceToSqr(Vec3.atCenterOf(home)) > 16.0D * 16.0D) return false;
+            if(unit.ownerStation!=null)setInterval(25);
             return super.canUse();
         }
     }
 }
+

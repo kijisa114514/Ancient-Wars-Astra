@@ -24,7 +24,7 @@ public final class BuildJob {
     public UUID owner;
     public Blueprint plan;
     private int index=-1,rotation;
-    private boolean waterPaid;
+    private boolean waterPaid, legacyPlot;
     private int placed;
     // A tick contributes one unit per worker. Never bank work while idle.
     public static final int EFFORT=16;
@@ -80,7 +80,7 @@ public final class BuildJob {
     void bounds(){
         var a=host.getBlockPos().offset(plan.min);var b=host.getBlockPos().offset(plan.max);
         if(host instanceof AwrWorksiteBlockEntity w){
-            w.setBounds(a,b);
+            w.setBounds(legacyPlot&&index==10?a.below(3):a,b);
             if(index<8)w.selectPlan(index+1);
             syncPreview();
         }else if(host instanceof WarehouseControlBlockEntity c)c.setBounds(a,b);
@@ -88,6 +88,7 @@ public final class BuildJob {
     public void save(CompoundTag t){
         if(!active())return;
         var n=new CompoundTag();n.putUUID("Owner",owner);n.putInt("Plan",index);n.putInt("Rotation",rotation);
+        n.putBoolean("DensePlot",!legacyPlot);
         n.putBoolean("Water",waterPaid);n.putInt("Done",placed);
         if(excavated!=null){n.putLong("Excavated",excavated.asLong());n.putBoolean("ReusedSoil",reusedSoil);}
         var s=new CompoundTag();stock.forEach((k,v)->s.putInt(BuiltInRegistries.ITEM.getKey(k).toString(),v));
@@ -104,6 +105,7 @@ public final class BuildJob {
         int i=n.getInt("Plan");
         if(i<0||i>17||Blueprint.index(host.getBlockState().getBlock())!=(i<8?0:i==14?15:i==12?17:i))return;
         index=i;placed=n.getInt("Done");waterPaid=n.getBoolean("Water");
+        legacyPlot=(i<8||i==10) && !n.getBoolean("DensePlot") && (placed>0||waterPaid||excavated!=null);
         var s=n.getCompound("Stock");
         for(String k:s.getAllKeys()){
             var key=net.minecraft.resources.ResourceLocation.tryParse(k);
@@ -145,7 +147,7 @@ public final class BuildJob {
     }
     public void scan(){
         ServerLevel l=(ServerLevel)host.getLevel();
-        if(plan==null)plan=Blueprint.get(l,index,Rotation.values()[rotation]);
+        if(plan==null)plan=Blueprint.get(l,index,Rotation.values()[rotation],legacyPlot);
         queue.clear();need.clear();obstacle=null;fill=0;
         var base=host.getBlockPos();
         var center=base.offset(plan.center);
@@ -157,7 +159,7 @@ public final class BuildJob {
             if((index==16||index==17)&&!footprint.containsKey(floor))continue;
             if(!permission(l,floor)){block(floor);continue;}
             var p=floor;
-            // Also support a one-layer ledge and the bottom of a two-deep pool.
+            // Also support a one-layer ledge and the bottom of a deep pool.
             while(footprint.containsKey(p.below()))p=p.below();
             if(!l.getBlockState(p).canBeReplaced()||footprint.containsKey(p))p=p.below();
             while(p.getY()>=l.getMinBuildHeight()){
@@ -199,7 +201,7 @@ public final class BuildJob {
         }
         var sorted=new ArrayList<>(queue);
         // Finish all banks before releasing water. Suspend ropes from the top.
-        sorted.sort(Comparator.comparingInt(s->s.state.is(Blocks.WATER)?4000:
+        sorted.sort(Comparator.comparingInt(s->s.state.is(Blocks.WATER)?4000+s.pos.getY():s.state.is(Blocks.FARMLAND)?5000:
             s.state.is(Blocks.VINE)?2800-s.pos.getY():s.state.is(Blocks.TORCH)?3000:s.state.getBlock()==Blocks.AIR?2000:
             BuiltInRegistries.BLOCK.getKey(s.state.getBlock()).getPath().equals("rope")?2000-s.pos.getY():s.pos.getY()));
         if(excavated!=null){
@@ -270,6 +272,8 @@ public final class BuildJob {
         if(step==null){
             scan();
             if(!queue.isEmpty()||obstacle!=null)return;
+            for(var cell:plan.cells) if(Connections.joinable(cell.state()))
+                Connections.fix(l,host.getBlockPos().offset(cell.offset()));
             bounds();drop();index=-1;host.setChanged();
             if(host instanceof AwrWorksiteBlockEntity stable&&(stable.kind()==AwrWorksiteBlockEntity.Kind.STABLE||stable.kind()==AwrWorksiteBlockEntity.Kind.DRUID_HUT))
                 crew.forEach(w->w.assignTo(null));

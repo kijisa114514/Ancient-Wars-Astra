@@ -139,11 +139,11 @@ public class FoundryScreen extends AbstractContainerScreen<AwrWorksiteMenu> {
             }
         }else if(dispatch()){
             g.drawString(font,marked()?"领地驻扎":"车位调度",151,7,gold,false);
-            g.drawString(font,"在岗 "+menu.workers(),267,7,cream,false);
+            g.drawString(font,"工人 "+menu.workers(),267,7,cream,false);
             g.fill(150,19,312,72,0xff223b38);
             g.drawString(font,!marked()?"出库至车位前方 12 格起":"驻扎点  "+font.plainSubstrByWidth(com.dsh.awr.item.GarrisonOrder.label(menu.paper()),115),155,24,gold,false);
-            g.drawString(font,"优先派闲置工人，再调本厂工人",155,40,cream,false);
-            g.drawString(font,marked()?"确认派遣消耗一份命令":"放入驻扎命令可指定目的地",155,56,green,false);
+            g.drawString(font,menu.value(26)==0?"暂无技师 · 核心臣民页招募":"空闲技师 "+menu.value(26)+" · 送达后留车",155,40,cream,false);
+            g.drawString(font,marked()?"确认派遣消耗一份命令":"铁镐潜行右键车辆可换岗",155,56,green,false);
         }else if(plane()){
             g.fill(150,19,312,72,0xff223b38);
             g.renderItem(new ItemStack(com.dsh.awr.AwrMod.KESTREL_ITEM.get()),154,21);

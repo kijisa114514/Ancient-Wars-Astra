@@ -241,6 +241,7 @@ public final class AwrMod {
 
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(GUARD.get(),FactionUnit.createAttributes()
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.FOLLOW_RANGE,28.0D)
             .add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH,40)
             .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,1)
             .add(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR,0).build());

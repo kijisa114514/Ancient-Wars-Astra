@@ -55,7 +55,7 @@ public final class Legion {
         var data=save();
         var list=new ListTag();
         for(var entry:core.rosterNpcs()){
-            if(!(level.getEntity(entry.id()) instanceof FactionUnit unit)||!Outfits.belongs(unit,core))continue;
+            if(!(level.getEntity(entry.id()) instanceof FactionUnit unit)||unit.engineer()||!Outfits.belongs(unit,core))continue;
             var row=new CompoundTag();
             row.putUUID("Unit",entry.id());
             var id=squad(unit);
@@ -85,7 +85,7 @@ public final class Legion {
             return "已解散，队员转为未编组";
         }
         if(op!=ASSIGN)return "无效操作";
-        if(!(level.getEntity(npc) instanceof FactionUnit unit)||!Outfits.belongs(unit,core)
+        if(!(level.getEntity(npc) instanceof FactionUnit unit)||unit.engineer()||!Outfits.belongs(unit,core)
             ||core.rosterNpcs().stream().noneMatch(e->e.id().equals(npc))
             ||unit.chunkPosition().getChessboardDistance(new net.minecraft.world.level.ChunkPos(core.getBlockPos()))>core.radiusChunks())
             return "士兵已离开本领地";

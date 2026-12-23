@@ -1,5 +1,6 @@
 package com.dsh.awr.client;
 
+import net.minecraft.util.Mth;
 import com.dsh.awr.entity.FactionUnit;
 import com.dsh.awr.entity.Cavalry;
 import net.minecraft.client.model.PlayerModel;
@@ -53,11 +54,26 @@ public class FactionUnitRenderer extends HumanoidMobRenderer<FactionUnit, Player
                 leftArmPose=unit.isShielding()?ArmPose.BLOCK:ArmPose.EMPTY;
             }
             else {
-                rightArmPose=unit.isPassenger()&&unit.isUsingItem()&&unit.isArcher()?ArmPose.BOW_AND_ARROW:ArmPose.ITEM;
+                rightArmPose=unit.isUsingItem()&&unit.isArcher()&&!unit.isShielding()?ArmPose.BOW_AND_ARROW:ArmPose.ITEM;
                 leftArmPose=ArmPose.EMPTY;
             }
             wrist=0;
             super.setupAnim(unit,swing,speed,age,yaw,pitch);
+            float elapsed=age-unit.meleeSwing;
+            if(elapsed>=0&&elapsed<10&&!unit.isArcher()){
+                float motion=elapsed<=FactionUnit.CONTACT_TICKS?elapsed/FactionUnit.CONTACT_TICKS:1-(elapsed-FactionUnit.CONTACT_TICKS)/6;
+                float lift=Math.min(1,elapsed/2);
+                float recover=Math.clamp((elapsed-FactionUnit.CONTACT_TICKS)/6,0f,1f);
+                boolean right=unit.getMainArm()==net.minecraft.world.entity.HumanoidArm.RIGHT;
+                float side=right?1:-1;
+                var arm=right?rightArm:leftArm;
+                float cut=Math.clamp((elapsed-2)/(FactionUnit.CONTACT_TICKS-2),0f,1f);
+                arm.xRot=Mth.lerp(recover,-2.55f*lift+1.23f*cut,arm.xRot);
+                arm.yRot=side*(.35f-.75f*cut)*lift*(1-recover);
+                arm.zRot=side*(.4f-.3f*cut)*lift*(1-recover);
+                body.yRot=side*(.32f*lift-.62f*motion);
+                jacket.copyFrom(body);(right?rightSleeve:leftSleeve).copyFrom(arm);
+            }
             if(unit.getVehicle() instanceof net.minecraft.world.entity.Mob beast&&Cavalry.kind(beast)!=null){
                 var kind=Cavalry.kind(beast);
                 boolean horse=kind==Cavalry.Kind.HORSE;
@@ -88,6 +104,38 @@ public class FactionUnitRenderer extends HumanoidMobRenderer<FactionUnit, Player
             }
             armed=false;
             atControls=unit.getVehicle() instanceof com.dsh.awr.entity.SiegeEngine v && !v.getEngineType().cargo;
+            if(unit.getVehicle() instanceof com.dsh.awr.entity.SiegeEngine cart&&cart.packed()){
+                rightLeg.resetPose();leftLeg.resetPose();rightArm.resetPose();leftArm.resetPose();
+            float partial=Mth.clamp(age-unit.tickCount,0,1);
+            float phase=cart.haulDistance(partial)*Mth.TWO_PI/1.56f;
+            float load=cart.haulEffort(partial);
+            float stride=Mth.sin(phase)*load;
+            float lift=Mth.cos(phase)*load;
+            float bob=.75f*stride*stride;
+            rightLeg.xRot=-.57f*stride;
+            leftLeg.xRot=.57f*stride;
+            rightLeg.y+=bob-1.55f*Math.max(0,lift);
+            leftLeg.y+=bob-1.55f*Math.max(0,-lift);
+            float lean=.12f+.17f*load;
+            body.xRot=lean;
+            body.z=-12*Mth.sin(lean);
+            body.y=bob+12*(1-Mth.cos(lean));
+            head.z=body.z;head.y=body.y;
+            head.yRot=Mth.clamp(head.yRot,-.35f,.35f);
+            head.xRot=.07f+.025f*stride;
+            hat.copyFrom(head);
+            // Both hands stay behind the hips, separated by the width of the shafts.
+            for(var arm:new net.minecraft.client.model.geom.ModelPart[]{rightArm,leftArm}){
+                arm.y=body.y+2;
+                arm.z=-10*Mth.sin(lean);
+                arm.xRot=.32f+lean+.05f*bob;
+                arm.yRot=0;
+                arm.zRot=arm==rightArm?.46f:-.46f;
+            }
+            jacket.copyFrom(body);rightSleeve.copyFrom(rightArm);leftSleeve.copyFrom(leftArm);
+            rightPants.copyFrom(rightLeg);leftPants.copyFrom(leftLeg);
+                return;
+            }
             if(unit.onSiegeLadder()){
                 atControls=true;
                 float stride=net.minecraft.util.Mth.sin(age*.39f)*.51f;

@@ -173,6 +173,10 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
     }
     @Override protected net.minecraft.world.InteractionResult mobInteract(Player p,net.minecraft.world.InteractionHand hand) {
         ItemStack stack=p.getItemInHand(hand);
+        if(p.isShiftKeyDown()&&stack.is(net.minecraft.world.item.Items.IRON_PICKAXE)){
+            if(level() instanceof net.minecraft.server.level.ServerLevel l)Deployment.crew(l,p,this);
+            return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if(engineering()&&stack.isEmpty()&&!ladderLocked()&&p.isShiftKeyDown()){
             if(!level().isClientSide)board(p);
             return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);
@@ -207,8 +211,8 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
             case FLAK_41_5CM: return net.minecraft.world.entity.EntityDimensions.scalable(2.8f,2.1f);
             case FLAK_41: return net.minecraft.world.entity.EntityDimensions.scalable(3.3f,2.6f);
             case M2_60MM: return net.minecraft.world.entity.EntityDimensions.scalable(1.0f,1.1f);
-            case T35: return net.minecraft.world.entity.EntityDimensions.scalable(3.9f,3.6f);
-            case M50_ONTOS: return net.minecraft.world.entity.EntityDimensions.scalable(2.9f,2.7f);
+            case T35: return net.minecraft.world.entity.EntityDimensions.scalable(3.38f,3.3f);
+            case M50_ONTOS: return net.minecraft.world.entity.EntityDimensions.scalable(2.74f,2.81f);
             default: break;
         }
         float w=switch(type) {
@@ -235,6 +239,7 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
         super.onSyncedDataUpdated(field);
         if (DATA_TYPE.equals(field)||PACKED.equals(field)) {
             refreshDimensions();
+            updateHull();
             var step=getAttribute(Attributes.STEP_HEIGHT);
             if(step!=null)step.setBaseValue(landMobile()?1.0:.6);
         }
@@ -309,9 +314,21 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
     private float aimError = 180.0F;
     private float visualPitch;
 
+    // Register stable part ids before the client receives the synced engine type.
+    private final TankHull[] hull={new TankHull(this,-2),new TankHull(this,-1),new TankHull(this,1),new TankHull(this,2)};
+    @Override public boolean isMultipartEntity(){return true;}
+    @Override public TankHull[] getParts(){return hull;}
+    @Override public void setId(int id){
+        super.setId(id);
+        if(hull!=null)for(int i=0;i<hull.length;i++)hull[i].setId(id+1+i);
+    }
+    @Override public boolean canBeCollidedWith(){return isAlive()&&getEngineType().tank();}
+    private void updateHull(){if(hull!=null)for(var part:hull)part.update();}
+
     public SiegeEngine(EntityType<? extends SiegeEngine> type, Level level) {
         super(type, level);
         this.xpReward = 0;
+        setId(ENTITY_COUNTER.getAndAdd(hull.length+1)+1);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -358,7 +375,7 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
     }
     @Override protected boolean canAddPassenger(net.minecraft.world.entity.Entity passenger) {
         if(ladderLocked())return false;
-        if(deployment.active())return passenger instanceof AwrWorkerEntity w && deployment.assigned(w)&&getPassengers().isEmpty();
+        if(deployment.active())return passenger instanceof FactionUnit w && deployment.assigned(w)&&getPassengers().isEmpty();
         return super.canAddPassenger(passenger) || (getEngineType()==Type.BOAT_TRANSPORT &&
                 passenger instanceof Player && getPassengers().size()<4);
     }
@@ -526,6 +543,10 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
     public boolean followingRoute(){return ground.running();}
     private int nextRoute;
     @Override public void tick() {
+        tickVehicle();
+        if(getEngineType().tank())updateHull();
+    }
+    private void tickVehicle() {
 
         if(Invasion.stale(this))return;
         double x=getX(),z=getZ(),before=Math.toRadians(getYRot());
@@ -555,10 +576,14 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
             }
             return;
         }
+        if(getOperator() instanceof AwrWorkerEntity legacy)legacy.stopRiding();
+        if(getOperator() instanceof FactionUnit old&&!old.engineer()){
+            if(Invasion.raider(old))old.setRole("engineer");else old.stopRiding();
+        }
         if (!initialized) { aimYaw=getYRot(); initialized=true; }
         if(deployment.active()){
             deployment.tick((net.minecraft.server.level.ServerLevel)level(),this);
-            if(deployment.active() && getOperator() instanceof AwrWorkerEntity w && deployment.assigned(w)){
+            if(deployment.active() && getOperator() instanceof FactionUnit w && deployment.assigned(w)){
                 if(ground.running())ground.drive(packed()?.105:getEngineType().tank()?.12:.14);
                 setYBodyRot(getYRot());return;
             }
@@ -745,6 +770,10 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
             if (!canHarm(candidate)) continue;
             double distance = this.distanceToSqr(candidate);
             if (distance > range*range)continue;
+            // Matching batteries duel on the exhibition field while the lines close.
+            if(getTags().contains("astra_battle")&&candidate instanceof SiegeEngine other&&other.getController()!=null){
+                distance-=other.getEngineType()==getEngineType()?16000:8000;
+            }
             if (getEngineType()==Type.T35){
                 // Leave targets inside the secondary arcs to the smaller mounts if possible.
                 float angle=Math.abs(Mth.wrapDegrees(bearing(candidate.position().subtract(position()))-getYRot()));
@@ -762,7 +791,7 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
     }
 
     private boolean canHarm(LivingEntity target) {
-        if(com.dsh.awr.combat.Allies.friendly(this,target))return false;
+        if(com.dsh.awr.combat.TargetFilters.excluded(this,target)||com.dsh.awr.combat.Allies.friendly(this,target))return false;
         if (target==getOperator() || insideTank(target) || target == this || hasPassenger(target) || !target.isAlive()) return false;
         boolean playerFaction = "player".equals(FactionRelations.normalize(getFaction()));
         if (target instanceof Player player) {
@@ -1176,6 +1205,12 @@ public class SiegeEngine extends CrewedVehicle implements net.minecraft.world.en
 
     public Type getEngineType() {
         return Type.byId(this.entityData.get(DATA_TYPE));
+    }
+
+    public void setTemplateAim(float yaw) {
+        aimYaw = yaw;
+        initialized = true;
+        syncAim();
     }
 
     public void setEngineType(Type type) {

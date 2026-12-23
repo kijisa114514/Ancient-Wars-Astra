@@ -60,7 +60,7 @@ public final class NpcRoster {
             out.add(new Entry(mob.getUUID(),"信使 "+mob.capacity()+"格","courier",mob.getX(),mob.getY(),mob.getZ(),mob.getHealth(),mob.getMaxHealth()));
         }
         for(var unit:level.getEntitiesOfClass(com.dsh.awr.entity.FactionUnit.class,box,m->Outfits.belongs(m,k))){
-            out.add(new Entry(unit.getUUID(),unit.getName().getString(),"druid".equals(unit.getRole())?"combat_druid":com.dsh.awr.entity.Cavalry.bound(unit)?"cavalry":"combat",unit.getX(),unit.getY(),unit.getZ(),unit.getHealth(),unit.getMaxHealth()));
+            out.add(new Entry(unit.getUUID(),unit.getName().getString(),unit.engineer()?"engineer":"druid".equals(unit.getRole())?"combat_druid":com.dsh.awr.entity.Cavalry.bound(unit)?"cavalry":"combat",unit.getX(),unit.getY(),unit.getZ(),unit.getHealth(),unit.getMaxHealth()));
         }
         out.sort(Comparator.comparing(e -> e.id().toString()));
         return out;

@@ -20,11 +20,21 @@ public final class TargetFilters {
     private TargetFilters() {
     }
 
+    public static boolean excluded(Entity attacker,LivingEntity target){
+        // Exhibition troops never participate in a command-block exercise.
+        if(attacker.getTags().contains("astra_battle")!=target.getTags().contains("astra_battle")
+            ||attacker.getTags().contains("astra_field")!=target.getTags().contains("astra_field"))return true;
+        if(target instanceof com.dsh.awr.entity.CrewedVehicle v)
+            return v.getOperator()==null||!v.getOperator().isAlive();
+        return false;
+    }
+
     /** 永远不该被士兵选中的东西：动物、宠物、坐骑、村民、蝙蝠、幻翼、载有乘客的实体。 */
     public static boolean isBlacklisted(Entity entity) {
         if (!(entity instanceof LivingEntity living)) {
             return false;
         }
+        if(living instanceof com.dsh.awr.entity.CrewedVehicle v)return v.getOperator()==null||!v.getOperator().isAlive();
         if (living instanceof Animal) {
             return true;
         }

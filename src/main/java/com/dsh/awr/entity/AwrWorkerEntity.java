@@ -64,8 +64,7 @@ public class AwrWorkerEntity extends PathfinderMob {
     public String workSkin(){return entityData.get(JOB);}
     private void syncJob(){
         String role="worker";
-        if((dispatchVehicle!=null||getVehicle() instanceof SiegeEngine)&&getMainHandItem().is(net.minecraft.tags.ItemTags.PICKAXES))role="siege_engineer";
-        else if(assignedSite!=null&&canWork(level().getBlockEntity(assignedSite))&&com.dsh.awr.building.BuildJob.at(level().getBlockEntity(assignedSite)).active())role="worker_craftsman";
+        if(assignedSite!=null&&canWork(level().getBlockEntity(assignedSite))&&com.dsh.awr.building.BuildJob.at(level().getBlockEntity(assignedSite)).active())role="worker_craftsman";
         else if(assignedSite!=null&&level().hasChunkAt(assignedSite)&&level().getBlockEntity(assignedSite) instanceof AwrWorksiteBlockEntity site&&canWork(site))
             role=switch(site.kind()){
                 case DRUID_HUT,STABLE,ANIMAL_PEN,CROP_FARM,FISH_FARM->"worker_farmer";
@@ -127,8 +126,6 @@ public class AwrWorkerEntity extends PathfinderMob {
     }
 
     public com.dsh.awr.core.Outfits.Trip trip;
-    UUID dispatchVehicle;
-    public boolean dispatched(){return dispatchVehicle!=null;}
     public static String tool(ItemStack s){
         if(s.is(net.minecraft.world.item.Items.LEAD))return "拴绳";
         if(s.is(net.minecraft.tags.ItemTags.PICKAXES))return "镐";
@@ -148,11 +145,10 @@ public class AwrWorkerEntity extends PathfinderMob {
         };
     }
     public boolean canWork(BlockEntity be){
-        return !dispatched()&&trip==null&&tool(getMainHandItem()).equals(required(be));
+        return trip==null&&tool(getMainHandItem()).equals(required(be));
     }
-    private int lostVehicleTicks;
     public void assignTo(@Nullable BlockPos site) {
-        if(dispatched()||site!=null&&!canWork(level().getBlockEntity(site)))return;
+        if(site!=null&&!canWork(level().getBlockEntity(site)))return;
         this.assignedSite = site;syncJob();
         this.repathCooldown = 0;
         if (site != null && this.level() instanceof ServerLevel serverLevel) {
@@ -169,7 +165,7 @@ public class AwrWorkerEntity extends PathfinderMob {
      *
      */
     public boolean readyForWork() {
-        return !dispatched()&&trip==null&&(assignedSite==null?!tool(getMainHandItem()).isEmpty():canWork(level().getBlockEntity(assignedSite)));
+        return trip==null&&(assignedSite==null?!tool(getMainHandItem()).isEmpty():canWork(level().getBlockEntity(assignedSite)));
     }
 
     /** 每 tick 被工坊调用：一边干活一边看着工坊。 */
@@ -188,7 +184,7 @@ public class AwrWorkerEntity extends PathfinderMob {
             return super.mobInteract(player, hand);
         }
         if (!this.level().isClientSide()) {
-            if(dispatched()||trip!=null||!ownerId().filter(player.getUUID()::equals).isPresent())return InteractionResult.FAIL;
+            if(trip!=null||!ownerId().filter(player.getUUID()::equals).isPresent())return InteractionResult.FAIL;
             ItemStack old=getMainHandItem();
             ItemStack give = held.copy();
             give.setCount(1);
@@ -259,13 +255,6 @@ public class AwrWorkerEntity extends PathfinderMob {
         }
         if(tickCount==1||tickCount%10==0)syncJob();
         if(trip!=null&&trip.walk(this))return;
-        if(dispatchVehicle!=null){
-            if(((ServerLevel)level()).getEntity(dispatchVehicle) instanceof SiegeEngine e && e.isAlive()&&e.deployment.assigned(this)){
-                lostVehicleTicks=0;return;
-            }
-            if(++lostVehicleTicks<120)return;
-            dispatchVehicle=null;lostVehicleTicks=0;getNavigation().stop();
-        }
         if (this.tickCount % 40 == 0) {
             this.setPersistenceRequired();
         }
@@ -322,7 +311,6 @@ public class AwrWorkerEntity extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        if(dispatchVehicle!=null)tag.putUUID("DispatchVehicle",dispatchVehicle);
         if (owner != null) {
             tag.putUUID("Owner", owner);
         }
@@ -337,7 +325,6 @@ public class AwrWorkerEntity extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        dispatchVehicle=tag.hasUUID("DispatchVehicle")?tag.getUUID("DispatchVehicle"):null;
         if (tag.hasUUID("Owner")) {
             owner = tag.getUUID("Owner");
         }

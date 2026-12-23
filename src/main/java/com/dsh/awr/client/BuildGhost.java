@@ -57,6 +57,7 @@ public final class BuildGhost {
         }
         var plan=Blueprint.get(mc.level,i,Blueprint.rotation(direction));
         message=plan.title()+(i<8?(installed?"  右键调整田型":"  放下后右键选田型"):"");
+        if(i==10)message+="  水深 "+(-plan.min.getY())+" 格";
         var eye=e.getCamera().getPosition();var pose=e.getPoseStack();
         var src=mc.renderBuffers().bufferSource();var type=RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
         var out=src.getBuffer(type);var normal=new Tint(out,false);var red=new Tint(out,true);
@@ -66,6 +67,8 @@ public final class BuildGhost {
             var p=base.offset(c.offset());var old=mc.level.getBlockState(p);
             boolean conflict=!BuildJob.matches(old,c.state())&&!BuildJob.clear(old,c.offset().getY());
             if(conflict)blocked++;
+            // Still check buried cells for conflicts, but render the surface and a depth outline.
+            if(i==10 && !conflict && c.offset().getY() < -1)continue;
             var state=c.state().is(Blocks.WATER)?Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState():c.state();
             var tint=conflict?red:normal;
             pose.pushPose();pose.translate(p.getX()-eye.x,p.getY()-eye.y+(c.offset().getY()<0?.035:0),p.getZ()-eye.z);
@@ -77,6 +80,10 @@ public final class BuildGhost {
         var lines=src.getBuffer(RenderType.lines());
         LevelRenderer.renderLineBox(pose,lines,new AABB(box.minX,box.minY+.02,box.minZ,box.maxX,box.minY+.10,box.maxZ),blocked>0?1f:.2f,blocked>0?.28f:1f,.8f,1f);
         LevelRenderer.renderLineBox(pose,lines,new AABB(base).move(-eye.x,-eye.y,-eye.z).inflate(.01),1f,.8f,.2f,1f);
+        if(i==10){
+            var pool=AABB.encapsulatingFullBlocks(base.offset(plan.min),base.offset(plan.max).below());
+            LevelRenderer.renderLineBox(pose,lines,pool.move(-eye.x,-eye.y,-eye.z),.19f,.75f,1f,1f);
+        }
         src.endBatch(RenderType.lines());
         if(blocked>0)message+="  §c受阻 "+blocked;
     }

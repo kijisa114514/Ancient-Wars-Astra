@@ -1,5 +1,6 @@
 package com.dsh.awr.client;
 import com.dsh.awr.worksite.*;
+import com.dsh.awr.warehouse.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
@@ -21,14 +22,18 @@ public final class WorkAreaOutline {
         if(previous!=mc.level){previous=mc.level;last=null;}
         if(mc.level==null||mc.player==null||mc.options.hideGui)return;
         BlockPos selected=mc.player.containerMenu instanceof AwrWorksiteMenu m ? m.pos()
+            : mc.player.containerMenu instanceof WarehousePanelMenu depot ? depot.pos()
             : mc.hitResult instanceof BlockHitResult h && h.getType()==HitResult.Type.BLOCK?h.getBlockPos():null;
-        if(selected!=null && mc.level.getBlockEntity(selected) instanceof AwrWorksiteBlockEntity){
+        if(selected!=null && (mc.level.getBlockEntity(selected) instanceof AwrWorksiteBlockEntity || mc.level.getBlockEntity(selected) instanceof WarehouseControlBlockEntity)){
             last=selected;until=mc.level.getGameTime()+140;
         }
-        if(last==null || mc.level.getGameTime()>until || !last.closerToCenterThan(mc.player.position(),48)
-            || !(mc.level.getBlockEntity(last) instanceof AwrWorksiteBlockEntity site))return;
+        if(last==null || mc.level.getGameTime()>until || !last.closerToCenterThan(mc.player.position(),48))return;
+        var block=mc.level.getBlockEntity(last);
+        AABB area=block instanceof AwrWorksiteBlockEntity site?site.workArea():
+            block instanceof WarehouseControlBlockEntity depot?depot.area():null;
+        if(area==null)return;
         var eye=e.getCamera().getPosition();
-        var box=site.workArea().move(-eye.x,-eye.y,-eye.z);
+        var box=area.move(-eye.x,-eye.y,-eye.z);
         var source=mc.renderBuffers().bufferSource();
         var lines=source.getBuffer(RenderType.lines());
         var pose=e.getPoseStack();

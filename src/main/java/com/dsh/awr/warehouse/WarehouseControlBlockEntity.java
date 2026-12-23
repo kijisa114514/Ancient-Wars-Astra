@@ -422,6 +422,8 @@ public class WarehouseControlBlockEntity extends BaseContainerBlockEntity {
     /** 客户端收到同步包：把 Stock 解析成 totals，面板才有内容可画。 */
     @Override
     public void handleUpdateTag(CompoundTag tag,net.minecraft.core.HolderLookup.Provider provider) {
+        boundsMin=NbtUtils.readBlockPos(tag,"BoundsMin").orElse(boundsMin);
+        boundsMax=NbtUtils.readBlockPos(tag,"BoundsMax").orElse(boundsMax);
         readStock(tag);
     }
 

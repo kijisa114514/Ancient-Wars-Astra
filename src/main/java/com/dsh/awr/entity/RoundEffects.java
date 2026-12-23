@@ -54,7 +54,7 @@ public final class RoundEffects {
         Projectile p=event.getProjectile();
         var hit=event.getRayTraceResult();
         if(!(p.level() instanceof ServerLevel s) || hit.getType()==HitResult.Type.MISS)return;
-        boolean tank=hit instanceof EntityHitResult h && h.getEntity() instanceof SiegeEngine v && v.getEngineType().tank();
+        boolean tank=hit instanceof EntityHitResult h && TankHull.body(h.getEntity()) instanceof SiegeEngine v && v.getEngineType().tank();
         if(!tracked(p) && !tank)return;
         Vec3 pos=hit.getLocation();
         if(hit instanceof EntityHitResult entityHit){

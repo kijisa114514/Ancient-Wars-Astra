@@ -12,8 +12,6 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.Queue;
-import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
  * 城镇触发与选址。原版 {@code WorldTownGenerator + TownPlacementValidator}：
@@ -24,12 +22,6 @@ public final class TownHandler {
     public static final float CHANCE = 0.125F;
     public static final int SPAWN_PROTECTION = 400;
     public static final int MIN_TOWN_DISTANCE = 90 * 16;
-
-    private record Task(ServerLevel level, ChunkPos pos) {
-    }
-
-    private static final Queue<Task> PENDING = new ConcurrentLinkedQueue<>();
-    private static final List<TownJob> JOBS = new ArrayList<>();
 
     private TownHandler() {
     }
@@ -42,7 +34,8 @@ public final class TownHandler {
         if (!WorldgenSettings.enableWorldGen() || !WorldgenSettings.enableTownGeneration()) {
             return;
         }
-        if (PENDING.size() >= 64) {
+        var pending = WorldgenData.get(level).townQueue;
+        if (pending.size() >= 64) {
             return;
         }
         ChunkPos cp = event.getChunk().getPos();
@@ -54,42 +47,49 @@ public final class TownHandler {
             return;
         }
         if (level.random.nextFloat() < WorldgenSettings.townGenerationChance()) {
-            PENDING.add(new Task(level, cp));
+            pending.add(new WorldgenData.Candidate(cp,level.getGameTime()+25));
         }
     }
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
-        if (!JOBS.isEmpty()) {
-            TownJob job = JOBS.get(0);
+        for (ServerLevel level : event.getServer().getAllLevels()) {
+            process(level);
+        }
+    }
+
+    private static void process(ServerLevel level) {
+        var pending = WorldgenData.get(level).townQueue;
+        var jobs = WorldgenData.get(level).townJobs;
+        if (!jobs.isEmpty()) {
+            TownJob job = jobs.getFirst();
             try {
                 if (job.step()) {
-                    JOBS.remove(0);
+                    jobs.removeFirst();
                     AwrMod.LOGGER.info("[AWR-TOWNS] finished {}", job.describe());
                 }
             } catch (Exception e) {
-                JOBS.remove(0);
+                jobs.removeFirst();
                 AwrMod.LOGGER.error("[AWR-TOWNS] job failed", e);
             }
         }
 
-        // 原版 WorldGenTickHandler.genTowns 每 tick 最多 20 个候选；这里加 25ms 时间预算，
-        // 防止候选需要强制加载大块地形时把单 tick 拖到看门狗。
+        // Limit the number of terrain surveys started in a single tick.
         if (!WorldgenSettings.enableWorldGen() || !WorldgenSettings.enableTownGeneration()) {
             return;
         }
-        long deadline = System.nanoTime() + 25_000_000L;
+        long deadline = System.nanoTime() + 4_000_000L;
         int attempts = 0;
-        while (attempts < 20 && !PENDING.isEmpty() && System.nanoTime() < deadline) {
-            Task task = PENDING.poll();
-            if (task == null) {
-                break;
-            }
+        while (attempts < 4 && !pending.isEmpty() && System.nanoTime() < deadline) {
+            var candidate=pending.peek();
+            if(candidate==null || candidate.ready()>level.getGameTime())break;
+            pending.poll();
+            ChunkPos pos=candidate.pos();
             attempts++;
             try {
-                tryTown(task.level(), task.pos(), false, null);
+                if(level.hasChunk(pos.x,pos.z))tryTown(level, pos, false, null);
             } catch (Exception e) {
-                AwrMod.LOGGER.error("[AWR-TOWNS] failed at chunk {}", task.pos(), e);
+                AwrMod.LOGGER.error("[AWR-TOWNS] failed at chunk {}", pos, e);
             }
         }
     }
@@ -213,7 +213,7 @@ public final class TownHandler {
         if (!"force".equals(territory.id)) {
             data.addClusterValue(territory.id, town.clusterValue());
         }
-        JOBS.add(new TownJob(level, area, town));
+        data.townJobs.addLast(new TownJob(level, area, town));
         AwrMod.LOGGER.info("[AWR-TOWNS] queued {} ({} / {}) at {} chunks={}x{} surfaceY={} biome={} force={}",
                 town.name(), town.faction(), town.territory(), new BlockPos(cx, surface, cz),
                 area.chunkWidth(), area.chunkLength(), surface, biome, force);

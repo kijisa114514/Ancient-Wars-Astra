@@ -38,6 +38,7 @@ public abstract class SiegeProjectile extends Arrow {
         else discard();
     }
     @Override protected boolean canHitEntity(net.minecraft.world.entity.Entity e){
+        e=TankHull.body(e);
         if(SiegeEngine.insideTank(e)||com.dsh.awr.combat.Allies.skip(this,e))return false;
         var owner=getOwner();
         if(owner!=null && (e==owner || e.isPassengerOfSameVehicle(owner)))return false;

@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.78'
 }
 
-version = '0.1.0'
+version = '0.2.0'
 group = 'com.dsh.awr'
 
 base {
@@ -22,4 +22,21 @@ neoForge {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+
+// Validate the processed resources, so packaging cannot silently omit a template library.
+tasks.named('processResources') {
+    doLast {
+        def root = new File(destinationDir, 'data/awr')
+        def parser = new groovy.json.JsonSlurper()
+        def ids = parser.parse(new File(root, 'worldgen/structures.json'), 'UTF-8').collect { it.id }
+        ['town_parts','wall_parts','vehicle_slots'].each { name ->
+            ids.addAll(parser.parse(new File(root, "worldgen/${name}.json"), 'UTF-8').keySet())
+        }
+        def missing = ids.findAll { id -> !new File(root, "structure/${id}.nbt").isFile() }
+        if (!missing.empty) {
+            throw new GradleException("Missing ${missing.size()} AWR structure templates, including ${missing.take(5)}")
+        }
+    }
 }

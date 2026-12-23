@@ -136,7 +136,7 @@ public final class BorderSmoother {
                 if (targetY < waterLevel) {
                     // 1.12：削到外边界水位以下时，用水填回水位，形成水岸而不是干坑。
                     for (int y = targetY; y <= waterLevel; y++) {
-                        level.setBlock(new BlockPos(x, y, z), Blocks.WATER.defaultBlockState(), 2);
+                        level.setBlock(new BlockPos(x, y, z), Blocks.WATER.defaultBlockState(), StructureWriter.WRITE_FLAGS);
                     }
                 } else {
                     for (int y = top; y > targetY; y--) {
@@ -146,7 +146,7 @@ public final class BorderSmoother {
             } else if (targetY > top) {
                 BlockState filler = HeightTool.surfaceFiller(level, x, z);
                 for (int y = top + 1; y < targetY; y++) {
-                    level.setBlock(new BlockPos(x, y, z), filler, 2);
+                    level.setBlock(new BlockPos(x, y, z), filler, StructureWriter.WRITE_FLAGS);
                 }
             }
 
@@ -156,14 +156,14 @@ public final class BorderSmoother {
             if (topState == null || topState.isAir()) {
                 topState = surface;
             }
-            level.setBlock(new BlockPos(x, targetY, z), topState, 2);
+            level.setBlock(new BlockPos(x, targetY, z), topState, StructureWriter.WRITE_FLAGS);
 
             BlockPos above = new BlockPos(x, targetY + 1, z);
             if ((level.getBlockState(above).isAir() || level.getBlockState(above).is(Blocks.SNOW))
                     && level.getBiome(above).value().coldEnoughToSnow(above)) {
                 BlockState snow = Blocks.SNOW.defaultBlockState();
                 if (snow.canSurvive(level, above)) {
-                    level.setBlock(above, snow, 2);
+                    level.setBlock(above, snow, StructureWriter.WRITE_FLAGS);
                 }
             }
         }

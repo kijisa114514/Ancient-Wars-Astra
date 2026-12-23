@@ -59,7 +59,7 @@ public record StablePacket(BlockPos pos,int action,UUID rider,UUID mount) implem
     private static String staff(ServerPlayer p,AwrWorksiteBlockEntity s,TerritoryClaim t,int op){
         var level=p.serverLevel();
         var workers=level.getEntitiesOfClass(AwrWorkerEntity.class,new AABB(s.getBlockPos()).inflate(300),
-            w->w.isAlive()&&w.isBoundTo(t.corePos())&&t.owner().equals(Allies.lord(w))&&!w.dispatched()&&w.trip==null);
+            w->w.isAlive()&&w.isBoundTo(t.corePos())&&t.owner().equals(Allies.lord(w))&&w.trip==null);
         if(op==4){
             for(var w:workers)if(s.getBlockPos().equals(w.assignedSite())){
                 w.assignTo(null);return "已撤回一名马夫，工具保留";
@@ -86,7 +86,7 @@ public record StablePacket(BlockPos pos,int action,UUID rider,UUID mount) implem
         return "请给领地内的空闲工人装备拴绳";
     }
     private static boolean available(FactionUnit u,TerritoryClaim t){
-        return !(u instanceof com.dsh.awr.guard.Guard)&&u.isAlive()&&u.colonyMember(t.owner(),t.corePos())&&t.contains(u.blockPosition())&&!Cavalry.bound(u)
+        return !u.engineer()&&!(u instanceof com.dsh.awr.guard.Guard)&&u.isAlive()&&u.colonyMember(t.owner(),t.corePos())&&t.contains(u.blockPosition())&&!Cavalry.bound(u)
             &&u.getTarget()==null&&!u.isPassenger()&&!u.isVehicle()&&!u.onSiegeLadder()&&u.trip==null;
     }
     private static CompoundTag row(Mob m){

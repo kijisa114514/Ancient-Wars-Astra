@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
  * 所有改动走 {@code clickMenuButton}，由服务端校验权限与重叠。</p>
  */
 public class KingdomCoreMenu extends AbstractContainerMenu {
+    public final ColonySupply supply=new ColonySupply();
     public final Legion legion=new Legion();
     public final Outfits outfits=new Outfits();
     public net.minecraft.nbt.CompoundTag lastSentKits;

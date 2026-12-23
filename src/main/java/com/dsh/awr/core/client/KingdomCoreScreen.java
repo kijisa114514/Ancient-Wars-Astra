@@ -59,7 +59,7 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
             "gui.awr.core.tab.overview",
             "gui.awr.core.tab.territory",
             "gui.awr.core.tab.residents",
-            "gui.awr.core.tab.worksites", "配装", "军团"
+            "gui.awr.core.tab.worksites", "配装", "军团", "补给"
     };
 
     /** 当前页签：0 概览 / 1 领地 / 2 NPC 名单 / 3 工坊。 */
@@ -89,6 +89,7 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
     private int viewOriginZ;
 
     /** 手填半径的输入框（1..8 区块）。 */
+    private SupplyPanel supplies;
     private KitPanel kits;
     private LegionPanel legion;
     private EditBox radiusBox;
@@ -128,6 +129,7 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
         this.radiusBox.setFilter(text -> text.isEmpty() || text.matches("[1-8]"));
         this.radiusBox.setValue(String.valueOf(Math.max(1, menu.radius())));
         this.addRenderableWidget(this.radiusBox);
+        supplies=new SupplyPanel(menu,font,leftPos,topPos);
         legion=new LegionPanel(menu,font,leftPos,topPos);addRenderableWidget(legion.name);
         kits=new KitPanel(menu,font,leftPos,topPos);addRenderableWidget(kits.name);
     }
@@ -738,6 +740,7 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
         graphics.drawString(font,title,x+31,y+8,cream,true);
         String loc="X "+menu.corePos().getX()+"   Z "+menu.corePos().getZ();
         graphics.drawString(font,loc,x+308-font.width(loc),y+8,cream,false);
+        if(activeTab==6){drawTabs(graphics);supplies.draw(graphics,mouseX,mouseY);return;}
         if(activeTab==5){drawTabs(graphics);legion.draw(graphics,mouseX-leftPos,mouseY-topPos);return;}
         if(activeTab==4){drawTabs(graphics);kits.draw(graphics,mouseX,mouseY);return;}
         graphics.fill(x+56,y+26,x+230,y+160,gold);
@@ -788,9 +791,9 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
     private int hireRole;
     private void drawHireButton(GuiGraphics g, int mouseX, int mouseY) {
         int x=leftPos+235,y=topPos;
-        for(int i=0;i<3;i++){
-            int v=y+28+i*16;
-            g.fill(x,v,x+78,v+14,hireRole==i?0xFF853D36:0xFF2C514F);
+        for(int i=0;i<Recruitment.ROLES.size();i++){
+            int v=y+28+i*13;
+            g.fill(x,v,x+78,v+12,hireRole==i?0xFF853D36:0xFF2C514F);
             g.drawString(font,Recruitment.ROLES.get(i),x+5,v+3,0xFFFFE8AD,false);
             if(i==hireRole)g.drawString(font,"◆",x+62,v+3,0xFFE8BF74,false);
         }
@@ -798,7 +801,7 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
         var gear=Recruitment.equipment(inv,hireRole);
         var costs=new ItemStack[8];
         costs[0]=new ItemStack(Items.GOLD_INGOT,Recruitment.gold(hireRole));
-        costs[1]=!gear.isEmpty()?gear.copyWithCount(1):new ItemStack(hireRole==0?Items.IRON_PICKAXE:hireRole==1?Items.IRON_SWORD:com.dsh.awr.AwrMod.PACKS.getFirst().get());
+        costs[1]=!gear.isEmpty()?gear.copyWithCount(1):new ItemStack(hireRole==0||hireRole==3?Items.IRON_PICKAXE:hireRole==1?Items.IRON_SWORD:com.dsh.awr.AwrMod.PACKS.getFirst().get());
         for(int i=0;i<6;i++)costs[i+2]=new ItemStack(Recruitment.FOOD.get(i));
         g.drawString(font,"招募消耗",x+1,y+80,0xFFE8BF74,false);
         ItemStack hovered=ItemStack.EMPTY;
@@ -1118,6 +1121,7 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
 
     private static String shortKind(String kind) {
         String k = kind == null ? "" : kind.toLowerCase(java.util.Locale.ROOT);
+        if(k.equals("engineer"))return "工程技师";
         if(k.equals("combat_druid"))return "德鲁伊";
         if(k.equals("cavalry"))return "骑兵";
         if(k.equals("courier"))return "信使";
@@ -1313,6 +1317,7 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontal, double delta) {
+        if(activeTab==6){supplies.scroll(delta);return true;}
         if(activeTab==5){legion.scroll(mouseX-leftPos,delta);return true;}
         if(activeTab==4||activeTab==2&&kits.binding()&&mouseX>=leftPos+234){kits.scroll(activeTab==2,delta);return true;}
         if(pendingSite!=null){assignScroll=Mth.clamp(assignScroll-(int)Math.signum(delta),0,Math.max(0,awrWorkers().size()-9));return true;}
@@ -1355,6 +1360,7 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
                 }
             }
         }
+        if(activeTab==6){supplies.click((int)mouseX-leftPos,(int)mouseY-topPos,button);return true;}
         if(activeTab==5){
             if(legion.name.mouseClicked(mouseX,mouseY,button)){
                 legion.name.setFocused(true);
@@ -1401,8 +1407,8 @@ public class KingdomCoreScreen extends AbstractContainerScreen<KingdomCoreMenu> 
         if ((button == 0||button==1) && activeTab == 2) {
             int hx = leftPos + 236;
             int hy = topPos + 166;
-            if(button==0&&!kits.binding()&&inBox(mouseX,mouseY,hx-1,topPos+28,78,48)){
-                hireRole=(int)(mouseY-topPos-28)/16;return true;
+            if(button==0&&!kits.binding()&&inBox(mouseX,mouseY,hx-1,topPos+28,78,52)){
+                hireRole=(int)(mouseY-topPos-28)/13;return true;
             }
             if (button==0&&!kits.binding()&&inBox(mouseX, mouseY, hx, hy, HIRE_W, HIRE_H)) {
                 net.neoforged.neoforge.network.PacketDistributor.sendToServer(

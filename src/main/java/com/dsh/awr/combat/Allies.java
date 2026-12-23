@@ -75,6 +75,7 @@ public final class Allies {
         return friendly(direct,victim);
     }
     public static boolean skip(Projectile projectile,Entity victim){
+        victim=com.dsh.awr.entity.TankHull.body(victim);
         if(!(victim instanceof LivingEntity)||projectile instanceof FishingHook)return false;
         if(projectile instanceof ThrownPotion potion){
             var contents=potion.getItem().getOrDefault(net.minecraft.core.component.DataComponents.POTION_CONTENTS,

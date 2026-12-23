@@ -19,8 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Queue;
-import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
  * 普通结构世界生成。逐行对应原版 {@code WorldStructureGenerator}：
@@ -44,14 +42,16 @@ public final class WorldgenHandler {
 
     /** 1.12 {@code EnumFacing.HORIZONTALS} 的顺序。 */
     private static final Direction[] HORIZONTALS = {
-            Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST
+            Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST
     };
 
-    private record Task(ServerLevel level, ChunkPos pos) {
-    }
-
-    private static final Queue<Task> PENDING = new ConcurrentLinkedQueue<>();
     private static volatile boolean paused;
+
+    @SubscribeEvent
+    public static void onStop(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        paused = false;
+        TemplateData.clearCache();
+    }
 
     private WorldgenHandler() {
     }
@@ -64,7 +64,8 @@ public final class WorldgenHandler {
         if (!WorldgenSettings.enableWorldGen() || !WorldgenSettings.enableStructureGeneration()) {
             return;
         }
-        if (PENDING.size() >= 2048) {
+        var pending = WorldgenData.get(level).structureQueue;
+        if (pending.size() >= 2048) {
             return;
         }
         ChunkPos cp = event.getChunk().getPos();
@@ -76,37 +77,48 @@ public final class WorldgenHandler {
         if (dx * dx + dz * dz < (double) protection * protection) {
             return;
         }
-        PENDING.add(new Task(level, cp));
+        pending.add(new WorldgenData.Candidate(cp,level.getGameTime()+25));
     }
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
+        for (ServerLevel level : event.getServer().getAllLevels()) {
+            process(level);
+        }
+    }
+
+    private static void process(ServerLevel level) {
+        var pending = WorldgenData.get(level).structureQueue;
         if (paused || !WorldgenSettings.enableWorldGen()
                 || !WorldgenSettings.enableStructureGeneration()) {
             return;
         }
-        long deadline = System.nanoTime() + 25_000_000L;
+        long deadline = System.nanoTime() + 5_000_000L;
+        if (StructureBuild.advance(level,WorldgenData.get(level),deadline)) return;
         int attempts = 0;
-        while (attempts < 64 && !PENDING.isEmpty() && System.nanoTime() < deadline) {
-            Task task = PENDING.poll();
-            if (task == null) {
-                break;
-            }
+        while (attempts < 32 && !pending.isEmpty() && System.nanoTime() < deadline) {
+            var candidate=pending.peek();
+            if(candidate==null || candidate.ready()>level.getGameTime())break;
+            pending.poll();
+            ChunkPos pos=candidate.pos();
             attempts++;
             try {
+                float roll=level.random.nextFloat();
+                if(roll>=WorldgenSettings.randomGenerationChance()*TerritorySettings.maxChanceMultiplier()
+                        || !level.hasChunk(pos.x,pos.z)) continue;
                 Optional<WorldgenData.TerritoryState> territory =
-                        TerritoryManager.get(task.level(), task.pos().x, task.pos().z);
+                        TerritoryManager.get(level, pos.x, pos.z);
                 if (territory.isEmpty()) {
                     continue;
                 }
                 float multiplier = TerritorySettings.get(territory.get().name)
                         .structureGenerationChanceMultiplier();
-                if (task.level().random.nextFloat()
+                if (roll
                         < WorldgenSettings.randomGenerationChance() * multiplier) {
-                    generateAt(task.level(), task.pos().x, task.pos().z, territory.get(), false);
+                    if (generateAt(level, pos.x, pos.z, territory.get(), false)!=null) break;
                 }
             } catch (Exception e) {
-                AwrMod.LOGGER.error("[AWR-WORLDGEN] failed at chunk {}", task.pos(), e);
+                AwrMod.LOGGER.error("[AWR-WORLDGEN] failed at chunk {}", pos, e);
             }
         }
     }
@@ -184,12 +196,19 @@ public final class WorldgenHandler {
 
         int turns = Rot.turnsForFace(face);
         try {
+            TemplateData.bind(template,entry.id());
             validator.preGeneration(level, bb, face, entry, template);
             StructureWriter.BlockStateMapper mapper = entry.blockSwap()
                     ? state -> BlockSwap.map(state, biome) : null;
-            int placed = StructureWriter.place(level, template, bb, turns, entry.preserveBlocks(),
-                    pos -> validator.clear(level, pos, bb, entry), mapper);
-            validator.postGeneration(level, bb, entry, template);
+            int placed = -1;
+            if (!force && (long)entry.sx()*entry.sy()*entry.sz()>=32768) {
+                data.builds.add(new StructureBuild(entry.id(),bb,turns,biome));
+            } else {
+                placed = StructureWriter.place(level, template, bb, turns, entry.preserveBlocks(),
+                        pos -> validator.clear(level, pos, bb, entry), mapper);
+                validator.postGeneration(level, bb, entry, template);
+                if (placed > 0) VehicleSlots.place(level, entry.id(), bb, turns);
+            }
 
             data.addStructure(bb, entry.id(), entry.clusterValue());
             if (entry.preventNaturalHostileSpawns()) {
@@ -201,8 +220,8 @@ public final class WorldgenHandler {
             if (!"force".equals(territory.id)) {
                 data.addClusterValue(territory.id, entry.clusterValue());
             }
-            AwrMod.LOGGER.info("[AWR-WORLDGEN] placed {} ({} / {}) at {} bb={} face={} blocks={} biome={} force={}",
-                    entry.id(), entry.territory(), entry.type(), new BlockPos(x, y, z), bb, face, placed, biome, force);
+            AwrMod.LOGGER.info("[AWR-WORLDGEN] {} {} ({} / {}) at {} bb={} face={} blocks={} biome={} force={}",
+                    placed<0?"queued":"placed", entry.id(), entry.territory(), entry.type(), new BlockPos(x, y, z), bb, face, placed, biome, force);
             return entry;
         } catch (Exception e) {
             AwrMod.LOGGER.error("[AWR-WORLDGEN] build failed for {} at {}", entry.id(), bb, e);
@@ -214,6 +233,13 @@ public final class WorldgenHandler {
      * 原版 {@code attemptStructureGenerationAt} 的放置前检查：
      * BB 外扩重叠、150/30 集群、城镇 BB 交集。
      */
+    static boolean loaded(ServerLevel level,StructureBB area){
+        for(int cx=(area.min.getX()-4)>>4;cx<=(area.max.getX()+4)>>4;cx++)
+            for(int cz=(area.min.getZ()-4)>>4;cz<=(area.max.getZ()+4)>>4;cz++)
+                if(!level.hasChunk(cx,cz))return false;
+        return true;
+    }
+
     private static boolean checkPlacement(ServerLevel level, WorldgenData data, StructureBB bb,
                                           StructureTemplate template, WorldgenIndex.Entry entry,
                                           RandomSource rng, int x, int z) {
@@ -295,10 +321,15 @@ public final class WorldgenHandler {
                 if (d != null && d < e.minDuplicateDistance()) {
                     continue;
                 }
+                // Never synchronously generate neighbouring terrain just to validate a candidate.
+                StructureBB area = new StructureBB(new BlockPos(x,y,z),face,
+                        new Vec3i(e.sx(),e.sy(),e.sz()),new Vec3i(e.ox(),e.oy(),e.oz()));
+                int margin=e.border()>0?Math.min(20,Math.max(e.sx(),e.sz())/8):0;
+                if(!loaded(level,area.expand(margin,0,margin)))continue;
                 StructureValidators.Validator validator = StructureValidators.Validator.of(e);
-                StructureTemplate template = level.getStructureManager()
-                        .get(ResourceLocation.parse("awr:" + e.id())).orElse(null);
-                if (template == null || !validator.shouldInclude(level, x, y, z, face, e, template)) {
+                // Entries carry their bounds and surface requirements. Decode NBT only
+                // after the weighted selection, not for every candidate in the biome.
+                if (!validator.shouldInclude(level, x, y, z, face, e)) {
                     continue;
                 }
             }

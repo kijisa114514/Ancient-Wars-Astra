@@ -35,7 +35,7 @@ public class AwrWorksiteMenu extends AbstractContainerMenu {
     public static final int DATA_SIZE_Y = 3;
     public static final int DATA_SIZE_Z = 4;
     public static final int DATA_INTERVAL = 5;
-    public static final int DATA_COUNT = 26;
+    public static final int DATA_COUNT = 27;
     private BlockPos airport;
     private int page;
     private long refreshAt;
@@ -71,6 +71,7 @@ public class AwrWorksiteMenu extends AbstractContainerMenu {
     }
     private final SimpleContainer orders=new SimpleContainer(1);
     public ItemStack paper(){return orders.getItem(0);}
+    private long lastStaff;
     private final java.util.UUID[] offers=new java.util.UUID[3];
     public int bayType(int i){return data.get(16+i)-1;}
     @Override public void broadcastChanges(){
@@ -86,6 +87,10 @@ public class AwrWorksiteMenu extends AbstractContainerMenu {
                 data.set(16+i,id==null?0:plane!=null?Foundry.PLANE+1:Foundry.CATALOG.indexOf(engine.getEngineType())+1);
             }
             data.set(19,planes);refreshAirports(l);
+            if(lastStaff==0||l.getGameTime()-lastStaff>=10){
+                lastStaff=l.getGameTime();
+                data.set(26,com.dsh.awr.entity.Deployment.available(l,com.dsh.awr.territory.TerritoryManager.get(l).claimContaining(pos).orElse(null)).size());
+            }
         }
         super.broadcastChanges();
     }
@@ -145,7 +150,7 @@ public class AwrWorksiteMenu extends AbstractContainerMenu {
             return new SimpleContainerData(DATA_COUNT);
         }
         return new ContainerData() {
-            private final int[] vehicles=new int[10];
+            private final int[] vehicles=new int[DATA_COUNT-16];
             @Override
             public int get(int index) {
                 return switch (index) {
@@ -161,7 +166,7 @@ public class AwrWorksiteMenu extends AbstractContainerMenu {
                     case 13 -> worksite.foundry.running?1:0;
                     case 14 -> worksite.foundry.status;
                     case 15 -> worksite.foundry.bay+1;
-                    case 16,17,18,19,20,21,22,23,24,25 -> vehicles[index-16];
+                    case 16,17,18,19,20,21,22,23,24,25,26 -> vehicles[index-16];
                     case 6 -> worksite.modes();
                     case 7 -> worksite.animalLimit();
                     case 8 -> worksite.speciesId();
@@ -235,11 +240,13 @@ public class AwrWorksiteMenu extends AbstractContainerMenu {
             }
             if(id>=83&&id<=85){
                 if(worksite!=container||worksite.build.active()||!paper().isEmpty())return false;
+                lastStaff=0;
                 if(!com.dsh.awr.entity.Deployment.release(serverLevel,player,worksite,id-83,offers[id-83]))return false;
                 broadcastChanges();return true;
             }
             if(id>=80&&id<=82){
                 if(worksite!=container||worksite.build.active())return false;
+                lastStaff=0;
                 if(!com.dsh.awr.entity.Deployment.submit(serverLevel,player,worksite,paper(),id-80,offers[id-80]))return false;
                 orders.removeItem(0,1);
                 broadcastChanges();return true;

@@ -182,11 +182,11 @@ final class GroundDrive {
         return Double.isFinite(ground)&&(!v.engineering()||ground>=y-1.001);
     }
     private boolean infantry(Entity e){
-        return v.engineering()&&e instanceof FactionUnit f&&!f.isPassenger()&&!f.isVehicle()
+        return (v.engineering()||v.deployment.active())&&e instanceof FactionUnit f&&!f.isPassenger()&&!f.isVehicle()
             &&f.isAlive()&&!v.getFaction().isBlank()&&v.getFaction().equals(f.getFaction());
     }
     private void clearLane(Vec3 step){
-        if(!v.engineering()||v.level().isClientSide||step.horizontalDistanceSqr()<.00001)return;
+        if(!v.engineering()&&!v.deployment.active()||v.level().isClientSide||step.horizontalDistanceSqr()<.00001)return;
         Vec3 ahead=step.multiply(1,0,1).normalize();
         Vec3 side=new Vec3(ahead.z,0,-ahead.x);
         double width=v.isBridge()?4.8:3.1;

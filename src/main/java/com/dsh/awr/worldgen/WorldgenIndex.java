@@ -134,12 +134,24 @@ public final class WorldgenIndex {
     }
 
     /** 领地 BFS 用：群系是否属于该领地的模板群系集合（精确或群系族）。 */
+    private record Lookup(String territory, String biome) {}
+    private static final Map<String,Set<String>> BIOMES = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<Lookup,Boolean> FITS = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Map<Lookup,List<Entry>> PICKS = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static boolean biomeFitsTerritory(String territory, String biome) {
+        if (biome == null || biome.isEmpty()) return false;
+        return FITS.computeIfAbsent(new Lookup(TerritorySettings.normalize(territory),biome),
+                k -> fits(k.territory,k.biome));
+    }
+
+    private static boolean fits(String territory, String biome) {
         ensure();
         Set<String> biomes = biomesOfTerritory(territory);
         if (biomes.contains(biome)) {
             return true;
         }
+        if (territoriesByBiome.containsKey(biome)) return false;
         Set<String> families = BiomeFamilies.of(biome);
         if (families.isEmpty()) {
             return false;
@@ -159,12 +171,11 @@ public final class WorldgenIndex {
 
     public static Set<String> biomesOfTerritory(String territory) {
         ensure();
-        Set<String> out = new HashSet<>();
-        for (Entry e : biomesByTerritory.getOrDefault(
-                TerritorySettings.normalize(territory), List.of())) {
-            out.addAll(e.biomes());
-        }
-        return out;
+        return BIOMES.computeIfAbsent(TerritorySettings.normalize(territory), name -> {
+            Set<String> out = new HashSet<>();
+            for (Entry e : biomesByTerritory.getOrDefault(name, List.of())) out.addAll(e.biomes());
+            return Set.copyOf(out);
+        });
     }
 
     /**
@@ -173,13 +184,18 @@ public final class WorldgenIndex {
      */
     public static List<Entry> candidates(String territory, String biome) {
         ensure();
+        return PICKS.computeIfAbsent(new Lookup(TerritorySettings.normalize(territory),biome),
+                k -> select(k.territory,k.biome));
+    }
+
+    private static List<Entry> select(String territory, String biome) {
         List<Entry> territoryTemplates = byTerritory.getOrDefault(
                 TerritorySettings.normalize(territory), List.of());
         List<Entry> genericTemplates = byTerritory.getOrDefault("generic", List.of());
         LinkedHashSet<Entry> out = new LinkedHashSet<>(territoryTemplates);
         out.addAll(genericTemplates);
         out.removeIf(e -> !biomeMatches(e, biome));
-        return new ArrayList<>(out);
+        return List.copyOf(out);
     }
 
     public static boolean biomeMatches(Entry e, String biome) {
@@ -194,6 +210,8 @@ public final class WorldgenIndex {
             return true;
         }
         // 1.12 群系名在 1.21 不存在时按群系族回退；精确匹配永远优先。
+        ensure();
+        if (territoriesByBiome.containsKey(biome)) return false;
         for (String templateBiome : e.biomes()) {
             if (BiomeFamilies.overlap(templateBiome, biome) > 0) {
                 return true;
@@ -222,11 +240,11 @@ public final class WorldgenIndex {
                 "/data/awr/worldgen/structures.json")) {
             if (in == null) {
                 AwrMod.LOGGER.warn("[AWR-WORLDGEN] missing structures.json");
-                entries = List.of();
                 byTerritory = Map.of();
                 biomesByTerritory = Map.of();
                 territoriesByBiome = Map.of();
                 byId = Map.of();
+                entries = List.of();
                 return;
             }
             JsonArray arr = JsonParser.parseReader(
@@ -234,6 +252,7 @@ public final class WorldgenIndex {
             for (JsonElement el : arr) {
                 JsonObject o = el.getAsJsonObject();
                 if (o.has("worldGen") && !o.get("worldGen").getAsBoolean()) {
+                    if (Thornkeep.ID.equals(str(o,"id",""))) ids.put(Thornkeep.ID,parse(o));
                     continue;
                 }
                 Entry e = parse(o);
@@ -242,14 +261,11 @@ public final class WorldgenIndex {
                 String t = TerritorySettings.normalize(e.territory().isEmpty() ? "generic" : e.territory());
                 terr.computeIfAbsent(t, k -> new ArrayList<>()).add(e);
                 if (e.biomeWhiteList()) {
+                    if (!e.biomes().isEmpty()) terrBiomes.computeIfAbsent(t, k -> new ArrayList<>()).add(e);
                     for (String biome : e.biomes()) {
                         List<String> names = biomeTerr.computeIfAbsent(biome, k -> new ArrayList<>());
                         if (!names.contains(t)) {
                             names.add(t);
-                        }
-                        List<Entry> list = terrBiomes.computeIfAbsent(t, k -> new ArrayList<>());
-                        if (!list.contains(e)) {
-                            list.add(e);
                         }
                     }
                 }
@@ -257,11 +273,11 @@ public final class WorldgenIndex {
         } catch (Exception ex) {
             AwrMod.LOGGER.error("[AWR-WORLDGEN] failed to load structure index", ex);
         }
-        entries = List.copyOf(out);
         byTerritory = Map.copyOf(terr);
         biomesByTerritory = Map.copyOf(terrBiomes);
         territoriesByBiome = Map.copyOf(biomeTerr);
         byId = Map.copyOf(ids);
+        entries = List.copyOf(out);
         AwrMod.LOGGER.info("[AWR-WORLDGEN] loaded {} structures / {} territories / {} biomes",
                 out.size(), terr.size(), biomeTerr.size());
     }
@@ -272,7 +288,8 @@ public final class WorldgenIndex {
         List<String> biomes = new ArrayList<>();
         if (o.has("biomes")) {
             for (JsonElement b : o.getAsJsonArray("biomes")) {
-                biomes.add(b.getAsString());
+                String resolved = BiomeNames.resolve(b.getAsString());
+                if (resolved != null && !biomes.contains(resolved)) biomes.add(resolved);
             }
         }
         List<Integer> dims = new ArrayList<>();

@@ -27,6 +27,29 @@ public final class TemplateData {
     public final int sy;
     public final int sz;
     private final StructureTemplate.StructureBlockInfo[] grid;
+    // AWS records use local x + width * (z + depth * y), independent of world rotation.
+    private static final class Rules {
+        static final Map<String,int[]> ONCE=load();
+        static Map<String,int[]> load(){
+            var result=new java.util.HashMap<String,int[]>();
+            try(var reader=new java.io.InputStreamReader(java.util.Objects.requireNonNull(TemplateData.class
+                    .getResourceAsStream("/data/awr/worldgen/once.json")),java.nio.charset.StandardCharsets.UTF_8)){
+                for(var entry:com.google.gson.JsonParser.parseReader(reader).getAsJsonObject().entrySet()){
+                    var values=entry.getValue().getAsJsonArray();
+                    int[] slots=new int[values.size()];
+                    for(int i=0;i<slots.length;i++)slots[i]=values.get(i).getAsInt();
+                    result.put(entry.getKey(),slots);
+                }
+            }catch(java.io.IOException ex){throw new java.io.UncheckedIOException(ex);}
+            return result;
+        }
+    }
+    private int[] singleUse;
+    static void bind(StructureTemplate template,String name){of(template).singleUse=Rules.ONCE.get(name);}
+    boolean singleUse(BlockPos p){
+        return singleUse!=null && java.util.Arrays.binarySearch(singleUse,p.getX()+sx*(p.getZ()+sz*p.getY()))>=0;
+    }
+    final List<BlockPos> connections=new java.util.ArrayList<>();
 
     private TemplateData(StructureTemplate template) {
         this.template = template;
@@ -42,7 +65,19 @@ public final class TemplateData {
                 continue;
             }
             grid[index(p.getX(), p.getY(), p.getZ())] = info;
+            if (com.dsh.awr.building.Connections.joinable(info.state())) connections.add(p);
+            // The next wall segment can end in a solid post beside an existing fence.
+            if (!info.state().isAir()) {
+                if(p.getX()==0) connections.add(p.west());
+                if(p.getX()==sx-1) connections.add(p.east());
+                if(p.getZ()==0) connections.add(p.north());
+                if(p.getZ()==sz-1) connections.add(p.south());
+            }
         }
+    }
+
+    static void clearCache() {
+        CACHE.clear();
     }
 
     public static TemplateData of(StructureTemplate template) {

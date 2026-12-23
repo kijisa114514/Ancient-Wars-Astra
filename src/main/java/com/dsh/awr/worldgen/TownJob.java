@@ -23,7 +23,7 @@ import java.util.List;
  */
 public final class TownJob {
     private static final Direction[] HORIZONTALS = {
-            Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST
+            Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST
     };
     private static final int LEVEL_BUDGET = 3000;
 
@@ -257,7 +257,7 @@ public final class TownJob {
         long t0 = System.currentTimeMillis();
         BorderSmoother.apply(level, exterior, width, groundY,
                 p -> HeightTool.surfaceTop(level, p.getX(), p.getZ()),
-                p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), 2));
+                p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), StructureWriter.WRITE_FLAGS));
         AwrMod.LOGGER.info("[AWR-TOWNS] borders {} width={} took {}ms", town.name(), width,
                 System.currentTimeMillis() - t0);
     }
@@ -294,20 +294,20 @@ public final class TownJob {
             for (int y = top; y > Math.min(topSolid, cut); y--) {
                 BlockPos p = new BlockPos(x, y, z);
                 if (!level.getBlockState(p).isAir()) {
-                    level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                    level.setBlock(p, Blocks.AIR.defaultBlockState(), StructureWriter.WRITE_FLAGS);
                 }
             }
             if (topSolid > cut) {
-                level.setBlock(new BlockPos(x, cut, z), topState, 2);
+                level.setBlock(new BlockPos(x, cut, z), topState, StructureWriter.WRITE_FLAGS);
             }
         }
         if (topSolid <= desired) {
             for (int y = topSolid + 1; y < desired; y++) {
-                level.setBlock(new BlockPos(x, y, z), filler, 2);
+                level.setBlock(new BlockPos(x, y, z), filler, StructureWriter.WRITE_FLAGS);
             }
-            level.setBlock(new BlockPos(x, desired, z), topState, 2);
+            level.setBlock(new BlockPos(x, desired, z), topState, StructureWriter.WRITE_FLAGS);
         }
-        level.setBlock(new BlockPos(x, desired - 5, z), Blocks.COBBLESTONE.defaultBlockState(), 2);
+        level.setBlock(new BlockPos(x, desired - 5, z), Blocks.COBBLESTONE.defaultBlockState(), StructureWriter.WRITE_FLAGS);
     }
 
     private void buildWalls() {
@@ -418,13 +418,16 @@ public final class TownJob {
             AwrMod.LOGGER.warn("[AWR-TOWNS] missing wall template {}", id);
             return;
         }
+        TemplateData.bind(template,placement.id());
         TownParts.Part part = TownParts.get(placement.id());
         Vec3i offset = part != null ? part.offset() : Vec3i.ZERO;
         BlockPos buildKey = placement.pos().relative(placement.face().getCounterClockWise(),
                 15 - offset.getX());
         StructureBB bb = new StructureBB(buildKey, placement.face(), template.getSize(), offset);
-        StructureWriter.place(level, template, bb, Rot.turnsForFace(placement.face()), false,
-                p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), 2));
+        int written = StructureWriter.place(level, template, bb, Rot.turnsForFace(placement.face()), false,
+                p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), StructureWriter.WRITE_FLAGS));
+        if (written <= 0) return;
+        VehicleSlots.place(level, placement.id(), bb, Rot.turnsForFace(placement.face()));
         wallsPlaced++;
     }
 
@@ -485,8 +488,8 @@ public final class TownJob {
 
     private void genRoad(int x, int z) {
         BlockState road = roadStates.get(rng.nextInt(roadStates.size()));
-        level.setBlock(new BlockPos(x, groundY, z), road, 3);
-        level.setBlock(new BlockPos(x, groundY - 1, z), Blocks.COBBLESTONE.defaultBlockState(), 3);
+        level.setBlock(new BlockPos(x, groundY, z), road, StructureWriter.WRITE_FLAGS);
+        level.setBlock(new BlockPos(x, groundY - 1, z), Blocks.COBBLESTONE.defaultBlockState(), StructureWriter.WRITE_FLAGS);
     }
 
     /** @return true 表示所有建筑阶段都跑完了 */
@@ -633,6 +636,7 @@ public final class TownJob {
         if (template == null) {
             return false;
         }
+        TemplateData.bind(template,id);
         TownParts.Part part = TownParts.get(id);
         Vec3i offset = part != null ? part.offset() : Vec3i.ZERO;
         Vec3i size = template.getSize();
@@ -690,8 +694,9 @@ public final class TownJob {
 
         int placedNow = StructureWriter.place(level, template, bb,
                 Rot.turnsForFace(face), false,
-                p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), 2));
+                p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), StructureWriter.WRITE_FLAGS));
         if (placedNow > 0) {
+            VehicleSlots.place(level, id, bb, Rot.turnsForFace(face));
             placed++;
             return true;
         }
@@ -793,7 +798,7 @@ public final class TownJob {
     private void placeLamp(LampPlacement lamp) {
         StructureWriter.place(level, lamp.template(), lamp.bb(),
                 Rot.turnsForFace(Direction.SOUTH), false,
-                p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), 2));
+                p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), StructureWriter.WRITE_FLAGS));
     }
 
     private void placeTownHall() {
@@ -820,7 +825,7 @@ public final class TownJob {
         if (spot == null) {
             spot = new BlockPos(cx, groundY + 1, cz);
         }
-        level.setBlock(spot, AwrMod.TOWN_HALL.get().defaultBlockState(), 3);
+        level.setBlock(spot, AwrMod.TOWN_HALL.get().defaultBlockState(), StructureWriter.WRITE_FLAGS);
         if (level.getBlockEntity(spot) instanceof TownHallBlockEntity hall) {
             hall.configure(town.name(), town.faction(), town.townBlockSize(),
                     Math.max(walls.getXSize(), walls.getZSize()) / 2, wallsPlaced,

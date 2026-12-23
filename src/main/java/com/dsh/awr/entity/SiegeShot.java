@@ -67,7 +67,7 @@ public class SiegeShot extends SiegeProjectile {
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
-        impact(result.getEntity().position());
+        impact(TankHull.body(result.getEntity()).position());
     }
 
     private void impact(Vec3 center) {

@@ -16,12 +16,12 @@ import java.util.*;
 public final class Recruitment {
     private Recruitment(){}
     public static final List<Item> FOOD=List.of(Items.APPLE,Items.BREAD,Items.COOKED_BEEF,Items.COOKED_CHICKEN,Items.COOKED_PORKCHOP,Items.COOKED_MUTTON);
-    public static final List<String> ROLES=List.of("工人","战斗兵","信使");
+    public static final List<String> ROLES=List.of("工人","战斗兵","信使","工程技师");
     public static int gold(int role){return role==0?AwrConfig.WORKER_HIRE_GOLD.get():4;}
     public static ItemStack equipment(Inventory inv,int role){
         for(int i=-2;i<inv.getContainerSize();i++){
             var s=i==-2?inv.getSelected():inv.getItem(i==-1?40:i);
-            if(role==0?s.is(Items.IRON_PICKAXE):role==1?s.is(Items.IRON_SWORD):Backpack.available(s))return s;
+            if(role==0||role==3?s.is(Items.IRON_PICKAXE):role==1?s.is(Items.IRON_SWORD):Backpack.available(s))return s;
         }
         return ItemStack.EMPTY;
     }
@@ -38,7 +38,7 @@ public final class Recruitment {
     }
     public static UUID hire(KingdomCoreBlockEntity core,ServerPlayer p,int role,WarehouseControlBlockEntity depot){
         var level=p.serverLevel();
-        if(role<0||role>2||p.isSpectator()||!core.isOwner(p)||core.getLevel()!=level)return fail(p,"只有领主可以招募");
+        if(role<0||role>=ROLES.size()||p.isSpectator()||!core.isOwner(p)||core.getLevel()!=level)return fail(p,"只有领主可以招募");
         var home=core.getBlockPos();
         if(role==2){
             var claim=TerritoryManager.get(level).claimAt(home);
@@ -58,21 +58,21 @@ public final class Recruitment {
         var missing=new ArrayList<String>();
         int amount=gold(role);
         if(inv.countItem(Items.GOLD_INGOT)<amount)missing.add("金锭×"+(amount-inv.countItem(Items.GOLD_INGOT)));
-        if(gear.isEmpty())missing.add(role==0?"铁镐":role==1?"铁剑":"空背包");
+        if(gear.isEmpty())missing.add(role==0||role==3?"铁镐":role==1?"铁剑":"空背包");
         for(var food:FOOD)if(inv.countItem(food)==0)missing.add(new ItemStack(food).getHoverName().getString());
         if(!missing.isEmpty())return fail(p,"缺少 "+String.join("、",missing));
         BlockPos base=role==2?depot.getBlockPos():home;
         var spot=AwrWorkerEntity.findStandSpot(level,base);
         Mob mob=switch(role){
             case 0->AwrEntities.WORKER.get().create(level);
-            case 1->AwrMod.FACTION_UNIT.get().create(level);
+            case 1,3->AwrMod.FACTION_UNIT.get().create(level);
             default->AwrEntities.COURIER.get().create(level);
         };
         if(mob==null)return fail(p,"招募失败");
         mob.moveTo(spot.getX()+.5,spot.getY(),spot.getZ()+.5,level.random.nextFloat()*360,0);
         mob.setPersistenceRequired();
         if(mob instanceof AwrWorkerEntity worker)worker.bind(p.getUUID(),home);
-        if(mob instanceof FactionUnit unit)unit.recruit(p.getUUID(),home);
+        if(mob instanceof FactionUnit unit){unit.recruit(p.getUUID(),home);if(role==3)unit.makeEngineer();}
         if(mob instanceof AwrCourierEntity c){
             c.bind(base);c.equipPack(gear.copyWithCount(1));
         }else{

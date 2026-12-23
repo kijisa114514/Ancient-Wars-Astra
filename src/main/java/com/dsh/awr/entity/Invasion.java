@@ -205,6 +205,7 @@ public final class Invasion {
         v.setYBodyRot(v.getYRot());v.setYHeadRot(v.getYRot());tag(v);
         if(!l.addFreshEntity(v)){ids.remove(v.getUUID());return null;}
         var driver=soldier(l,p,false,false);
+        if(driver!=null)driver.setRole("engineer");
         if(driver==null||!driver.startRiding(v,true)){v.discard();ids.remove(v.getUUID());return null;}
         return v;
     }

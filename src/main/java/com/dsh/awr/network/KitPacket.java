@@ -21,8 +21,10 @@ public record KitPacket(BlockPos pos,int op,UUID id,UUID npc,String name,boolean
     }
     public static void send(KingdomCoreBlockEntity core,ServerPlayer p,String msg){
         var state=core.outfits.save(p.registryAccess(),true);
+        state.put("Supply",core.supply.snapshot(core));
         state.put("Legion",core.legion.snapshot(core,p.serverLevel()));
         if(p.containerMenu instanceof KingdomCoreMenu menu){
+            if(menu.lastSentKits==null)ColonySupply.syncInventory(p);
             if(msg.isEmpty()&&state.equals(menu.lastSentKits))return;
             menu.lastSentKits=state;
         }
@@ -37,6 +39,7 @@ public record KitPacket(BlockPos pos,int op,UUID id,UUID npc,String name,boolean
         r.playToClient(Snapshot.TYPE,StreamCodec.of((b,m)->{b.writeBlockPos(m.pos);b.writeNbt(m.data);b.writeUtf(m.msg);},
             b->new Snapshot(b.readBlockPos(),b.readNbt(),b.readUtf())),(m,c)->c.enqueueWork(()->{
                 if(c.player().containerMenu instanceof KingdomCoreMenu menu&&menu.corePos().equals(m.pos)){
+                    menu.supply.load(m.data.getCompound("Supply"));
                     menu.legion.load(m.data.getCompound("Legion"));
                     menu.outfits.load(m.data,c.player().registryAccess());
                     if(!m.msg.isEmpty()){menu.kitMessage=m.msg;menu.kitUntil=c.player().level().getGameTime()+58;}
@@ -49,6 +52,7 @@ public record KitPacket(BlockPos pos,int op,UUID id,UUID npc,String name,boolean
         send(core,p,apply(core,p));
     }
     private String apply(KingdomCoreBlockEntity core,ServerPlayer p){
+        if(op>=ColonySupply.DEPOT)return core.supply.change(core,p,op,id.getLeastSignificantBits(),slots.length==1?slots[0]:-1);
         if(op>=Legion.CREATE)return core.legion.change(core,p.serverLevel(),op,id,npc,name);
         var o=core.outfits;var old=o.kits.get(id);String msg;
         if(op==1){

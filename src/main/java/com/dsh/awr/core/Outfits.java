@@ -133,7 +133,7 @@ public final class Outfits {
         for(var entry:order){
             UUID id=entry.id();var k=kits.get(links.get(id));if(k==null||l.getGameTime()<next.getOrDefault(id,0L))continue;
             if(!(l.getEntity(entry.id()) instanceof Mob mob)||!belongs(mob,core)||!claim.contains(mob.blockPosition()))continue;
-            if(mob.isPassenger()&&!(mob instanceof FactionUnit rider&&Cavalry.bound(rider))||mob.getTarget()!=null||mob instanceof AwrWorkerEntity w&&w.dispatched()||mob instanceof AwrCourierEntity c&&c.delivering()||Trip.busy(mob))continue;
+            if(mob instanceof FactionUnit tech&&tech.isVehicleController()||mob.isPassenger()&&!(mob instanceof FactionUnit rider&&Cavalry.bound(rider))||mob.getTarget()!=null||mob instanceof AwrCourierEntity c&&c.delivering()||Trip.busy(mob))continue;
             if(--budget<0)break;
             next.put(id,l.getGameTime()+100);
             depots.sort(Comparator.comparingDouble(d->d.getBlockPos().distSqr(mob.blockPosition())+(d.getBlockPos().equals(avoid.get(id))?1e8:0)));

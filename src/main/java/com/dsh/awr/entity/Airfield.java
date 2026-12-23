@@ -23,7 +23,19 @@ public final class Airfield {
     private static final int[] cost={4,4,24};
     private static final TicketType<BlockPos> DUTY=TicketType.create("awr_airfield",BlockPos::compareTo,80);
     private UUID owner;
-    private int active=-1,phase,wait;
+    private final int[] phase=new int[3],wait=new int[3];
+    private int firstActive(){
+        for(int i=0;i<3;i++)if(phase[i]!=0)return i;
+        return -1;
+    }
+    private boolean runwayBusy(){
+        for(int i=0;i<3;i++){
+            if(phase[i]==0)continue;
+            var e=plane(i);
+            if(phase[i]!=2||e==null||!e.runwayClear())return true;
+        }
+        return false;
+    }
     private String status="待命";
     public Airfield(AwrWorksiteBlockEntity s){site=s;}
     private ServerLevel level(){return (ServerLevel)site.getLevel();}
@@ -33,25 +45,42 @@ public final class Airfield {
     public BlockPos bay(int i){return at(-7,(i-1)*16);}
     public BlockPos strip(){return at(12,0);}
     private BlockPos post(int i){return at(2,(i-1)*3);}
+    // The hangar rear is a continuous 49-block wall. Route around the nearer
+    // end, then follow the open apron, using the building's rotated axes.
+    private BlockPos approach(FactionUnit f,int i){
+        var delta=f.blockPosition().subtract(pos());
+        var side=front().getClockWise();
+        int x=delta.getX()*side.getStepX()+delta.getZ()*side.getStepZ();
+        int z=-delta.getX()*front().getStepX()-delta.getZ()*front().getStepZ();
+        int end=z<0?-26:26;
+        if(x<=-15&&Math.abs(z)<25)return at(-16,end);
+        if(x<1&&Math.abs(z)>=25)return at(2,end);
+        return post(i);
+    }
     private void change(){site.setChanged();}
     private void ticket(BlockPos p){level().getChunkSource().addRegionTicket(DUTY,new ChunkPos(p),3,pos());}
     private Kestrel plane(int i){return craft[i]!=null&&level().getEntity(craft[i]) instanceof Kestrel e&&e.isAlive()?e:null;}
-    private FactionUnit pilot(int i){return crew[i]!=null&&level().getEntity(crew[i]) instanceof FactionUnit f&&f.isAlive()?f:null;}
+    private FactionUnit pilot(int i){return crew[i]!=null&&level().getEntity(crew[i]) instanceof FactionUnit f&&f.isAlive()&&f.engineer()&&f.getPersistentData().contains("AirPost")&&f.getPersistentData().getLong("AirPost")==pos().asLong()?f:null;}
     boolean hasCraft(UUID id){return java.util.Arrays.asList(craft).contains(id);}
     private int slot(UUID id){for(int i=0;i<3;i++)if(id.equals(crew[i]))return i;return -1;}
     public static boolean onDuty(FactionUnit f){
         var t=f.getPersistentData();
         if(!t.contains("AirPost"))return false;
-        if(f.getVehicle() instanceof Kestrel)return true;
+        if(f.getVehicle() instanceof Kestrel&&f.engineer())return true;
         var p=BlockPos.of(t.getLong("AirPost"));
         if(!(f.level() instanceof ServerLevel l)||!l.hasChunkAt(p))return false;
         if(!(l.getBlockEntity(p) instanceof AwrWorksiteBlockEntity site)||site.airfield.slot(f.getUUID())<0){
             t.remove("AirPost");return false;
         }
         var a=site.airfield;int i=a.slot(f.getUUID());
+        // Upgrade only a saved, two-way pilot assignment from pre-engineer worlds.
+        if(!f.engineer()){
+            if(!"soldier".equals(f.getRole())||!Objects.equals(f.lord(),a.owner)||Cavalry.bound(f)){t.remove("AirPost");a.release(i);a.change();return false;}
+            f.makeEngineer();
+        }
         if(f.isPassenger())return true;
         if(f.getTarget()!=null)f.setTarget(null);
-        var dest=Vec3.atBottomCenterOf(a.active==i&&a.phase==1?a.strip():a.post(i));
+        var dest=Vec3.atBottomCenterOf(a.phase[i]==1?a.strip():a.approach(f,i));
         if(f.distanceToSqr(dest)<1.6)f.getNavigation().stop();
         else if(f.tickCount%10==0||f.getNavigation().isDone()&&f.tickCount%4==0)
             f.getNavigation().moveTo(dest.x,dest.y,dest.z,1.12);
@@ -59,15 +88,41 @@ public final class Airfield {
     }
     private int stock(int k){
         int total=0;
-        for(int n=k;n<6;n+=3)if(site.getItem(n).is(supplies[k]))total+=site.getItem(n).getCount();
+        for(int n=0;n<AwrWorksiteBlockEntity.SLOTS;n++){
+            var stack=site.getItem(n);
+            if(stack.is(supplies[k]))total+=stack.getCount();
+        }
         return total;
     }
+    // Legacy and transferred stacks may occupy any storage slot. Never replace a different item.
     private void adjust(int k,int delta){
-        int count=stock(k)+delta;
-        for(int n=k;n<6;n+=3){
-            site.setItem(n,count>0?new ItemStack(supplies[k],Math.min(64,count)):ItemStack.EMPTY);
-            count-=64;
+        int left=Math.abs(delta);
+        for(int n=0;n<AwrWorksiteBlockEntity.SLOTS&&left>0;n++){
+            var stack=site.getItem(n);
+            if(!stack.is(supplies[k]))continue;
+            if(delta<0)left-=site.removeItem(n,left).getCount();
+            else if(stack.getComponents().equals(supplies[k].components())){
+                int add=Math.min(left,stack.getMaxStackSize()-stack.getCount());
+                if(add>0){site.setItem(n,stack.copyWithCount(stack.getCount()+add));left-=add;}
+            }
         }
+        if(delta>0&&left>0)for(int n=0;n<AwrWorksiteBlockEntity.SLOTS;n++)if(site.getItem(n).isEmpty()){
+            site.setItem(n,new ItemStack(supplies[k],left));return;
+        }
+    }
+    private boolean roomForLoad(){
+        int slots=0;
+        for(int i=0;i<AwrWorksiteBlockEntity.SLOTS;i++)if(site.getItem(i).isEmpty())slots++;
+        for(int k=0;k<3;k++){
+            int required=cost[k];
+            for(int n=0;n<AwrWorksiteBlockEntity.SLOTS;n++){
+                var s=site.getItem(n);
+                if(s.is(supplies[k])&&s.getComponents().equals(supplies[k].components()))
+                    required-=s.getMaxStackSize()-s.getCount();
+            }
+            if(required>0)slots--;
+        }
+        return slots>=0;
     }
     private boolean stocked(){for(int k=0;k<3;k++)if(stock(k)<cost[k])return false;return true;}
     private boolean take(ServerPlayer p,Item item,int count){
@@ -99,7 +154,7 @@ public final class Airfield {
     }
     public int freeBays(){
         int mask=0;
-        for(int i=0;i<3;i++)if(craft[i]==null&&active!=i)mask|=1<<i;
+        for(int i=0;i<3;i++)if(craft[i]==null&&phase[i]==0)mask|=1<<i;
         return mask;
     }
     public boolean acceptDelivery(ServerPlayer p,AwrWorksiteBlockEntity origin,Kestrel e,int i){
@@ -127,12 +182,14 @@ public final class Airfield {
         var l=level();var claim=TerritoryManager.get(l).claimContaining(pos()).orElseThrow();
         var order=p.getMainHandItem().is(AwrMod.AIR_ORDER.get())?GarrisonOrder.data(p.getMainHandItem()):new CompoundTag();
         if(op==1){
+            if(!roomForLoad())return "机场库存空间不足";
             for(int k=0;k<3;k++)if(stock(k)+cost[k]>128||!p.isCreative()&&p.getInventory().countItem(supplies[k])<cost[k])return "库存已满或背包缺少一份物资";
             for(int k=0;k<3;k++){take(p,supplies[k],cost[k]);adjust(k,cost[k]);}
             return "已存入一架次物资";
         }
         if(op==2){
-            for(int k=0;k<6;k++)p.getInventory().placeItemBackInInventory(site.removeItem(k,64));
+            for(int k=0;k<AwrWorksiteBlockEntity.SLOTS;k++)for(Item supply:supplies)
+                if(site.getItem(k).is(supply)){p.getInventory().placeItemBackInInventory(site.removeItem(k,64));break;}
             return "已取回未使用物资";
         }
         if(op==3||op==4){
@@ -142,7 +199,7 @@ public final class Airfield {
             }
             return "请检查空闲工人、手持镐和岗位上限";
         }
-        if(i==active){
+        if(phase[i]!=0){
             if(op==7&&remaining[i]>1){remaining[i]=1;return "已取消后续架次，当前飞机继续任务";}
             return "任务执行中";
         }
@@ -160,14 +217,13 @@ public final class Airfield {
             craft[i]=e.getUUID();work[i]=0;return "已入库";
         }
         if(op==6){
-            if(crew[i]!=null){release(i);return "驾驶员已离岗";}
-            var f=l.getEntitiesOfClass(FactionUnit.class,new AABB(pos()).inflate(40),u->owner.equals(u.lord())&&claim.corePos().equals(u.getHome())
-                &&u.isAlive()&&!u.isPassenger()&&!(u instanceof com.dsh.awr.guard.Guard)&&!u.getRole().equals("druid")&&!Cavalry.bound(u)&&u.trip==null
-                &&!u.getPersistentData().contains("AirPost")&&u.getTarget()==null&&(!order.hasUUID("Pilot")||u.getUUID().equals(order.getUUID("Pilot"))))
-                .stream().min(Comparator.comparingDouble(u->u.distanceToSqr(Vec3.atCenterOf(pos())))).orElse(null);
-            if(f==null)return "40 格内没有符合条件的本领地空闲战斗兵";
+            if(crew[i]!=null){release(i);change();return "驾驶员已离岗";}
+            var f=Deployment.available(l,claim).stream()
+                .filter(u->u.getTarget()==null&&(!order.hasUUID("Pilot")||u.getUUID().equals(order.getUUID("Pilot"))))
+                .min(Comparator.comparingDouble(u->u.distanceToSqr(Vec3.atCenterOf(pos())))).orElse(null);
+            if(f==null)return order.hasUUID("Pilot")?"指定的工程技师不在领地或已被占用":"本领地暂无空闲工程技师";
             crew[i]=f.getUUID();f.getPersistentData().putLong("AirPost",pos().asLong());f.getNavigation().stop();
-            return "驾驶员前往待命区";
+            change();return "工程技师前往待命区";
         }
         if(op==7){
             if(goal[i]!=null){goal[i]=null;remaining[i]=0;return "已取消排队";}
@@ -180,7 +236,7 @@ public final class Airfield {
         if(op==8&&plane(i)!=null){
             var e=plane(i);
             if(!l.getEntitiesOfClass(Kestrel.class,new AABB(at(12,22)).inflate(7)).isEmpty()||e.blocked(l,at(12,22),front().toYRot()))return "出库位置受阻";
-            if(active>=0)return "跑道使用中";
+            if(runwayBusy())return "跑道使用中";
             e.park(at(12,22),front().toYRot());e.arm(false);e.station=null;craft[i]=null;goal[i]=null;remaining[i]=0;work[i]=0;return "已移出机库，重新入库须整备";
         }
         return "";
@@ -198,7 +254,7 @@ public final class Airfield {
     public void available(ServerPlayer p,BlockPos target,List<Flight> out){
         if(!p.getUUID().equals(owner)||p.serverLevel()!=level()||target!=null&&!valid(p,target))return;
         for(int i=0;i<3;i++){
-            if(active==i||goal[i]!=null)continue;
+            if(phase[i]!=0||goal[i]!=null)continue;
             var e=plane(i);var f=pilot(i);
             if(e==null||e.flying()||!e.owned(owner)||f==null||f.isPassenger()||!owner.equals(f.lord()))continue;
             out.add(new Flight(this,i,work[i]>=600&&e.loaded(),target==null?0:strip().distSqr(target)));
@@ -214,7 +270,7 @@ public final class Airfield {
     private void service(ServerLevel l){
         int i=3,priority=-1;
         for(int k=0;k<3;k++){
-            if(k==active||work[k]>=600||craft[k]==null||plane(k)==null)continue;
+            if(phase[k]!=0||work[k]>=600||craft[k]==null||plane(k)==null)continue;
             int rank=work[k]>0?3:goal[k]!=null?2:crew[k]!=null?1:0;
             if(rank>priority){priority=rank;i=k;}
         }
@@ -235,67 +291,72 @@ public final class Airfield {
         }
         if(repeat)remaining[i]--;
         else{goal[i]=null;remaining[i]=0;}
-        active=-1;phase=wait=0;status=repeat?"已回库，等待再整备":reason;change();
+        phase[i]=wait[i]=0;status=repeat?"已回库，等待再整备":reason;change();
     }
     public void tick(ServerLevel l){
         if(owner==null)return;
         long now=l.getGameTime();
         if(now%20==0){
-            if(active<0&&Arrays.stream(goal).anyMatch(Objects::nonNull)&&l.getServer().getPlayerList().getPlayer(owner)!=null)ticket(pos());
+            for(int i=0;i<3;i++)if(phase[i]==0&&crew[i]!=null&&l.getEntity(crew[i]) instanceof FactionUnit f&&!f.isAlive()){release(i);change();}
+            if(Arrays.stream(goal).anyMatch(Objects::nonNull)&&l.getServer().getPlayerList().getPlayer(owner)!=null)ticket(pos());
             for(int i=0;i<3;i++)if(craft[i]!=null){
                 l.getChunkAt(bay(i));
-                if(i!=active&&plane(i)==null){if(++missing[i]>10){craft[i]=null;goal[i]=null;remaining[i]=0;work[i]=0;change();}}
+                if(phase[i]==0&&plane(i)==null){if(++missing[i]>10){craft[i]=null;goal[i]=null;remaining[i]=0;work[i]=0;change();}}
                 else missing[i]=0;
             }
         }
         service(l);
-        if(active<0){
+        for(int i=0;i<3;i++)if(phase[i]!=0)advance(l,i);
+        if(!runwayBusy()){
             if(now%10!=0)return;
             for(int i=0;i<3;i++){
-                if(goal[i]==null||work[i]!=600||plane(i)==null)continue;
+                if(phase[i]!=0||goal[i]==null||work[i]!=600||plane(i)==null)continue;
                 var f=pilot(i);var e=plane(i);var p=l.getServer().getPlayerList().getPlayer(owner);
                 if(f==null||f.isPassenger()||f.distanceToSqr(Vec3.atBottomCenterOf(post(i)))>4){status="等待驾驶员到岗";continue;}
                 if(p==null||p.level()!=l||!valid(p,goal[i])){status="等待领主或目标无效";continue;}
                 if(e.blocked(l,strip(),front().toYRot())||!l.getEntitiesOfClass(Kestrel.class,new AABB(Vec3.atCenterOf(at(5,-38)),Vec3.atCenterOf(at(19,38))).inflate(1,4,1)).isEmpty()){status="跑道占用";continue;}
-                active=i;phase=1;wait=0;status="驾驶员前往跑道";e.park(strip(),front().toYRot());ticket(pos());change();break;
+                phase[i]=1;wait[i]=0;status="驾驶员前往跑道";e.park(strip(),front().toYRot());ticket(pos());change();break;
             }
             return;
         }
-        if(now%20==0)ticket(pos());
+    }
+    private void advance(ServerLevel l,int active){
         var e=plane(active);var f=pilot(active);
-        if(e==null){if(++wait>2400){craft[active]=null;finish(active,"飞机失联");}return;}
-        if(phase==1){
-            if(f==null||f.isPassenger()||++wait>500){finish(active,"驾驶员未能到达跑道");return;}
+        if(e==null){if(++wait[active]>2400){craft[active]=null;finish(active,"飞机失联");}return;}
+        if(phase[active]==1){
+            if(f==null||f.isPassenger()||++wait[active]>500){finish(active,"驾驶员未能到达跑道");return;}
             if(f.distanceToSqr(e)<=6.25){
                 var caller=l.getServer().getPlayerList().getPlayer(owner);
                 var aim=caller!=null&&caller.level()==l?scattered(caller,active):null;
                 if(aim==null){finish(active,"目标失效，任务中止");return;}
                 var error=e.launch(l,f,aim);
                 if(!error.isEmpty()){finish(active,error);return;}
-                phase=2;wait=0;change();
+                phase[active]=2;wait[active]=0;change();
             }
-        }else if(phase==2){
+        }else if(phase[active]==2){
             if(e.flying()){status=e.stage();return;}
-            phase=3;wait=0;status="驾驶员下机";change();
-        }else if(++wait>=20&&!e.isVehicle()){
+            phase[active]=3;wait[active]=0;status="驾驶员下机";change();
+        }else if(++wait[active]>=20&&!e.isVehicle()){
             if(e.blocked(l,bay(active),front().getClockWise().toYRot())){status="回库位置受阻";return;}
             finish(active,e.spent?"已回库":"航线受阻，已回库");
         }
     }
     public CompoundTag view(){
-        var n=new CompoundTag();n.putString("Status",status);n.putInt("Workers",site.workerCount(level()));n.putInt("Active",active);
+        var n=new CompoundTag();n.putString("Status",status);n.putInt("Workers",site.workerCount(level()));n.putInt("Active",firstActive());
         for(int i=0;i<3;i++){
-            n.putInt("S"+i,stock(i));n.putInt("W"+i,work[i]);n.putBoolean("A"+i,craft[i]!=null);
+            n.putInt("Cost"+i,cost[i]);n.putBoolean("Busy"+i,phase[i]!=0);n.putInt("S"+i,stock(i));n.putInt("W"+i,work[i]);n.putBoolean("A"+i,craft[i]!=null);
             n.putString("P"+i,crew[i]==null?"":crew[i].toString().substring(0,5));
             n.putString("G"+i,goal[i]==null?"":goal[i].below().toShortString());
             n.putInt("N"+i,remaining[i]);
         }
+        n.putInt("Loads",Math.min(stock(0)/cost[0],Math.min(stock(1)/cost[1],stock(2)/cost[2])));
         return n;
     }
     public void save(CompoundTag out){
         if(owner==null)return;
-        var n=new CompoundTag();n.putUUID("Owner",owner);n.putInt("Active",active);n.putInt("Phase",phase);
+        var n=new CompoundTag();n.putUUID("Owner",owner);n.putInt("Active",firstActive());
         for(int i=0;i<3;i++){
+            n.putInt("Phase"+i,phase[i]);
             if(craft[i]!=null)n.putUUID("A"+i,craft[i]);
             if(crew[i]!=null)n.putUUID("P"+i,crew[i]);
             if(goal[i]!=null){n.putLong("G"+i,goal[i].asLong());n.putInt("N"+i,remaining[i]);}
@@ -305,8 +366,9 @@ public final class Airfield {
     }
     public void load(CompoundTag out){
         if(!out.contains("Airfield"))return;
-        var n=out.getCompound("Airfield");owner=n.getUUID("Owner");active=n.getInt("Active");phase=n.getInt("Phase");
+        var n=out.getCompound("Airfield");owner=n.getUUID("Owner");
         for(int i=0;i<3;i++){
+            phase[i]=n.contains("Phase"+i)?n.getInt("Phase"+i):n.getInt("Active")==i?n.getInt("Phase"):0;
             craft[i]=n.hasUUID("A"+i)?n.getUUID("A"+i):null;
             crew[i]=n.hasUUID("P"+i)?n.getUUID("P"+i):null;
             goal[i]=n.contains("G"+i)?BlockPos.of(n.getLong("G"+i)):null;

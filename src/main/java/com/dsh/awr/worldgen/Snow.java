@@ -53,7 +53,7 @@ public final class Snow {
                 if (!snow.canSurvive(level, above)) {
                     continue;
                 }
-                level.setBlock(above, snow, 2);
+                level.setBlock(above, snow, StructureWriter.WRITE_FLAGS);
                 placed++;
             }
         }

@@ -116,8 +116,7 @@ public final class Guard extends FactionUnit {
         }
         getNavigation().stop();
         if(delay==0){
-            setShielding(false);swing(InteractionHand.MAIN_HAND);
-            doHurtTarget(t);delay=20;
+            windUp(t,reach);delay=20;
         }
     }
     private boolean lane(Vec3 at,LivingEntity t){

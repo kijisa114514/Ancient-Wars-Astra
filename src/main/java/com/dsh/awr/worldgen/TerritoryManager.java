@@ -76,7 +76,6 @@ public final class TerritoryManager {
         WorldgenData.TerritoryState territory = data.ensureTerritory(territoryId, name);
 
         double maxDistSq = TerritorySettings.maxCenterDistanceSq(name);
-        Set<String> biomes = WorldgenIndex.biomesOfTerritory(name);
         Map<Long, BlockPos> included = new LinkedHashMap<>();
         Set<Long> visited = new LinkedHashSet<>();
         Set<Long> queued = new LinkedHashSet<>();
@@ -86,14 +85,16 @@ public final class TerritoryManager {
         pending.add(new long[]{chunk, x, z});
         queued.add(chunk);
 
+        long sumX=x, sumZ=z;
         int guard = 4096;
         while (!pending.isEmpty() && guard-- > 0) {
-            BlockPos center = center(included);
+            BlockPos center = new BlockPos((int)(sumX/included.size()),1,(int)(sumZ/included.size()));
             int best = -1;
             double bestDist = Double.MAX_VALUE;
             for (int i = 0; i < pending.size(); i++) {
                 long[] q = pending.get(i);
-                double dist = center.distSqr(new BlockPos((int) q[1], 1, (int) q[2]));
+                double dx=q[1]-center.getX(), dz=q[2]-center.getZ();
+                double dist=dx*dx+dz*dz;
                 if (dist < bestDist) {
                     bestDist = dist;
                     best = i;
@@ -107,7 +108,7 @@ public final class TerritoryManager {
             if (bestDist >= maxDistSq) {
                 continue;
             }
-            included.put(qChunk, new BlockPos((int) q[1], 1, (int) q[2]));
+            if(included.put(qChunk, new BlockPos((int) q[1], 1, (int) q[2]))==null){sumX+=q[1];sumZ+=q[2];}
             int qx = ChunkPos.getX(qChunk);
             int qz = ChunkPos.getZ(qChunk);
             for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
@@ -120,8 +121,18 @@ public final class TerritoryManager {
                 }
                 int bx = nx * 16 + 8;
                 int bz = nz * 16 + 8;
-                String nb = biomeAt(level, bx, bz);
+                // Expansion samples hundreds of neighbours. Avoid running density generation
+                // for every remote column. The actual building site still uses its surface biome.
+                var source=level.getChunkSource();
+                var neighborChunk=source.getChunkNow(nx,nz);
+                int sampleY = neighborChunk==null ? level.getSeaLevel()+16 :
+                        neighborChunk.getHeight(Heightmap.Types.WORLD_SURFACE,8,8)+1;
+                String nb=source.getGenerator().getBiomeSource().getNoiseBiome(bx>>2,
+                        sampleY>>2,bz>>2,source.randomState().sampler())
+                        .unwrapKey().map(k->k.location().toString()).orElse("");
+
                 if (!WorldgenIndex.biomeFitsTerritory(name, nb)) {
+                    visited.add(nc);
                     continue;
                 }
                 double nd = center.distSqr(new BlockPos(bx, 1, bz));
@@ -166,16 +177,6 @@ public final class TerritoryManager {
         return null;
     }
 
-    private static BlockPos center(Map<Long, BlockPos> chunks) {
-        double sx = 0;
-        double sz = 0;
-        for (BlockPos p : chunks.values()) {
-            sx += (double) p.getX() / chunks.size();
-            sz += (double) p.getZ() / chunks.size();
-        }
-        return new BlockPos((int) sx, 1, (int) sz);
-    }
-
     private static String pickWeighted(ServerLevel level, List<String> names) {
         float total = 0;
         for (String n : names) {
@@ -206,7 +207,9 @@ public final class TerritoryManager {
             ChunkGenerator generator = level.getChunkSource().getGenerator();
             BiomeSource source = generator.getBiomeSource();
             Climate.Sampler sampler = level.getChunkSource().randomState().sampler();
-            int surface = generator.getBaseHeight(blockX, blockZ,
+            var loaded = level.getChunkSource().getChunkNow(blockX>>4,blockZ>>4);
+            int surface = loaded!=null ? loaded.getHeight(Heightmap.Types.WORLD_SURFACE,blockX&15,blockZ&15)+1
+                    : generator.getBaseHeight(blockX, blockZ,
                     Heightmap.Types.WORLD_SURFACE_WG, level,
                     level.getChunkSource().randomState());
             int sampleY = Math.max(level.getMinBuildHeight() + 1,

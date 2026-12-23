@@ -24,6 +24,10 @@ public class UnitStationBlockEntity extends BlockEntity {
     private int playerRange = 16;
     private int spawnDelay = 20;
     private boolean active = false;
+    private boolean once,spent;
+    public boolean once(){return once;}
+    public boolean spent(){return spent;}
+    public void consume(){spent=true;setChanged();}
     private int quietTicks;
     private int garrisonCooldown;
     private final List<UUID> unitIds = new ArrayList<>();
@@ -35,6 +39,8 @@ public class UnitStationBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        tag.putBoolean("once",once);
+        tag.putBoolean("spent",spent);
         tag.putString("faction", faction);
         tag.putString("role", role);
         tag.putString("legacy_entity", legacyEntity);
@@ -55,6 +61,8 @@ public class UnitStationBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        once=tag.getBoolean("once");
+        spent=tag.getBoolean("spent");
         faction = tag.getString("faction");
         role = tag.getString("role");
         legacyEntity = tag.getString("legacy_entity");
@@ -72,7 +80,17 @@ public class UnitStationBlockEntity extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, UnitStationBlockEntity be) {
         if (!(level instanceof ServerLevel server)) return;
-        if (level.getGameTime() % 20L != 0L) return;
+        if ((level.getGameTime()+net.minecraft.util.Mth.getSeed(pos))%20L!=0L || be.spent) return;
+        if(be.once){
+            if(!com.dsh.awr.entity.FactionUnit.isCombatRole(be.role) || be.faction.isBlank()
+                    || com.dsh.awr.worldgen.WorldgenData.get(server).buildingAt(pos))return;
+            if(be.garrisonCooldown>0){be.garrisonCooldown-=20;return;}
+            int radius=Math.clamp(be.playerRange,4,96);
+            if(server.getNearestPlayer(pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5,radius,false)==null)return;
+            if(be.spawnDelay>0){be.spawnDelay=Math.max(0,be.spawnDelay-20);be.setChanged();if(be.spawnDelay>0)return;}
+            GarrisonService.once(server,pos,be);
+            return;
+        }
         Player player = level.getNearestPlayer(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, be.playerRange, false);
         boolean now = player != null;
         if (now != be.active) {

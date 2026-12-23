@@ -28,14 +28,17 @@ public final class Blueprint {
     public String title(){return NAMES[index]+(index==15?" · 古橡":index==12||index==17?" · 铜石":" · 石构");}
     private static final Map<Integer,Blueprint> cache=new HashMap<>();
     public static synchronized Blueprint get(Level level,int i,Rotation rot){
-        return cache.computeIfAbsent(i*4+rot.ordinal(),k->new Blueprint(level,i,rot));
+        return get(level,i,rot,false);
+    }
+    static synchronized Blueprint get(Level level,int i,Rotation rot,boolean legacy){
+        return cache.computeIfAbsent((legacy?1024:0)+i*4+rot.ordinal(),k->new Blueprint(level,i,rot,legacy));
     }
     public static Rotation rotation(Direction dir){
         return switch(dir){case EAST->Rotation.CLOCKWISE_90;case SOUTH->Rotation.CLOCKWISE_180;case WEST->Rotation.COUNTERCLOCKWISE_90;default->Rotation.NONE;};
     }
-    private Blueprint(Level l,int i,Rotation r){
+    private Blueprint(Level l,int i,Rotation r,boolean legacy){
         index=i;rot=r;
-        try(var in=Blueprint.class.getResourceAsStream("/assets/awr/build5/"+IDS[i]+".nbt")){
+        try(var in=Blueprint.class.getResourceAsStream("/assets/awr/build5"+(legacy?"_legacy":"")+"/"+IDS[i]+".nbt")){
             var tag=NbtIo.readCompressed(Objects.requireNonNull(in),NbtAccounter.create(2_000_000));
             int x=tag.getList("size",3).getInt(0)/2,z=tag.getList("size",3).getInt(2)/2;
             radius=Math.max(x,z);
@@ -61,6 +64,7 @@ public final class Blueprint {
                 var d=pos(v).subtract(anchor).rotate(r);
                 cells.add(new Cell(d,states.get(v.getInt("state"))));
             }
+            Connections.preview(cells);
         }catch(Exception ex){throw new IllegalStateException("Invalid template "+IDS[i],ex);}
     }
     static BlockPos pos(CompoundTag b){var t=b.getList("pos",3);return new BlockPos(t.getInt(0),t.getInt(1),t.getInt(2));}

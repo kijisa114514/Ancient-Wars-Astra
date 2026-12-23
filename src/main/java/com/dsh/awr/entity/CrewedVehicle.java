@@ -63,7 +63,7 @@ public abstract class CrewedVehicle extends PathfinderMob {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return (passenger instanceof FactionUnit || passenger instanceof Player)
+        return (passenger instanceof FactionUnit unit && unit.engineer() || passenger instanceof Player)
                 && this.getPassengers().isEmpty();
     }
 

@@ -1,0 +1,31 @@
+[project]
+name="荆冠要塞"
+id="Thornkeep"
+version="1.21.11"
+lang="zh"
+author="Astra"
+[site]
+source="flat"
+ground_y=64
+box=[-68,50,-68,69,118,69]
+[design]
+origin=[0,64,0]
+turns=0
+script="design.py"
+[export]
+max_region=64
+schem=true
+target_version='1.21.1'
+[verify]
+spawnproof=true
+walk_start=[0,65,18]
+walk_targets={"军械库"=[17,65,10],"礼拜堂"=[18,65,-11],"寝室"=[-18,65,10],"主堡"=[0,65,-10],"城墙"=[-30,73,5],"箭塔"=[-29,73,29],"北门厅"=[0,65,-17],"门楼内侧"=[0,65,27]}
+[preview]
+title="荆冠要塞"
+subtitle="阿斯特拉 · 帝国边境要塞"
+lead="从南门进入，西为宿舍，东为军械库。循北侧石阶登上主堡，东侧彩窗下为礼拜堂。"
+front="south"
+context=4
+[release]
+notes=["南向平地结构，地面标高 64。粘贴需包含空气以开挖干壕。投影仅含建筑，守军、工程器和战利品依赖 Astra 版。"]
+zip=false

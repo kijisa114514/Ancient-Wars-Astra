@@ -59,11 +59,23 @@ public class WorldgenData extends SavedData {
     }
 
     private final List<StructureEntry> sites = new ArrayList<>();
+    final Set<String> armedLayouts = new LinkedHashSet<>();
     private final Set<String> uniques = new LinkedHashSet<>();
     private final List<StructureBB> towns = new ArrayList<>();
     private final List<StructureBB> protectedRegions = new ArrayList<>();
     private final Map<Long, String> ownedChunks = new HashMap<>();
     private final Map<String, TerritoryState> territories = new HashMap<>();
+    // Runtime work belongs to this dimension's SavedData instance only. These
+    // queues must never be serialized or consumed by another integrated server.
+    record Candidate(ChunkPos pos,long ready) {}
+    final java.util.Queue<Candidate> structureQueue = new java.util.concurrent.ConcurrentLinkedQueue<>();
+    final java.util.Queue<Candidate> townQueue = new java.util.concurrent.ConcurrentLinkedQueue<>();
+    final java.util.Deque<StructureBuild> builds = new java.util.ArrayDeque<>();
+    final java.util.Deque<TownJob> townJobs = new java.util.ArrayDeque<>();
+    public boolean buildingAt(BlockPos pos) {
+        for (var job:builds) if (job.bb().contains(pos.getX(),pos.getY(),pos.getZ())) return true;
+        return false;
+    }
     private int largestX;
     private int largestZ;
 
@@ -97,6 +109,10 @@ public class WorldgenData extends SavedData {
                     bb, e.getInt("value"), e.getInt("cx"), e.getInt("cz")));
         }
 
+        ListTag jobs = tag.getList("structureBuilds",Tag.TAG_COMPOUND);
+        for (int i=0;i<jobs.size();i++) data.builds.add(StructureBuild.load(jobs.getCompound(i)));
+        ListTag armed = tag.getList("armedLayouts", Tag.TAG_STRING);
+        for (int i=0;i<armed.size();i++) data.armedLayouts.add(armed.getString(i));
         ListTag uniqueList = tag.getList("uniques", Tag.TAG_STRING);
         for (int i = 0; i < uniqueList.size(); i++) {
             data.uniques.add(uniqueList.getString(i));
@@ -178,6 +194,12 @@ public class WorldgenData extends SavedData {
             uniqueList.add(net.minecraft.nbt.StringTag.valueOf(u));
         }
         tag.put("uniques", uniqueList);
+        ListTag jobs = new ListTag();
+        for (var job : builds) jobs.add(job.save());
+        tag.put("structureBuilds",jobs);
+        ListTag armed = new ListTag();
+        for (String key : armedLayouts) armed.add(net.minecraft.nbt.StringTag.valueOf(key));
+        tag.put("armedLayouts",armed);
 
         ListTag townList = new ListTag();
         for (StructureBB bb : towns) {
@@ -359,6 +381,7 @@ public class WorldgenData extends SavedData {
     /** 调试命令 /awr gen reset：只清普通结构记录，不动城镇/领地。 */
     public void clear() {
         sites.clear();
+        builds.clear();
         uniques.clear();
         setDirty();
     }

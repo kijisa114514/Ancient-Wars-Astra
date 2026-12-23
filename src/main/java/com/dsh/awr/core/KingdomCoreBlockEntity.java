@@ -43,6 +43,7 @@ public class KingdomCoreBlockEntity extends BlockEntity implements MenuProvider 
     public final com.dsh.awr.entity.Invasion invasion=new com.dsh.awr.entity.Invasion();
     @Override public void setRemoved(){invasion.hide();super.setRemoved();}
     public net.minecraft.nbt.CompoundTag orders=new net.minecraft.nbt.CompoundTag();
+    public final ColonySupply supply=new ColonySupply();
     public final Legion legion=new Legion();
     public final Outfits outfits=new Outfits();
     private int mapZoom;
@@ -59,7 +60,10 @@ public class KingdomCoreBlockEntity extends BlockEntity implements MenuProvider 
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, KingdomCoreBlockEntity core) {
-        if(level instanceof ServerLevel sl)core.invasion.tick(sl,core);
+        if(level instanceof ServerLevel sl){
+            core.invasion.tick(sl,core);
+            if(sl.getGameTime()%20==0)core.supply.tick(sl,core);
+        }
         if (level.isClientSide() || level.getGameTime() % 40L != 0L) {
             return;
         }
@@ -262,6 +266,7 @@ public class KingdomCoreBlockEntity extends BlockEntity implements MenuProvider 
     protected void saveAdditional(CompoundTag tag,net.minecraft.core.HolderLookup.Provider provider) {
         super.saveAdditional(tag,provider);invasion.save(tag);
         tag.put("FieldLibrary",orders.copy());
+        tag.put("Supply",supply.save());
         tag.put("Legion",legion.save());
         tag.put("Outfits",outfits.save(provider,false));
         tag.putUUID("Owner", owner);
@@ -273,6 +278,7 @@ public class KingdomCoreBlockEntity extends BlockEntity implements MenuProvider 
     protected void loadAdditional(CompoundTag tag,net.minecraft.core.HolderLookup.Provider provider) {
         super.loadAdditional(tag,provider);invasion.load(tag);
         orders=tag.getCompound("FieldLibrary").copy();
+        supply.load(tag.getCompound("Supply"));
         legion.load(tag.getCompound("Legion"));
         outfits.load(tag.getCompound("Outfits"),provider);
         if (tag.hasUUID("Owner")) {

@@ -242,6 +242,11 @@ public class AwrWorksiteBlockEntity extends BlockEntity implements WorldlyContai
         Direction facing = state.hasProperty(AwrWorksiteBlock.FACING)
                 ? state.getValue(AwrWorksiteBlock.FACING)
                 : Direction.SOUTH;
+        if(kind==Kind.FISH_FARM){
+            var side=facing.getClockWise();
+            setBounds(worldPosition.relative(facing).relative(side,-7).below(5),
+                    worldPosition.relative(facing,11).relative(side,7));return;
+        }
         if(kind==Kind.AIRFIELD){setBounds(worldPosition.offset(-6,0,-6),worldPosition.offset(6,6,6));return;}
         if(kind==Kind.DRUID_HUT){setBounds(worldPosition.offset(-7,-2,-7),worldPosition.offset(7,8,7));return;}
         if(kind==Kind.STABLE){
@@ -875,6 +880,7 @@ public class AwrWorksiteBlockEntity extends BlockEntity implements WorldlyContai
         tag.putString("Planting",planting.name());
         tag.putInt("Modes",modes);tag.putString("Species",species);
         if(!legacySeeds)tag.putBoolean("SeedSections",true);
+        if(kind==Kind.FISH_FARM)tag.putBoolean("PondDepthV2",true);
         tag.putLong("BoundsMin", boundsMin.asLong());
         tag.putLong("BoundsMax", boundsMax.asLong());
         tag.putLong("LastActionTick", lastActionTick);
@@ -922,6 +928,9 @@ public class AwrWorksiteBlockEntity extends BlockEntity implements WorldlyContai
                 boundsMax=worldPosition.offset(r[3],r[4],r[5]);
             }
         }
+        // Only expand the old, unedited 15 x 11 pond. Do not excavate existing worlds.
+        if(kind==Kind.FISH_FARM && !tag.contains("PondDepthV2") && boundsMin.getY()==worldPosition.getY()-2 && boundsMax.getY()==worldPosition.getY()
+                && ((sizeX()==15 && sizeZ()==11)||(sizeX()==11 && sizeZ()==15)))boundsMin=boundsMin.below(3);
         ContainerHelper.loadAllItems(tag, items,provider);
     }
 

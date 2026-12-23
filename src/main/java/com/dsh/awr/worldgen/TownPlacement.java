@@ -64,12 +64,12 @@ public final class TownPlacement {
             return Optional.empty();
         }
 
-        expand(level, area, structures);
+        expand(level, area, structures, force);
         AwrMod.LOGGER.debug("[AWR-TOWNS] expand {} -> {}x{} chunks (y {}..{})",
                 new net.minecraft.world.level.ChunkPos(x >> 4, z >> 4),
                 area.chunkWidth(), area.chunkLength(), area.minY, area.maxY);
         shrinkTooLong(area);
-        levelToAverageBorderHeight(level, area);
+        levelToAverageBorderHeight(level, area, force);
         AwrMod.LOGGER.debug("[AWR-TOWNS] candidate {}x{} chunks={}x{} surfaceY={}",
                 x, z, area.chunkWidth(), area.chunkLength(), area.surfaceY());
         AwrMod.LOGGER.debug("[AWR-TOWNS] site {}x{} chunks={}x{} surfaceY={} took {}ms",
@@ -79,7 +79,7 @@ public final class TownPlacement {
     }
 
     private static void expand(ServerLevel level, TownBoundingArea area,
-                               List<WorldgenData.StructureEntry> structures) {
+                               List<WorldgenData.StructureEntry> structures, boolean force) {
         boolean xneg = true;
         boolean xpos = true;
         boolean zneg = true;
@@ -88,29 +88,29 @@ public final class TownPlacement {
         do {
             didExpand = false;
             if (xneg && area.chunkWidth() <= MAX_SIZE) {
-                xneg = tryExpandXNeg(level, area, structures);
+                xneg = tryExpandXNeg(level, area, structures, force);
                 didExpand = xneg;
             }
             if (xpos && area.chunkWidth() <= MAX_SIZE) {
-                xpos = tryExpandXPos(level, area, structures);
+                xpos = tryExpandXPos(level, area, structures, force);
                 didExpand = didExpand || xpos;
             }
             if (zneg && area.chunkLength() <= MAX_SIZE) {
-                zneg = tryExpandZNeg(level, area, structures);
+                zneg = tryExpandZNeg(level, area, structures, force);
                 didExpand = didExpand || zneg;
             }
             if (zpos && area.chunkLength() <= MAX_SIZE) {
-                zpos = tryExpandZPos(level, area, structures);
+                zpos = tryExpandZPos(level, area, structures, force);
                 didExpand = didExpand || zpos;
             }
         } while (didExpand && (area.chunkWidth() <= MAX_SIZE || area.chunkLength() <= MAX_SIZE));
     }
 
     private static boolean tryExpandXNeg(ServerLevel level, TownBoundingArea area,
-                                         List<WorldgenData.StructureEntry> structures) {
+                                         List<WorldgenData.StructureEntry> structures, boolean force) {
         int cx = area.chunkMinX - 1;
         for (int z = area.chunkMinZ; z <= area.chunkMaxZ; z++) {
-            if (!averageHeightWithin(level, cx, z, area.minY, area.maxY)
+            if (!averageHeightWithin(level, force, cx, z, area.minY, area.maxY)
                     || isStructureInside(structures, cx << 4, z << 4, area.minY, area.maxY)) {
                 return false;
             }
@@ -120,10 +120,10 @@ public final class TownPlacement {
     }
 
     private static boolean tryExpandXPos(ServerLevel level, TownBoundingArea area,
-                                         List<WorldgenData.StructureEntry> structures) {
+                                         List<WorldgenData.StructureEntry> structures, boolean force) {
         int cx = area.chunkMaxX + 1;
         for (int z = area.chunkMinZ; z <= area.chunkMaxZ; z++) {
-            if (!averageHeightWithin(level, cx, z, area.minY, area.maxY)
+            if (!averageHeightWithin(level, force, cx, z, area.minY, area.maxY)
                     || isStructureInside(structures, cx << 4, z << 4, area.minY, area.maxY)) {
                 return false;
             }
@@ -133,10 +133,10 @@ public final class TownPlacement {
     }
 
     private static boolean tryExpandZNeg(ServerLevel level, TownBoundingArea area,
-                                         List<WorldgenData.StructureEntry> structures) {
+                                         List<WorldgenData.StructureEntry> structures, boolean force) {
         int cz = area.chunkMinZ - 1;
         for (int x = area.chunkMinX; x <= area.chunkMaxX; x++) {
-            if (!averageHeightWithin(level, x, cz, area.minY, area.maxY)
+            if (!averageHeightWithin(level, force, x, cz, area.minY, area.maxY)
                     || isStructureInside(structures, x << 4, cz << 4, area.minY, area.maxY)) {
                 return false;
             }
@@ -146,10 +146,10 @@ public final class TownPlacement {
     }
 
     private static boolean tryExpandZPos(ServerLevel level, TownBoundingArea area,
-                                         List<WorldgenData.StructureEntry> structures) {
+                                         List<WorldgenData.StructureEntry> structures, boolean force) {
         int cz = area.chunkMaxZ + 1;
         for (int x = area.chunkMinX; x <= area.chunkMaxX; x++) {
-            if (!averageHeightWithin(level, x, cz, area.minY, area.maxY)
+            if (!averageHeightWithin(level, force, x, cz, area.minY, area.maxY)
                     || isStructureInside(structures, x << 4, cz << 4, area.minY, area.maxY)) {
                 return false;
             }
@@ -158,7 +158,8 @@ public final class TownPlacement {
         return true;
     }
 
-    private static boolean averageHeightWithin(ServerLevel level, int cx, int cz, int min, int max) {
+    private static boolean averageHeightWithin(ServerLevel level, boolean force, int cx, int cz, int min, int max) {
+        if(!force && !level.hasChunk(cx,cz)) return false;
         int total = 0;
         for (int x = cx << 4; x < (cx << 4) + 16; x++) {
             for (int z = cz << 4; z < (cz << 4) + 16; z++) {
@@ -211,7 +212,7 @@ public final class TownPlacement {
         }
     }
 
-    private static void levelToAverageBorderHeight(ServerLevel level, TownBoundingArea area) {
+    private static void levelToAverageBorderHeight(ServerLevel level, TownBoundingArea area, boolean force) {
         int minX = area.blockMinX() - 1;
         int maxX = area.blockMaxX() + 1;
         int minZ = area.blockMinZ() - 1;
@@ -219,18 +220,22 @@ public final class TownPlacement {
         int total = 0;
         int points = 0;
         for (int x = minX + STEP; x < maxX; x += STEP) {
+            if(!force && !level.hasChunk(x>>4,minZ>>4))continue;
             int v = TownTerrain.surfaceHeight(level, x, minZ);
             if (v >= 0) { total += v; points++; }
         }
         for (int z = minZ + STEP; z < maxZ; z += STEP) {
+            if(!force && !level.hasChunk(minX>>4,z>>4))continue;
             int v = TownTerrain.surfaceHeight(level, minX, z);
             if (v >= 0) { total += v; points++; }
         }
         for (int x = maxX - STEP; x > minX; x -= STEP) {
+            if(!force && !level.hasChunk(x>>4,maxZ>>4))continue;
             int v = TownTerrain.surfaceHeight(level, x, maxZ);
             if (v >= 0) { total += v; points++; }
         }
         for (int z = maxZ - STEP; z > minZ; z -= STEP) {
+            if(!force && !level.hasChunk(maxX>>4,z>>4))continue;
             int v = TownTerrain.surfaceHeight(level, maxX, z);
             if (v >= 0) { total += v; points++; }
         }

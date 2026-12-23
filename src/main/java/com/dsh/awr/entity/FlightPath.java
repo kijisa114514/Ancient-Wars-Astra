@@ -50,29 +50,39 @@ public final class FlightPath {
     private final Route outbound,inbound;
     public final double dive,over,pull,finals,touch,end;
     public final double release;
-    public final int fuse;
-    private final double cruise;
-    public FlightPath(Vec3 origin,float heading,Vec3 target){
+
+    private final double cruise,liftMargin;
+    final int excluded, bearingBit;
+    final boolean legacy;
+    public FlightPath(Vec3 origin,float heading,Vec3 target){this(origin,heading,target,0);}
+    FlightPath(Vec3 origin,float heading,Vec3 target,int excluded){this(origin,heading,target,excluded,false);}
+    FlightPath(Vec3 origin,float heading,Vec3 target,int excluded,boolean legacy){
+        this.excluded=excluded;this.legacy=legacy;
+        int bestBit=0;
         home=origin;goal=target;
         double axis=toRadians(heading+90);forward=dir(axis);
-        cruise=max(origin.y+35,target.y+36);
+        // Progressively raise the entire attack run, including the ballistic release solution.
+        int attempt=legacy?0:Integer.bitCount(excluded);
+        liftMargin=attempt<2?0:attempt<5?9:attempt<10?17:26;
+        cruise=max(origin.y+35,target.y+36)+liftMargin;
         double score=Double.MAX_VALUE;Route out=null,back=null;
         Vec3 chosen=null;
         for(int n=0;n<24;n++){
+            if((excluded&(1<<n))!=0)continue;
             double q=axis+n*PI/12;
             Vec3 v=dir(q);
             Route depart=route(home.add(forward.scale(54)),axis,goal.subtract(v.scale(68)),q,112);
             Route arrive=route(goal.add(v.scale(85)),q,home.subtract(forward.scale(132)),axis,45);
             if(depart==null||arrive==null)continue;
             double cost=depart.length+arrive.length;
-            if(cost<score){score=cost;out=depart;back=arrive;chosen=v;}
+            if(cost<score){bestBit=1<<n;score=cost;out=depart;back=arrive;chosen=v;}
         }
         if(chosen==null)throw new IllegalArgumentException("No circuit");
-        outbound=out;inbound=back;approach=chosen;
+        bearingBit=bestBit;outbound=out;inbound=back;approach=chosen;
         dive=54+outbound.length;over=dive+68;pull=over+85;finals=pull+inbound.length;touch=finals+100;end=touch+RUN;
         // Match the primed TNT entity's discrete movement to the marked block.
-        double best=Double.MAX_VALUE,at=over-14;int ticks=20;
-        for(double s=over-29;s<over-3;s+=.125){
+        double best=Double.MAX_VALUE,at=over-14;
+        for(double s=over-39;s<over-3;s+=.125){
             var point=position(s).add(0,-1.35,0);
             var velocity=velocity(s);
             for(int t=1;t<=50;t++){
@@ -80,13 +90,13 @@ public final class FlightPath {
                 point=point.add(velocity);
                 if(point.y<=target.y){
                     double miss=point.subtract(target).horizontalDistance();
-                    if(miss<best){best=miss;at=s;ticks=t;}
+                    if(miss<best){best=miss;at=s;}
                     break;
                 }
                 velocity=velocity.scale(.98);
             }
         }
-        release=at;fuse=ticks+1;
+        release=at;
     }
     public static double ease(double t){t=Mth.clamp(t,0,1);return t*t*(3-2*t);}
     private static double mix(double a,double b,double t){return a+(b-a)*ease(t);}
@@ -104,12 +114,13 @@ public final class FlightPath {
         double runway=home.y+FLOOR;
         if(s<=RUN)return runway;
         if(s<dive)return mix(runway,cruise,(s-RUN)/120);
+        double low=goal.y+liftMargin,back=home.y+29+liftMargin;
         double p=s-over;
-        if(p< -16)return hermite(cruise,goal.y+16,0,-.59*52,(p+68)/52);
-        if(p<10)return hermite(goal.y+16,goal.y+8.33,-.59*26,0,(p+16)/26);
-        if(s<pull)return mix(goal.y+8.33,home.y+29,(p-10)/75);
-        if(s<finals)return home.y+29;
-        if(s<touch)return mix(home.y+29,runway,(s-finals)/100);
+        if(p< -16)return hermite(cruise,low+16,0,-.59*52,(p+68)/52);
+        if(p<10)return hermite(low+16,low+8.33,-.59*26,0,(p+16)/26);
+        if(s<pull)return mix(low+8.33,back,(p-10)/75);
+        if(s<finals)return back;
+        if(s<touch)return mix(back,runway,(s-finals)/100);
         return runway;
     }
     private Vec3 position(double s){
